@@ -6,6 +6,7 @@ Runs locally or via GitHub Actions on a schedule.
 
 import json
 import sys
+import time
 from datetime import datetime
 
 try:
@@ -78,7 +79,8 @@ def aggregate_positions():
 
 
 def fetch_prices(tickers):
-    data = yf.download(tickers, period='1d', progress=False)
+    # threads=False avoids yfinance's cache lock errors when many tickers download at once.
+    data = yf.download(tickers, period='1d', progress=False, threads=False)
     prices = {}
     for t in tickers:
         try:
@@ -86,6 +88,19 @@ def fetch_prices(tickers):
             prices[t] = float(series.iloc[-1]) if len(series) else None
         except (KeyError, IndexError):
             prices[t] = None
+    # Retry any ticker the batch missed, one at a time, so a transient failure
+    # does not silently drop a holding from the totals.
+    for t in tickers:
+        for _ in range(3):
+            if prices.get(t) is not None:
+                break
+            try:
+                series = yf.Ticker(t).history(period='5d')['Close'].dropna()
+                prices[t] = float(series.iloc[-1]) if len(series) else None
+            except Exception:
+                prices[t] = None
+            if prices.get(t) is None:
+                time.sleep(2)
     return prices
 
 

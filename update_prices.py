@@ -49,21 +49,25 @@ POSITIONS = {
 }
 
 
-# Legacy Fund (never-sell account). Source: broker positions page, 2026-12-22.
+# Legacy Fund (never-sell holdings). Source: broker positions pages, 2026-12-22.
+# One entry per position per broker, so the same ticker can appear at two brokers.
 LEGACY_START_DATE = "2026-12-22"
-LEGACY_POSITIONS = {
-    'QQQM':  {'shares': 1236, 'cost_basis': 338647.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
-    'VOO':   {'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
-    'BRK-B': {'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},
-    'TSLA':  {'shares': 64,   'cost_basis': 24937.00,  'sleeve': 'Discretionary', 'name': 'Tesla'},
-    'SPCX':  {'shares': 168,  'cost_basis': 24986.00,  'sleeve': 'Discretionary', 'name': 'SpaceX'},
-    'ANT':   {'shares': 183,  'cost_basis': 24984.00,  'sleeve': 'Discretionary', 'name': 'Anthropic'},
-    'AAPL':  {'shares': 14,   'cost_basis': 4780.04,   'sleeve': 'Discretionary', 'name': 'Apple'},
-    'MSFT':  {'shares': 10,   'cost_basis': 4570.55,   'sleeve': 'Discretionary', 'name': 'Microsoft'},
-    'AMZN':  {'shares': 18,   'cost_basis': 4880.71,   'sleeve': 'Discretionary', 'name': 'Amazon'},
-    'GOOGL': {'shares': 17,   'cost_basis': 4894.54,   'sleeve': 'Discretionary', 'name': 'Alphabet'},
-    'META':  {'shares': 6,    'cost_basis': 4413.67,   'sleeve': 'Discretionary', 'name': 'Meta'},
-}
+IBKR = 'Interactive Brokers'
+SCHWAB = 'Schwab'
+LEGACY_POSITIONS = [
+    {'ticker': 'QQQM',  'account': IBKR,   'shares': 1236, 'cost_basis': 338647.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
+    {'ticker': 'QQQM',  'account': SCHWAB, 'shares': 108,  'cost_basis': 29695.68,  'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
+    {'ticker': 'VOO',   'account': IBKR,   'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
+    {'ticker': 'BRK-B', 'account': IBKR,   'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},
+    {'ticker': 'TSLA',  'account': IBKR,   'shares': 64,   'cost_basis': 24937.00,  'sleeve': 'Discretionary', 'name': 'Tesla'},
+    {'ticker': 'SPCX',  'account': IBKR,   'shares': 168,  'cost_basis': 24986.00,  'sleeve': 'Discretionary', 'name': 'SpaceX'},
+    {'ticker': 'ANT',   'account': IBKR,   'shares': 183,  'cost_basis': 24984.00,  'sleeve': 'Discretionary', 'name': 'Anthropic'},
+    {'ticker': 'AAPL',  'account': IBKR,   'shares': 14,   'cost_basis': 4780.04,   'sleeve': 'Discretionary', 'name': 'Apple'},
+    {'ticker': 'MSFT',  'account': IBKR,   'shares': 10,   'cost_basis': 4570.55,   'sleeve': 'Discretionary', 'name': 'Microsoft'},
+    {'ticker': 'AMZN',  'account': IBKR,   'shares': 18,   'cost_basis': 4880.71,   'sleeve': 'Discretionary', 'name': 'Amazon'},
+    {'ticker': 'GOOGL', 'account': IBKR,   'shares': 17,   'cost_basis': 4894.54,   'sleeve': 'Discretionary', 'name': 'Alphabet'},
+    {'ticker': 'META',  'account': IBKR,   'shares': 6,    'cost_basis': 4413.67,   'sleeve': 'Discretionary', 'name': 'Meta'},
+]
 
 
 def aggregate_positions():
@@ -165,11 +169,13 @@ def build_portfolio_data():
 
 
 def build_legacy_data():
-    prices = fetch_prices(list(LEGACY_POSITIONS.keys()))
+    legacy_tickers = sorted({pos['ticker'] for pos in LEGACY_POSITIONS})
+    prices = fetch_prices(legacy_tickers)
     holdings = []
     total_value = 0
     total_basis = 0
-    for ticker, pos in LEGACY_POSITIONS.items():
+    for pos in LEGACY_POSITIONS:
+        ticker = pos['ticker']
         price = prices.get(ticker)
         if price is None:
             continue
@@ -180,6 +186,7 @@ def build_legacy_data():
         total_basis += cost_basis
         holdings.append({
             'ticker': ticker.replace('-', '.'), 'name': pos['name'], 'sleeve': pos['sleeve'],
+            'account': pos['account'],
             'shares': pos['shares'], 'avg_cost': round(cost_basis / pos['shares'], 2),
             'cost_basis': round(cost_basis, 2), 'current_price': round(price, 2),
             'current_value': round(current_value, 2), 'gain_loss': round(gain_loss, 2),
@@ -198,6 +205,17 @@ def build_legacy_data():
         sl['gain_loss'] = round(sl['value'] - sl['cost_basis'], 2)
         sl['value'] = round(sl['value'], 2)
         sl['cost_basis'] = round(sl['cost_basis'], 2)
+
+    accounts = {}
+    for h in holdings:
+        ac = accounts.setdefault(h['account'], {'value': 0, 'cost_basis': 0})
+        ac['value'] += h['current_value']
+        ac['cost_basis'] += h['cost_basis']
+    for ac in accounts.values():
+        ac['weight'] = round(ac['value'] / total_value * 100, 2) if total_value > 0 else 0
+        ac['gain_loss'] = round(ac['value'] - ac['cost_basis'], 2)
+        ac['value'] = round(ac['value'], 2)
+        ac['cost_basis'] = round(ac['cost_basis'], 2)
 
     start = datetime.strptime(LEGACY_START_DATE, '%Y-%m-%d')
     days_held = max((datetime.now() - start).days, 0)
@@ -219,8 +237,9 @@ def build_legacy_data():
         'total_gain_pct': round(total_gain_pct, 2),
         'cagr': cagr,
         'num_positions': len(holdings),
-        'missing': [t for t in LEGACY_POSITIONS if prices.get(t) is None],
+        'missing': [t for t in legacy_tickers if prices.get(t) is None],
         'sleeves': sleeves,
+        'accounts': accounts,
         'holdings': holdings,
     }
 

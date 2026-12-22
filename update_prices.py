@@ -48,6 +48,23 @@ POSITIONS = {
 }
 
 
+# Legacy Fund (never-sell account). Source: broker positions page, 2026-12-22.
+LEGACY_START_DATE = "2026-12-22"
+LEGACY_POSITIONS = {
+    'QQQM':  {'shares': 1236, 'cost_basis': 338647.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
+    'VOO':   {'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
+    'BRK-B': {'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},
+    'TSLA':  {'shares': 64,   'cost_basis': 24937.00,  'sleeve': 'Discretionary', 'name': 'Tesla'},
+    'SPCX':  {'shares': 168,  'cost_basis': 24986.00,  'sleeve': 'Discretionary', 'name': 'SpaceX'},
+    'ANT':   {'shares': 183,  'cost_basis': 24984.00,  'sleeve': 'Discretionary', 'name': 'Anthropic'},
+    'AAPL':  {'shares': 14,   'cost_basis': 4780.04,   'sleeve': 'Discretionary', 'name': 'Apple'},
+    'MSFT':  {'shares': 10,   'cost_basis': 4570.55,   'sleeve': 'Discretionary', 'name': 'Microsoft'},
+    'AMZN':  {'shares': 18,   'cost_basis': 4880.71,   'sleeve': 'Discretionary', 'name': 'Amazon'},
+    'GOOGL': {'shares': 17,   'cost_basis': 4894.54,   'sleeve': 'Discretionary', 'name': 'Alphabet'},
+    'META':  {'shares': 6,    'cost_basis': 4413.67,   'sleeve': 'Discretionary', 'name': 'Meta'},
+}
+
+
 def aggregate_positions():
     tickers = {}
     for (ticker, acct), pos in POSITIONS.items():
@@ -65,7 +82,8 @@ def fetch_prices(tickers):
     prices = {}
     for t in tickers:
         try:
-            prices[t] = float(data['Close'][t].iloc[-1])
+            series = data['Close'][t].dropna()
+            prices[t] = float(series.iloc[-1]) if len(series) else None
         except (KeyError, IndexError):
             prices[t] = None
     return prices
@@ -131,9 +149,71 @@ def build_portfolio_data():
     }
 
 
+def build_legacy_data():
+    prices = fetch_prices(list(LEGACY_POSITIONS.keys()))
+    holdings = []
+    total_value = 0
+    total_basis = 0
+    for ticker, pos in LEGACY_POSITIONS.items():
+        price = prices.get(ticker)
+        if price is None:
+            continue
+        current_value = pos['shares'] * price
+        cost_basis = pos['cost_basis']
+        gain_loss = current_value - cost_basis
+        total_value += current_value
+        total_basis += cost_basis
+        holdings.append({
+            'ticker': ticker.replace('-', '.'), 'name': pos['name'], 'sleeve': pos['sleeve'],
+            'shares': pos['shares'], 'avg_cost': round(cost_basis / pos['shares'], 2),
+            'cost_basis': round(cost_basis, 2), 'current_price': round(price, 2),
+            'current_value': round(current_value, 2), 'gain_loss': round(gain_loss, 2),
+            'gain_pct': round(gain_loss / cost_basis * 100, 2) if cost_basis > 0 else 0,
+        })
+    for h in holdings:
+        h['weight'] = round(h['current_value'] / total_value * 100, 2) if total_value > 0 else 0
+
+    sleeves = {}
+    for h in holdings:
+        sl = sleeves.setdefault(h['sleeve'], {'value': 0, 'cost_basis': 0})
+        sl['value'] += h['current_value']
+        sl['cost_basis'] += h['cost_basis']
+    for sl in sleeves.values():
+        sl['weight'] = round(sl['value'] / total_value * 100, 2) if total_value > 0 else 0
+        sl['gain_loss'] = round(sl['value'] - sl['cost_basis'], 2)
+        sl['value'] = round(sl['value'], 2)
+        sl['cost_basis'] = round(sl['cost_basis'], 2)
+
+    start = datetime.strptime(LEGACY_START_DATE, '%Y-%m-%d')
+    days_held = max((datetime.now() - start).days, 0)
+    years_held = days_held / 365.25
+    total_gain = total_value - total_basis
+    total_gain_pct = (total_gain / total_basis * 100) if total_basis > 0 else 0
+    # An annualized rate is not meaningful over a few weeks, so it is withheld for the first 90 days.
+    cagr = None
+    if days_held >= 90 and total_basis > 0:
+        cagr = round(((total_value / total_basis) ** (1 / years_held) - 1) * 100, 2)
+
+    return {
+        'portfolio_start': LEGACY_START_DATE,
+        'days_held': days_held,
+        'years_held': round(years_held, 2),
+        'total_cost_basis': round(total_basis, 2),
+        'total_value': round(total_value, 2),
+        'total_gain': round(total_gain, 2),
+        'total_gain_pct': round(total_gain_pct, 2),
+        'cagr': cagr,
+        'num_positions': len(holdings),
+        'missing': [t for t in LEGACY_POSITIONS if prices.get(t) is None],
+        'sleeves': sleeves,
+        'holdings': holdings,
+    }
+
+
 if __name__ == '__main__':
     print("Fetching prices...")
     data = build_portfolio_data()
+    data['legacy'] = build_legacy_data()
     with open('data.json', 'w') as f:
         json.dump(data, f, indent=2)
     print(f"Updated data.json — ${data['total_value']:,.0f} total value, "

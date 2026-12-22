@@ -214,6 +214,69 @@
     text-align: right;
   }
 
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    flex: 1;
+    padding: 9px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: none;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: rgba(88,166,255,0.12);
+    color: var(--blue);
+  }
+  .sleeves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sleeve-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .sleeve-card .label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .sleeve-card .value { font-size: 18px; font-weight: 700; }
+  .sleeve-card .sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .holding-ticker .tag-core {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    background: rgba(88,166,255,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .holding-ticker .tag-disc {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold);
+    background: rgba(210,153,34,0.12);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
   .loading {
     text-align: center;
     padding: 60px 20px;
@@ -251,9 +314,14 @@
 <body>
 
 <div class="header">
-  <h1>Buy, Borrow, Die</h1>
-  <div class="subtitle">14-Stock Equal-Weight Portfolio</div>
+  <h1 id="page-title">Buy, Borrow, Die</h1>
+  <div class="subtitle" id="page-subtitle">14-Stock Equal-Weight Portfolio</div>
   <div class="last-updated" id="last-updated">Loading...</div>
+</div>
+
+<div class="tabs">
+  <button class="tab" id="tab-bbd" onclick="setTab('bbd')">Buy, Borrow, Die</button>
+  <button class="tab" id="tab-legacy" onclick="setTab('legacy')">Legacy</button>
 </div>
 
 <div id="dashboard">
@@ -285,6 +353,8 @@ function clsBg(n) {
 }
 
 function renderDashboard(d) {
+  document.getElementById('page-title').textContent = 'Buy, Borrow, Die';
+  document.getElementById('page-subtitle').textContent = d.num_stocks + '-Stock Equal-Weight Portfolio';
   document.getElementById('last-updated').textContent =
     'Prices as of ' + d.timestamp + ' | Held ' + d.days_held + ' days (' + d.years_held + ' yrs)';
 
@@ -363,6 +433,136 @@ function renderDashboard(d) {
   document.getElementById('dashboard').innerHTML = html;
 }
 
+function renderLegacy(l, timestamp) {
+  document.getElementById('page-title').textContent = 'Legacy Fund';
+  document.getElementById('page-subtitle').textContent = 'Never-Sell Index Core Plus Discretionary';
+
+  if (!l) {
+    document.getElementById('last-updated').textContent = '';
+    document.getElementById('dashboard').innerHTML =
+      '<div class="loading"><div>Legacy data has not been generated yet. It appears after the next price update.</div></div>';
+    return;
+  }
+
+  document.getElementById('last-updated').textContent =
+    'Prices as of ' + timestamp + ' | Held ' + l.days_held + ' days (' + l.years_held + ' yrs)';
+
+  let html = '';
+
+  html += '<div class="hero">';
+  html += '  <div class="total-label">Portfolio Value</div>';
+  html += '  <div class="total-value">$' + fmt(l.total_value) + '</div>';
+  html += '  <div class="hero-stats">';
+
+  html += '    <div class="hero-stat ' + clsBg(l.total_gain) + '">';
+  html += '      <div class="label">Gain/Loss</div>';
+  html += '      <div class="value ' + cls(l.total_gain) + '">' + sign(l.total_gain) + '$' + fmt(Math.abs(l.total_gain)) + '</div>';
+  html += '      <div class="sub">on $' + fmt(l.total_cost_basis) + ' invested</div>';
+  html += '    </div>';
+
+  html += '    <div class="hero-stat ' + clsBg(l.total_gain_pct) + '">';
+  html += '      <div class="label">Total Return</div>';
+  html += '      <div class="value ' + cls(l.total_gain_pct) + '">' + sign(l.total_gain_pct) + fmtD(Math.abs(l.total_gain_pct), 1) + '%</div>';
+  html += '      <div class="sub">since Dec 2026</div>';
+  html += '    </div>';
+
+  if (l.cagr === null || l.cagr === undefined) {
+    html += '    <div class="hero-stat">';
+    html += '      <div class="label">CAGR</div>';
+    html += '      <div class="value">n/a</div>';
+    html += '      <div class="sub">shown after 90 days</div>';
+    html += '    </div>';
+  } else {
+    html += '    <div class="hero-stat ' + clsBg(l.cagr) + '">';
+    html += '      <div class="label">CAGR</div>';
+    html += '      <div class="value ' + cls(l.cagr) + '">' + sign(l.cagr) + fmtD(Math.abs(l.cagr), 1) + '%</div>';
+    html += '      <div class="sub">annualized</div>';
+    html += '    </div>';
+  }
+
+  html += '  </div>';
+  html += '</div>';
+
+  html += '<div class="info-bar">';
+  html += '  <span>Cost Basis: <span class="basis">$' + fmt(l.total_cost_basis) + '</span></span>';
+  html += '  <span>Started Dec 22, 2026</span>';
+  html += '</div>';
+
+  html += '<div class="sleeves">';
+  for (let name of ['Core', 'Discretionary']) {
+    let sl = (l.sleeves || {})[name];
+    if (!sl) continue;
+    html += '<div class="sleeve-card">';
+    html += '  <div class="label">' + name + '</div>';
+    html += '  <div class="value">$' + fmt(sl.value) + '</div>';
+    html += '  <div class="sub">' + fmtD(sl.weight, 1) + '% of fund | <span class="' + cls(sl.gain_loss) + '">' +
+            sign(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + '</span></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="holdings-header">';
+  html += '  <h2>Holdings</h2>';
+  html += '  <span class="count">' + l.num_positions + ' positions | ' +
+          fmt(l.holdings.reduce((a,h) => a + h.shares, 0)) + ' shares</span>';
+  html += '</div>';
+
+  if (l.missing && l.missing.length) {
+    html += '<div class="info-bar"><span>No price returned for: ' + l.missing.join(', ') +
+            '. Totals exclude these positions.</span></div>';
+  }
+
+  let holdings = l.holdings.slice().sort((a,b) => b.current_value - a.current_value);
+  let maxWeight = Math.max.apply(null, holdings.map(h => h.weight).concat([1]));
+
+  for (let h of holdings) {
+    let tagClass = h.sleeve === 'Core' ? 'tag-core' : 'tag-disc';
+    html += '<div class="holding-card">';
+    html += '  <div class="holding-left">';
+    html += '    <div class="holding-ticker">' + h.ticker +
+            ' <span class="' + tagClass + '">' + h.sleeve + '</span></div>';
+    html += '    <div class="holding-detail">' + h.name + '</div>';
+    html += '    <div class="holding-detail">' + fmt(h.shares) + ' shares @ $' +
+            fmtD(h.avg_cost, 2) + ' avg</div>';
+    html += '    <div class="holding-detail">$' + fmtD(h.current_price, 2) + ' / share | basis $' +
+            fmt(h.cost_basis) + '</div>';
+    html += '    <div class="weight-bar-container">';
+    html += '      <div class="weight-bar"><div class="weight-bar-fill" style="width:' +
+            Math.min(h.weight / maxWeight * 100, 100) + '%;background:' +
+            (h.sleeve === 'Core' ? '#58a6ff' : '#d29922') + '"></div></div>';
+    html += '      <span class="weight-label">' + fmtD(h.weight, 1) + '%</span>';
+    html += '    </div>';
+    html += '  </div>';
+    html += '  <div class="holding-right">';
+    html += '    <div class="holding-value">$' + fmt(h.current_value) + '</div>';
+    html += '    <div class="holding-gain ' + cls(h.gain_loss) + '">' +
+            sign(h.gain_loss) + '$' + fmt(Math.abs(h.gain_loss)) + '</div>';
+    html += '    <div class="holding-sub ' + cls(h.gain_pct) + '">' +
+            sign(h.gain_pct) + fmtD(Math.abs(h.gain_pct), 1) + '%</div>';
+    html += '  </div>';
+    html += '</div>';
+  }
+
+  document.getElementById('dashboard').innerHTML = html;
+}
+
+let DATA = null;
+let TAB = location.hash === '#legacy' ? 'legacy' : 'bbd';
+
+function render() {
+  document.getElementById('tab-bbd').className = 'tab' + (TAB === 'bbd' ? ' active' : '');
+  document.getElementById('tab-legacy').className = 'tab' + (TAB === 'legacy' ? ' active' : '');
+  if (!DATA) return;
+  if (TAB === 'legacy') renderLegacy(DATA.legacy, DATA.timestamp);
+  else renderDashboard(DATA);
+}
+
+function setTab(t) {
+  TAB = t;
+  history.replaceState(null, '', t === 'legacy' ? '#legacy' : location.pathname);
+  render();
+}
+
 async function refresh() {
   try {
     const resp = await fetch('data.json');
@@ -372,13 +572,15 @@ async function refresh() {
         '<div class="loading"><div>Error: ' + data.error + '</div></div>';
       return;
     }
-    renderDashboard(data);
+    DATA = data;
+    render();
   } catch (e) {
     document.getElementById('dashboard').innerHTML =
       '<div class="loading"><div>Failed to load data. Try refreshing.</div></div>';
   }
 }
 
+render();
 refresh();
 
 // Re-check data.json every 5 min (in case GitHub Actions just pushed an update)

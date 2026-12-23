@@ -7,6 +7,7 @@ Runs locally or via GitHub Actions on a schedule.
 import json
 import sys
 import time
+from zoneinfo import ZoneInfo
 from datetime import datetime
 
 try:
@@ -54,6 +55,20 @@ POSITIONS = {
 LEGACY_START_DATE = "2026-12-22"
 IBKR = 'Interactive Brokers'
 SCHWAB = 'Schwab'
+# "At 85" projection on the Legacy tab. Rates are a year, after inflation, so
+# the results are in today's dollars. No further contributions are assumed.
+LEGACY_AT_85_YEAR = 2075
+LEGACY_SCENARIOS = [
+    ('Cautious', 5.0),
+    ('Stock market long run', 7.0),
+    ('This mix since 1985', 11.5),
+]
+LEGACY_AT_85_NOTE = (
+    "Projection from past returns, not a forecast. 'This mix since 1985' is what 73.5% Nasdaq 100, "
+    "15% S&P 500 and 11.5% Berkshire returned from Oct 1985 to Dec 2026 (about 14.6% a year, or 11.5% "
+    "after 2.8% inflation). That period was unusually strong and included a 64% fall. No new money is added."
+)
+
 LEGACY_POSITIONS = [
     {'ticker': 'QQQM',  'account': IBKR,   'shares': 1236, 'cost_basis': 338647.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'QQQM',  'account': SCHWAB, 'shares': 108,  'cost_basis': 29695.68,  'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
@@ -82,6 +97,9 @@ KID_COMPANIES = {
 }
 # Funds are drawn as a circle full of small company logos instead of one logo.
 KID_FUNDS = {'QQQM': 100, 'VOO': 500}
+# "25 years from now" picture: growth a year after inflation, so the answer is in today's money.
+KID_FUTURE_YEARS = 25
+KID_FUTURE_REAL_RATE = 0.07
 KIDS = [
     {'name': 'Levi', 'color': '#ff9f43', 'icon': 'bus', 'cash': 1.05, 'positions': [
         {'ticker': 'AAPL', 'shares': 0.029, 'cost_basis': 9.79},
@@ -213,6 +231,17 @@ def build_portfolio_data():
     }
 
 
+def build_at_85(total_value):
+    now = datetime.now()
+    years = max(LEGACY_AT_85_YEAR - (now.year + (now.timetuple().tm_yday - 1) / 365.25), 0)
+    scenarios = []
+    for label, rate in LEGACY_SCENARIOS:
+        multiple = (1 + rate / 100) ** years
+        scenarios.append({'label': label, 'real_rate': rate, 'multiple': round(multiple, 1),
+                          'value': round(total_value * multiple, 0)})
+    return {'years': round(years, 1), 'scenarios': scenarios, 'note': LEGACY_AT_85_NOTE}
+
+
 def build_legacy_data():
     legacy_tickers = sorted({pos['ticker'] for pos in LEGACY_POSITIONS})
     prices = fetch_prices(legacy_tickers)
@@ -283,6 +312,7 @@ def build_legacy_data():
         'cagr': cagr,
         'num_positions': len(holdings),
         'missing': [t for t in legacy_tickers if prices.get(t) is None],
+        'at_85': build_at_85(total_value),
         'sleeves': sleeves,
         'accounts': accounts,
         'holdings': holdings,
@@ -292,9 +322,11 @@ def build_legacy_data():
 def build_kids_data():
     tickers = sorted({p['ticker'] for k in KIDS for p in k['positions']})
     prices = fetch_prices(tickers)
+    prev_close, dividends = fetch_kids_extras(tickers)
     kids = []
     for k in KIDS:
         holdings = []
+        paid = []
         value = k['cash']
         put_in = k['cash']
         for p in k['positions']:
@@ -308,12 +340,23 @@ def build_kids_data():
             holdings.append({
                 'ticker': p['ticker'], 'name': KID_COMPANIES.get(p['ticker'], p['ticker']),
                 'fund': KID_FUNDS.get(p['ticker']),
+                'day_change': round(p['shares'] * (price - prev_close[p['ticker']]), 4)
+                              if prev_close.get(p['ticker']) else 0,
                 'shares': p['shares'], 'cost_basis': round(p['cost_basis'], 2),
                 'current_price': round(price, 2), 'current_value': round(cur, 2),
                 'gain_loss': round(gain, 2),
                 'gain_pct': round(gain / p['cost_basis'] * 100, 2) if p['cost_basis'] > 0 else 0,
             })
+            # Estimated from the shares held now; the broker statement is the record.
+            for date, per_share in dividends.get(p['ticker'], []):
+                paid.append({'date': date, 'ticker': p['ticker'],
+                             'name': KID_COMPANIES.get(p['ticker'], p['ticker']),
+                             'fund': KID_FUNDS.get(p['ticker']),
+                             'amount': round(p['shares'] * per_share, 4)})
+        paid.sort(key=lambda d: d['date'], reverse=True)
         kids.append({
+            'dividends': paid,
+            'day_change': round(sum(h['day_change'] for h in holdings), 2),
             'name': k['name'], 'color': k['color'], 'icon': k.get('icon'), 'cash': round(k['cash'], 2),
             'put_in': round(put_in, 2), 'value': round(value, 2),
             'gain': round(value - put_in, 2),
@@ -341,7 +384,33 @@ def build_kids_data():
         'kids': kids,
         'history': [{'date': d, 'kids': history[d]} for d in sorted(history)],
         'today': build_kids_today(tickers),
+        'future': {'years': KID_FUTURE_YEARS, 'real_rate': KID_FUTURE_REAL_RATE},
     }
+
+
+def fetch_kids_extras(tickers):
+    """Yesterday's close (for today's star company) and dividends since the start date."""
+    prev_close, dividends = {}, {}
+    today_ny = datetime.now(ZoneInfo('America/New_York')).date()
+    for t in tickers:
+        try:
+            tk = yf.Ticker(t)
+            # The last 5-minute bar before today (New York date). Daily history can lag a day,
+            # which would overstate today's move.
+            bars = tk.history(period='5d', interval='5m', auto_adjust=False)['Close'].dropna()
+            before = bars[[d.date() < today_ny for d in bars.index]]
+            if len(before):
+                prev_close[t] = float(before.iloc[-1])
+            divs = tk.dividends
+            out = []
+            for ts, amt in divs.items():
+                d = ts.strftime('%Y-%m-%d')
+                if d > KIDS_START_DATE and float(amt) > 0:
+                    out.append((d, float(amt)))
+            dividends[t] = out
+        except Exception as e:
+            print(f"Extras for {t} failed: {e}")
+    return prev_close, dividends
 
 
 def build_kids_today(tickers):

@@ -406,7 +406,37 @@
   .kid-place { display:inline-block; background:rgba(255,255,255,0.6); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:800; margin-top:6px; }
   .kid-tab .kid-icon { vertical-align:-4px; margin-right:6px; }
   .f-name .kid-icon { vertical-align:-5px; }
-  .lane .place { top:2px; left:0; }
+  .coin-tray { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:flex-end; min-height:70px; padding:10px 6px 14px;
+    background:linear-gradient(#161b22 70%, #21262d); border-bottom:5px solid #30363d; border-radius:12px; overflow:hidden; }
+  .coin, .bill { display:inline-flex; align-items:center; justify-content:center; font-weight:900; color:#3b2a10;
+    animation:coinDrop 0.7s cubic-bezier(.3,1.5,.5,1) both; }
+  .coin { border-radius:50%; box-shadow:inset 0 -3px 0 rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.5); }
+  .coin.dollar { width:54px; height:54px; font-size:17px; background:radial-gradient(circle at 35% 30%, #ffe680, #e0a800); border:3px solid #b98900; }
+  .coin.quarter { width:48px; height:48px; font-size:14px; background:radial-gradient(circle at 35% 30%, #f4f6f8, #a9b1ba); border:3px solid #7f8791; }
+  .coin.nickel { width:40px; height:40px; font-size:13px; background:radial-gradient(circle at 35% 30%, #eef0f2, #a3abb4); border:3px solid #7f8791; }
+  .coin.dime { width:32px; height:32px; font-size:10px; background:radial-gradient(circle at 35% 30%, #f4f6f8, #b3bac2); border:2px solid #7f8791; }
+  .coin.penny { width:36px; height:36px; font-size:12px; background:radial-gradient(circle at 35% 30%, #f0a36b, #b5652d); border:3px solid #8a4a1f; color:#3a1a05; }
+  .bill { width:92px; height:44px; border-radius:6px; font-size:18px; color:#0d3b1e; background:#8fd6a0; border:3px solid #3f8f55; }
+  @keyframes coinDrop { 0% { transform:translateY(-220px) rotate(-40deg); opacity:0; } 60% { opacity:1; } 100% { transform:none; opacity:1; } }
+  .coin-sum { font-size:16px; font-weight:600; text-align:center; margin-top:12px; line-height:1.45; }
+  .coin-sum b { font-weight:900; }
+  .star-row { display:flex; align-items:center; gap:16px; }
+  .star-logo { position:relative; flex:none; }
+  .g-logo.big { width:84px; height:84px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; }
+  .g-logo.big img { width:62%; height:62%; object-fit:contain; }
+  .star { position:absolute; top:-14px; right:-12px; font-size:34px; animation:starSpin 2.4s ease-in-out infinite; }
+  @keyframes starSpin { 0%,100% { transform:rotate(-12deg) scale(1); } 50% { transform:rotate(12deg) scale(1.2); } }
+  .star-text { font-size:17px; font-weight:600; line-height:1.45; }
+  .future { display:flex; justify-content:center; align-items:flex-end; gap:36px; height:190px; }
+  .f-col { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; width:110px; }
+  .f-bar { width:100%; border-radius:12px 12px 0 0; flex:none; }
+  .f-amt { font-size:15px; font-weight:800; margin-bottom:6px; }
+  .f-amt.big { font-size:22px; font-weight:900; }
+  .f-cap { font-size:13px; font-weight:700; color:var(--text-dim); margin-top:6px; }
+  .sort-row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:-4px 0 12px; font-size:12px; color:var(--text-dim); }
+  .sort-btn { font:inherit; font-size:12px; font-weight:600; color:var(--text-dim); background:var(--card); border:1px solid var(--border);
+    border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .sort-btn.active { color:var(--blue); border-color:var(--blue); }
   .kid-chart .now { font-size:16px; font-weight:700; margin:-4px 0 10px; }
 </style>
 </head>
@@ -588,6 +618,21 @@ function renderLegacy(l, timestamp) {
   html += '  <span>Started Dec 22, 2026</span>';
   html += '</div>';
 
+  if (l.at_85 && l.at_85.scenarios) {
+    html += '<div class="holdings-header"><h2>At 85</h2><span class="count">' + fmtD(l.at_85.years, 0) +
+            ' years from now, in today\'s dollars</span></div>';
+    html += '<div class="sleeves">';
+    for (let sc of l.at_85.scenarios) {
+      html += '<div class="sleeve-card">';
+      html += '  <div class="label">' + sc.label + '</div>';
+      html += '  <div class="value">$' + fmtBig(sc.value) + '</div>';
+      html += '  <div class="sub">' + fmtD(sc.real_rate, 1) + '% a year after inflation | ' + fmtD(sc.multiple, 0) + 'x</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    html += '<div class="info-bar"><span>' + l.at_85.note + '</span></div>';
+  }
+
   html += '<div class="sleeves">';
   for (let name of ['Core', 'Discretionary']) {
     let sl = (l.sleeves || {})[name];
@@ -595,8 +640,9 @@ function renderLegacy(l, timestamp) {
     html += '<div class="sleeve-card">';
     html += '  <div class="label">' + name + '</div>';
     html += '  <div class="value">$' + fmt(sl.value) + '</div>';
+    let slPct = sl.cost_basis > 0 ? sl.gain_loss / sl.cost_basis * 100 : 0;
     html += '  <div class="sub">' + fmtD(sl.weight, 1) + '% of fund | <span class="' + cls(sl.gain_loss) + '">' +
-            sign(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + '</span></div>';
+            sign(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + ' (' + sign(slPct) + fmtD(Math.abs(slPct), 2) + '%)</span></div>';
     html += '</div>';
   }
   html += '</div>';
@@ -609,8 +655,9 @@ function renderLegacy(l, timestamp) {
       html += '<div class="sleeve-card">';
       html += '  <div class="label">Held at ' + name + '</div>';
       html += '  <div class="value">$' + fmt(ac.value) + '</div>';
+      let acPct = ac.cost_basis > 0 ? ac.gain_loss / ac.cost_basis * 100 : 0;
       html += '  <div class="sub">' + fmtD(ac.weight, 1) + '% of fund | <span class="' + cls(ac.gain_loss) + '">' +
-              sign(ac.gain_loss) + '$' + fmt(Math.abs(ac.gain_loss)) + '</span></div>';
+              sign(ac.gain_loss) + '$' + fmt(Math.abs(ac.gain_loss)) + ' (' + sign(acPct) + fmtD(Math.abs(acPct), 2) + '%)</span></div>';
       html += '</div>';
     }
     html += '</div>';
@@ -627,7 +674,13 @@ function renderLegacy(l, timestamp) {
             '. Totals exclude these positions.</span></div>';
   }
 
-  let holdings = l.holdings.slice().sort((a,b) => b.current_value - a.current_value);
+  let sortKey = { value: 'current_value', gain: 'gain_loss', pct: 'gain_pct' }[LSORT] || 'current_value';
+  html += '<div class="sort-row"><span>Sort by</span>';
+  for (let o of [['value', 'Total value'], ['gain', '$ gain'], ['pct', '% gain']]) {
+    html += '<button class="sort-btn' + (LSORT === o[0] ? ' active' : '') + '" onclick="setLegacySort(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }
+  html += '</div>';
+  let holdings = l.holdings.slice().sort((a,b) => b[sortKey] - a[sortKey]);
   let maxWeight = Math.max.apply(null, holdings.map(h => h.weight).concat([1]));
 
   for (let h of holdings) {
@@ -771,33 +824,94 @@ function kidChart(kid, k) {
   return s;
 }
 
-// Gold, silver and bronze trophies, by place in the race.
-const TROPHY = [
-  { cup: '#ffc93c', dark: '#c98a00', word: 'Gold', place: '1st place' },
-  { cup: '#d5dbe3', dark: '#8a94a3', word: 'Silver', place: '2nd place' },
-  { cup: '#d98a4e', dark: '#9a5524', word: 'Bronze', place: '3rd place' }
+// The extra money as real coins and bills, biggest first.
+const COINS = [
+  { c: 2000, cls: 'bill', label: '$20', one: 'twenty-dollar bill', many: 'twenty-dollar bills' },
+  { c: 1000, cls: 'bill', label: '$10', one: 'ten-dollar bill', many: 'ten-dollar bills' },
+  { c: 500,  cls: 'bill', label: '$5',  one: 'five-dollar bill', many: 'five-dollar bills' },
+  { c: 100,  cls: 'coin dollar',  label: '$1',  one: 'dollar coin', many: 'dollar coins' },
+  { c: 25,   cls: 'coin quarter', label: '25\u00A2', one: 'quarter', many: 'quarters' },
+  { c: 10,   cls: 'coin dime',    label: '10\u00A2', one: 'dime', many: 'dimes' },
+  { c: 5,    cls: 'coin nickel',  label: '5\u00A2',  one: 'nickel', many: 'nickels' },
+  { c: 1,    cls: 'coin penny',   label: '1\u00A2',  one: 'penny', many: 'pennies' }
 ];
 
-function kidTrophy(rank, px) {
-  let t = TROPHY[rank];
-  if (!t) return '';
-  return '<span class="kid-icon" style="width:' + px + 'px;height:' + px + 'px" title="' + t.word + ' trophy">' +
-    '<svg viewBox="0 0 64 64">' +
-    '<path d="M16 12 H6 v6 a12 12 0 0 0 12 12" fill="none" stroke="' + t.dark + '" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M48 12 H58 v6 a12 12 0 0 1 -12 12" fill="none" stroke="' + t.dark + '" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M16 6 H48 V22 a16 16 0 0 1 -32 0 Z" fill="' + t.cup + '" stroke="' + t.dark + '" stroke-width="2.5" stroke-linejoin="round"/>' +
-    '<rect x="28" y="37" width="8" height="10" fill="' + t.dark + '"/>' +
-    '<rect x="18" y="47" width="28" height="9" rx="3" fill="' + t.cup + '" stroke="' + t.dark + '" stroke-width="2.5"/>' +
-    '<path d="M24 11 v10 a9 9 0 0 0 3 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
-    '<text x="33" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="' + t.dark + '" font-family="-apple-system,Segoe UI,sans-serif">' + (rank + 1) + '</text>' +
-    '</svg></span>';
+function kidCoins(kid) {
+  let cents = Math.round(kid.gain * 100);
+  let s = '<div class="kid-card"><h3>Your extra money in coins</h3>';
+  if (cents <= 0) {
+    s += '<div class="hint" style="margin-top:0">No extra coins right now. Prices go up and down. They will come back!</div></div>';
+    return s;
+  }
+  let left = cents, parts = [], n = 0;
+  s += '<div class="coin-tray">';
+  for (let d of COINS) {
+    let count = Math.floor(left / d.c);
+    left -= count * d.c;
+    if (!count) continue;
+    parts.push(count + ' ' + (count === 1 ? d.one : d.many));
+    for (let i = 0; i < count; i++) {
+      s += '<span class="' + d.cls + '" style="animation-delay:' + (n * 0.13).toFixed(2) + 's">' + d.label + '</span>';
+      n++;
+    }
+  }
+  s += '</div>';
+  s += '<div class="coin-sum">' + parts.join(' + ') + ' = <b>' + kidMoney(kid.gain) + '</b></div>';
+  s += '</div>';
+  return s;
 }
 
-// Place of each child by percent growth: { name: 0 for first, 1 for second, ... }
-function kidRanks(kids) {
-  let out = {};
-  kids.slice().sort((a, b) => b.gain_pct - a.gain_pct).forEach(function (c, i) { out[c.name] = i; });
-  return out;
+function kidStar(kid) {
+  let best = null;
+  for (let h of kid.holdings) if (!best || (h.day_change || 0) > (best.day_change || 0)) best = h;
+  let s = '<div class="kid-card star-card"><h3>Today\'s star company</h3>';
+  if (!best || Math.round((best.day_change || 0) * 100) <= 0) {
+    s += '<div class="hint" style="margin-top:0">No star yet today. Everybody is resting.</div></div>';
+    return s;
+  }
+  s += '<div class="star-row"><div class="star-logo"><div class="g-logo big">' + kidMark(best, 72) +
+       '</div><span class="star">\u2B50</span></div>';
+  s += '<div class="star-text"><b>' + best.name + '</b> was your best helper today.<br>It added <b>' +
+       kidMoney(best.day_change) + '</b> so far.</div></div></div>';
+  return s;
+}
+
+function kidFuture(kid, f) {
+  if (!f) return '';
+  let mult = Math.pow(1 + f.real_rate, f.years);
+  let later = kid.value * mult;
+  let s = '<div class="kid-card"><h3>' + f.years + ' years from now</h3>';
+  s += '<div class="future">';
+  s += '<div class="f-col"><div class="f-amt">$' + fmt(kid.value) + '</div><div class="f-bar" style="height:' +
+       Math.max(130 / mult, 8).toFixed(0) + 'px;background:#58a6ff"></div><div class="f-cap">Today</div></div>';
+  s += '<div class="f-col"><div class="f-amt big">$' + fmt(later) + '</div><div class="f-bar" style="height:130px;background:' +
+       kid.color + '"></div><div class="f-cap">In ' + f.years + ' years</div></div>';
+  s += '</div>';
+  s += '<div class="coin-sum">If you leave it alone, your <b>$' + kid.value.toFixed(2) + '</b> could grow to about <b>$' +
+       fmt(later) + '</b> by the time you are grown up. That is with inflation, so it is what it would buy today.</div>';
+  s += '<div class="hint">A guess, not a promise: ' + (f.real_rate * 100).toFixed(0) +
+       '% growth a year after inflation, with no new money added.</div>';
+  s += '</div>';
+  return s;
+}
+
+function kidDividends(kid) {
+  let ds = kid.dividends || [];
+  let s = '<div class="kid-card"><h3>Dividend days</h3>';
+  if (!ds.length) {
+    s += '<div class="hint" style="margin-top:0">A dividend is a little thank-you money a company sends you just for owning a piece. ' +
+         'None yet. Your first one will show up here when it comes!</div></div>';
+    return s;
+  }
+  let total = ds.reduce((a, d) => a + d.amount, 0);
+  s += '<div class="coin-sum" style="margin:0 0 8px">Companies have sent you <b>' + kidMoney(total) + '</b> just for owning a piece!</div>';
+  for (let d of ds) {
+    s += '<div class="gift"><div class="g-logo">' + kidMark(d, 44) + '</div><div class="g-text"><b>' + d.name +
+         '</b> sent you a thank-you<br><span style="font-size:12px;color:var(--text-dim)">' + d.date + '</span></div>' +
+         '<span class="g-pill up">+' + (d.amount < 0.005 ? 'less than 1\u00A2' : kidMoney(d.amount)) + '</span></div>';
+  }
+  s += '</div>';
+  return s;
 }
 
 // The three accounts as a race, placed by how much each has grown.
@@ -818,7 +932,7 @@ function kidRace(kids) {
   order.forEach(function (c, i) {
     let p = (c.gain_pct - lo) / (hi - lo);
     s += '<div class="lane">';
-    s += '<div class="place">' + kidTrophy(i, 26) + '</div>';
+    s += '<div class="place">' + places[i] + '</div>';
     s += '<div class="start" style="left:calc((100% - 150px) * ' + ((0 - lo) / (hi - lo)).toFixed(4) + ' + 55px)"></div>';
     s += '<div class="racer" data-p="' + p.toFixed(4) + '" style="--p:' + (RACE_RAN ? p.toFixed(4) : 0) + '">' +
          kidIcon(c, 46) + '<div class="r-label" style="color:' + c.color + '">' + c.name + ' ' +
@@ -840,16 +954,12 @@ function startRace() {
 }
 
 function renderKidPage(kid, k) {
-  let rank = kidRanks(k.kids)[kid.name];
   let up = kid.gain >= 0;
   let html = '';
 
   html += '<div class="kid-banner" style="background:' + kid.color + '">';
-  html += '  <div class="banner-top">' + kidIcon(kid, 64) + kidTrophy(rank, 64) + '</div>';
+  html += '  <div class="banner-top">' + kidIcon(kid, 64) + '</div>';
   html += '  <div class="kid-name">' + kid.name + '\'s Money</div>';
-  if (TROPHY[rank]) {
-    html += '  <div class="kid-place">' + TROPHY[rank].word + ' trophy: ' + TROPHY[rank].place + ' in the race right now</div>';
-  }
   html += '  <div class="kid-value">$' + kid.value.toFixed(2) + '</div>';
   if (up) {
     html += '  <div class="kid-story">You put in <b>$' + kid.put_in.toFixed(2) + '</b>. Now you have <b>$' +
@@ -860,6 +970,9 @@ function renderKidPage(kid, k) {
             '</b> less for now. Prices go up and down, so we wait.</div>';
   }
   html += '</div>';
+
+  html += kidStar(kid);
+  html += kidCoins(kid);
 
   // Put in versus grown
   let base = Math.max(kid.put_in, kid.value, 0.01);
@@ -926,6 +1039,9 @@ function renderKidPage(kid, k) {
   html += kidChart(kid, k);
   html += '</div>';
 
+  html += kidFuture(kid, k.future);
+  html += kidDividends(kid);
+
   // Detail for the grown-ups
   html += '<div class="kid-card">';
   html += '  <h3>For the grown-ups</h3>';
@@ -964,14 +1080,13 @@ function renderKids(k, timestamp) {
   let names = k.kids.map(c => c.name);
   if (KID !== 'all' && names.indexOf(KID) < 0) KID = 'all';
 
-  let ranks = kidRanks(k.kids);
   let html = '<div class="kid-tabs">';
   html += '<button class="kid-tab' + (KID === 'all' ? ' active' : '') + '" style="' +
           (KID === 'all' ? 'background:#e6edf3;border-color:#e6edf3' : '') + '" onclick="setKid(\'all\')">Everyone</button>';
   for (let c of k.kids) {
     let on = KID === c.name;
     html += '<button class="kid-tab' + (on ? ' active' : '') + '" style="border-color:' + c.color +
-            (on ? ';background:' + c.color : '') + '" onclick="setKid(\'' + c.name + '\')">' + kidTrophy(ranks[c.name], 20) + c.name + '</button>';
+            (on ? ';background:' + c.color : '') + '" onclick="setKid(\'' + c.name + '\')">' + c.name + '</button>';
   }
   html += '</div>';
 
@@ -981,7 +1096,7 @@ function renderKids(k, timestamp) {
     for (let c of k.kids) {
       html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
       html += '  <div class="f-face">' + kidIcon(c, 48) + '</div>';
-      html += '  <div class="f-name">' + kidTrophy(ranks[c.name], 26) + ' ' + c.name + '</div>';
+      html += '  <div class="f-name">' + c.name + '</div>';
       html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
       html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';
       html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidMark(h, 30) + '</span>').join('') + '</div>';
@@ -1002,6 +1117,15 @@ function renderKids(k, timestamp) {
   document.getElementById('dashboard').innerHTML = html;
   if (KID === 'all') startRace();
 }
+
+function fmtBig(v) {
+  if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
+  return fmt(v);
+}
+
+let LSORT = 'value';
+function setLegacySort(k) { LSORT = k; render(); }
 
 let DATA = null;
 let KID = 'all';

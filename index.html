@@ -402,6 +402,11 @@
     transition:left 1.6s cubic-bezier(.2,.9,.3,1.1);
   }
   .racer .r-label { font-size:13px; font-weight:800; white-space:nowrap; margin-top:2px; }
+  .banner-top { display:flex; justify-content:center; align-items:flex-end; gap:14px; margin-bottom:4px; }
+  .kid-place { display:inline-block; background:rgba(255,255,255,0.6); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:800; margin-top:6px; }
+  .kid-tab .kid-icon { vertical-align:-4px; margin-right:6px; }
+  .f-name .kid-icon { vertical-align:-5px; }
+  .lane .place { top:2px; left:0; }
   .kid-chart .now { font-size:16px; font-weight:700; margin:-4px 0 10px; }
 </style>
 </head>
@@ -766,6 +771,35 @@ function kidChart(kid, k) {
   return s;
 }
 
+// Gold, silver and bronze trophies, by place in the race.
+const TROPHY = [
+  { cup: '#ffc93c', dark: '#c98a00', word: 'Gold', place: '1st place' },
+  { cup: '#d5dbe3', dark: '#8a94a3', word: 'Silver', place: '2nd place' },
+  { cup: '#d98a4e', dark: '#9a5524', word: 'Bronze', place: '3rd place' }
+];
+
+function kidTrophy(rank, px) {
+  let t = TROPHY[rank];
+  if (!t) return '';
+  return '<span class="kid-icon" style="width:' + px + 'px;height:' + px + 'px" title="' + t.word + ' trophy">' +
+    '<svg viewBox="0 0 64 64">' +
+    '<path d="M16 12 H6 v6 a12 12 0 0 0 12 12" fill="none" stroke="' + t.dark + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M48 12 H58 v6 a12 12 0 0 1 -12 12" fill="none" stroke="' + t.dark + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M16 6 H48 V22 a16 16 0 0 1 -32 0 Z" fill="' + t.cup + '" stroke="' + t.dark + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<rect x="28" y="37" width="8" height="10" fill="' + t.dark + '"/>' +
+    '<rect x="18" y="47" width="28" height="9" rx="3" fill="' + t.cup + '" stroke="' + t.dark + '" stroke-width="2.5"/>' +
+    '<path d="M24 11 v10 a9 9 0 0 0 3 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
+    '<text x="33" y="26" text-anchor="middle" font-size="15" font-weight="900" fill="' + t.dark + '" font-family="-apple-system,Segoe UI,sans-serif">' + (rank + 1) + '</text>' +
+    '</svg></span>';
+}
+
+// Place of each child by percent growth: { name: 0 for first, 1 for second, ... }
+function kidRanks(kids) {
+  let out = {};
+  kids.slice().sort((a, b) => b.gain_pct - a.gain_pct).forEach(function (c, i) { out[c.name] = i; });
+  return out;
+}
+
 // The three accounts as a race, placed by how much each has grown.
 let RACE_RAN = false;
 function kidRace(kids) {
@@ -784,7 +818,7 @@ function kidRace(kids) {
   order.forEach(function (c, i) {
     let p = (c.gain_pct - lo) / (hi - lo);
     s += '<div class="lane">';
-    s += '<div class="place">' + places[i] + '</div>';
+    s += '<div class="place">' + kidTrophy(i, 26) + '</div>';
     s += '<div class="start" style="left:calc((100% - 150px) * ' + ((0 - lo) / (hi - lo)).toFixed(4) + ' + 55px)"></div>';
     s += '<div class="racer" data-p="' + p.toFixed(4) + '" style="--p:' + (RACE_RAN ? p.toFixed(4) : 0) + '">' +
          kidIcon(c, 46) + '<div class="r-label" style="color:' + c.color + '">' + c.name + ' ' +
@@ -806,12 +840,16 @@ function startRace() {
 }
 
 function renderKidPage(kid, k) {
+  let rank = kidRanks(k.kids)[kid.name];
   let up = kid.gain >= 0;
   let html = '';
 
   html += '<div class="kid-banner" style="background:' + kid.color + '">';
-  html += '  ' + kidIcon(kid, 64);
+  html += '  <div class="banner-top">' + kidIcon(kid, 64) + kidTrophy(rank, 64) + '</div>';
   html += '  <div class="kid-name">' + kid.name + '\'s Money</div>';
+  if (TROPHY[rank]) {
+    html += '  <div class="kid-place">' + TROPHY[rank].word + ' trophy: ' + TROPHY[rank].place + ' in the race right now</div>';
+  }
   html += '  <div class="kid-value">$' + kid.value.toFixed(2) + '</div>';
   if (up) {
     html += '  <div class="kid-story">You put in <b>$' + kid.put_in.toFixed(2) + '</b>. Now you have <b>$' +
@@ -926,13 +964,14 @@ function renderKids(k, timestamp) {
   let names = k.kids.map(c => c.name);
   if (KID !== 'all' && names.indexOf(KID) < 0) KID = 'all';
 
+  let ranks = kidRanks(k.kids);
   let html = '<div class="kid-tabs">';
   html += '<button class="kid-tab' + (KID === 'all' ? ' active' : '') + '" style="' +
           (KID === 'all' ? 'background:#e6edf3;border-color:#e6edf3' : '') + '" onclick="setKid(\'all\')">Everyone</button>';
   for (let c of k.kids) {
     let on = KID === c.name;
     html += '<button class="kid-tab' + (on ? ' active' : '') + '" style="border-color:' + c.color +
-            (on ? ';background:' + c.color : '') + '" onclick="setKid(\'' + c.name + '\')">' + c.name + '</button>';
+            (on ? ';background:' + c.color : '') + '" onclick="setKid(\'' + c.name + '\')">' + kidTrophy(ranks[c.name], 20) + c.name + '</button>';
   }
   html += '</div>';
 
@@ -942,7 +981,7 @@ function renderKids(k, timestamp) {
     for (let c of k.kids) {
       html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
       html += '  <div class="f-face">' + kidIcon(c, 48) + '</div>';
-      html += '  <div class="f-name">' + c.name + '</div>';
+      html += '  <div class="f-name">' + kidTrophy(ranks[c.name], 26) + ' ' + c.name + '</div>';
       html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
       html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';
       html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidMark(h, 30) + '</span>').join('') + '</div>';

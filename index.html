@@ -375,6 +375,34 @@
   .family-card .f-logos span { width:30px; height:30px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
   .family-card .f-logos img { width:62%; height:62%; object-fit:contain; }
   @media (max-width: 480px) { .kid-banner .kid-value { font-size:52px; } }
+  .bubble .logo, .gift .g-logo, .family-card .f-logos span { position:relative; }
+  .mosaic {
+    width:100%; height:100%; border-radius:50%; overflow:hidden; background:#fff;
+    display:grid; grid-template-columns:repeat(var(--n), 1fr); gap:3%; padding:7%; align-content:center;
+  }
+  .mosaic img { width:100% !important; height:auto !important; aspect-ratio:1; object-fit:contain; display:block; }
+  .m-badge {
+    position:absolute; left:50%; bottom:-6px; transform:translateX(-50%);
+    background:#0d1117; color:#fff; border:2px solid #fff; border-radius:999px;
+    font-size:15px; font-weight:900; padding:2px 12px; white-space:nowrap;
+  }
+  .m-num { font-size:11px; font-weight:900; color:#0d1117; }
+  .kid-icon { display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+  .kid-icon svg { width:100%; height:100%; display:block; }
+  .kid-banner .kid-icon { margin-bottom:4px; }
+  .race .lead { font-size:16px; font-weight:700; margin:-4px 0 12px; }
+  .lane { position:relative; height:86px; border-top:2px dashed var(--border); }
+  .lane:last-of-type { border-bottom:2px dashed var(--border); }
+  .lane .start { position:absolute; top:0; bottom:0; width:3px; background:var(--text-dim); opacity:0.5; }
+  .lane .finish { position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:30px; }
+  .lane .place { position:absolute; left:4px; top:4px; font-size:11px; font-weight:800; color:var(--text-dim); letter-spacing:0.5px; }
+  .racer {
+    position:absolute; top:8px; width:110px; text-align:center;
+    left:calc((100% - 150px) * var(--p));
+    transition:left 1.6s cubic-bezier(.2,.9,.3,1.1);
+  }
+  .racer .r-label { font-size:13px; font-weight:800; white-space:nowrap; margin-top:2px; }
+  .kid-chart .now { font-size:16px; font-weight:700; margin:-4px 0 10px; }
 </style>
 </head>
 <body>
@@ -642,12 +670,61 @@ function kidLogo(ticker) {
   return '<img src="logos/' + ticker + '.png" alt="' + ticker + '" onerror="this.style.display=\'none\'">';
 }
 
-function kidChart(kid, history) {
-  let pts = (history || []).filter(p => p.kids && p.kids[kid.name])
-    .map(p => ({ date: p.date, value: p.kids[kid.name].value, put: p.kids[kid.name].put_in }));
-  if (pts.length < 2) {
-    return '<div class="hint" style="margin-top:0">Your chart starts today. Come back tomorrow to see the first line!</div>';
+// Small logos used to draw the two funds as "lots of companies in one circle".
+const FUND_LOGOS = {
+  100: ['AAPL','MSFT','NVDA','AMZN','GOOG','META','TSLA','NFLX','COST','SBUX','AMD','PEP','ADBE','CSCO','INTC','QCOM',
+        'BKNG','PYPL','ABNB','AVGO'],
+  500: ['DIS','MCD','NKE','KO','WMT','AAPL','HD','V','AMZN','TGT','JPM','MA','GOOG','UPS','F','CMG','MSFT','BA','PG','JNJ',
+        'TSLA','XOM','NFLX','CAT','META','T','VZ','LOW','NVDA','IBM','UBER','ORCL','BAC','GS','PFE','CVX','COST','SBUX',
+        'UNH','CRM','PEP','AMD','ADBE','CSCO','INTC','QCOM','BKNG','PYPL','ABNB']
+};
+
+// A holding's picture: one logo for a company, a circle of many small logos for a fund.
+function kidMark(h, size) {
+  if (!h.fund) return kidLogo(h.ticker);
+  if (size < 40) return '<span class="m-num">' + h.fund + '</span>';
+  let n = size < 60 ? 3 : (h.fund >= 500 ? 7 : 4);
+  let list = FUND_LOGOS[h.fund] || FUND_LOGOS[100];
+  let out = '<div class="mosaic" style="--n:' + n + '">';
+  for (let i = 0; i < n * n; i++) {
+    out += '<img src="logos/mini/' + list[i % list.length] + '.png" alt="" onerror="this.style.visibility=\'hidden\'">';
   }
+  out += '</div>';
+  if (size >= 60) out += '<span class="m-badge">' + h.fund + '</span>';
+  return out;
+}
+
+const KID_ICONS = {
+  liberty: '<span style="font-size:0.9em">\uD83D\uDDFD</span>',
+  pacifier: '<svg viewBox="0 0 64 64"><circle cx="32" cy="49" r="10" fill="none" stroke="#7e57c2" stroke-width="5"/>' +
+            '<ellipse cx="32" cy="15" rx="9" ry="11" fill="#ffd9a8" stroke="#e0a868" stroke-width="2"/>' +
+            '<ellipse cx="32" cy="33" rx="24" ry="13" fill="#ff7eb6" stroke="#d9488b" stroke-width="2"/>' +
+            '<circle cx="32" cy="33" r="6" fill="#fff"/><circle cx="17" cy="33" r="2.5" fill="#d9488b"/>' +
+            '<circle cx="47" cy="33" r="2.5" fill="#d9488b"/></svg>',
+  bus: '<svg viewBox="0 0 72 56"><rect x="3" y="4" width="66" height="42" rx="7" fill="#e53935" stroke="#9b1c1c" stroke-width="2"/>' +
+       '<rect x="8" y="9" width="10" height="10" rx="2" fill="#cfeeff"/><rect x="21" y="9" width="10" height="10" rx="2" fill="#cfeeff"/>' +
+       '<rect x="34" y="9" width="10" height="10" rx="2" fill="#cfeeff"/><rect x="47" y="9" width="10" height="10" rx="2" fill="#cfeeff"/>' +
+       '<rect x="60" y="9" width="6" height="10" rx="2" fill="#cfeeff"/>' +
+       '<rect x="3" y="22" width="66" height="4" fill="#ffd54f"/>' +
+       '<rect x="8" y="29" width="10" height="9" rx="2" fill="#cfeeff"/><rect x="21" y="29" width="10" height="9" rx="2" fill="#cfeeff"/>' +
+       '<rect x="34" y="29" width="10" height="9" rx="2" fill="#cfeeff"/><rect x="47" y="29" width="8" height="15" rx="2" fill="#7a1414"/>' +
+       '<rect x="58" y="29" width="8" height="9" rx="2" fill="#cfeeff"/>' +
+       '<circle cx="18" cy="47" r="6" fill="#222"/><circle cx="18" cy="47" r="2.5" fill="#bbb"/>' +
+       '<circle cx="52" cy="47" r="6" fill="#222"/><circle cx="52" cy="47" r="2.5" fill="#bbb"/></svg>'
+};
+
+function kidIcon(kid, px) {
+  let inner = KID_ICONS[kid.icon] || kid.name.charAt(0);
+  return '<span class="kid-icon" style="width:' + px + 'px;height:' + px + 'px;font-size:' + px + 'px">' + inner + '</span>';
+}
+
+function clock(t) {
+  let p = t.split(':'), h = parseInt(p[0], 10);
+  return ((h + 11) % 12 + 1) + ':' + p[1] + (h < 12 ? ' AM' : ' PM');
+}
+
+// One line chart: pts = [{label, value, put}]
+function kidLine(kid, pts) {
   let W = 600, H = 140, pad = 8;
   let all = pts.map(p => p.value).concat(pts.map(p => p.put));
   let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
@@ -661,16 +738,79 @@ function kidChart(kid, history) {
   s += '<path d="' + line('value') + '" fill="none" stroke="' + kid.color + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
   s += '<circle cx="' + x(last).toFixed(1) + '" cy="' + y(pts[last].value).toFixed(1) + '" r="7" fill="' + kid.color + '"/>';
   s += '</svg>';
-  s += '<div class="axis"><span>' + pts[0].date + '</span><span>' + pts[last].date + '</span></div>';
-  s += '<div class="hint">Solid line: what your money is worth. Dotted line: what was put in.</div>';
+  s += '<div class="axis"><span>' + pts[0].label + '</span><span>' + pts[last].label + '</span></div>';
   return s;
 }
 
-function renderKidPage(kid, history) {
+function kidChart(kid, k) {
+  let s = '';
+  let t = k.today;
+  let day = t && t.points ? t.points.filter(p => p.kids && p.kids[kid.name] !== undefined)
+    .map(p => ({ label: clock(p.t), value: p.kids[kid.name], put: kid.put_in })) : [];
+  if (day.length >= 2) {
+    let move = day[day.length - 1].value - day[0].value;
+    let cents = Math.round(move * 100);
+    s += '<div class="now">' + (cents > 0 ? 'Up ' + kidMoney(move) + ' since this morning!' :
+         cents < 0 ? 'Down ' + kidMoney(move) + ' since this morning.' : 'Same as this morning.') + '</div>';
+    s += kidLine(kid, day);
+    s += '<div class="hint">Today (' + t.date + ', New York time). The wiggly line is your money. The dotted line is what was put in.</div>';
+  }
+  let hist = (k.history || []).filter(p => p.kids && p.kids[kid.name])
+    .map(p => ({ label: p.date, value: p.kids[kid.name].value, put: p.kids[kid.name].put_in }));
+  if (hist.length >= 2) {
+    s += '<h3 style="margin-top:18px">Since the start</h3>' + kidLine(kid, hist);
+    s += '<div class="hint">One dot for every day since ' + hist[0].label + '.</div>';
+  } else if (!s) {
+    s = '<div class="hint" style="margin-top:0">Your chart starts today. Come back soon to see the line!</div>';
+  }
+  return s;
+}
+
+// The three accounts as a race, placed by how much each has grown.
+let RACE_RAN = false;
+function kidRace(kids) {
+  let order = kids.slice().sort((a, b) => b.gain_pct - a.gain_pct);
+  let lo = Math.min(0, order[order.length - 1].gain_pct);
+  let hi = Math.max(order[0].gain_pct, 0) * 1.12;
+  if (hi - lo < 0.0001) hi = lo + 1;
+  let places = ['1ST', '2ND', '3RD', '4TH', '5TH'];
+  let s = '<div class="kid-card race"><h3>The Great Money Race</h3>';
+  if (order.length > 1) {
+    let gap = order[0].gain - order[1].gain;
+    s += '<div class="lead">' + (Math.round(gap * 100) > 0
+      ? order[0].name + ' is in the lead by ' + kidMoney(gap) + '!'
+      : 'It is a tie at the front!') + '</div>';
+  }
+  order.forEach(function (c, i) {
+    let p = (c.gain_pct - lo) / (hi - lo);
+    s += '<div class="lane">';
+    s += '<div class="place">' + places[i] + '</div>';
+    s += '<div class="start" style="left:calc((100% - 150px) * ' + ((0 - lo) / (hi - lo)).toFixed(4) + ' + 55px)"></div>';
+    s += '<div class="racer" data-p="' + p.toFixed(4) + '" style="--p:' + (RACE_RAN ? p.toFixed(4) : 0) + '">' +
+         kidIcon(c, 46) + '<div class="r-label" style="color:' + c.color + '">' + c.name + ' ' +
+         (c.gain >= 0 ? '+' : '-') + kidMoney(c.gain) + '</div></div>';
+    s += '<div class="finish">\uD83C\uDFC1</div>';
+    s += '</div>';
+  });
+  s += '<div class="hint">Everyone starts at the grey line. The more your money grows, the farther you go.</div></div>';
+  return s;
+}
+
+function startRace() {
+  RACE_RAN = true;
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      document.querySelectorAll('.racer').forEach(function (el) { el.style.setProperty('--p', el.dataset.p); });
+    });
+  });
+}
+
+function renderKidPage(kid, k) {
   let up = kid.gain >= 0;
   let html = '';
 
   html += '<div class="kid-banner" style="background:' + kid.color + '">';
+  html += '  ' + kidIcon(kid, 64);
   html += '  <div class="kid-name">' + kid.name + '\'s Money</div>';
   html += '  <div class="kid-value">$' + kid.value.toFixed(2) + '</div>';
   if (up) {
@@ -707,12 +847,12 @@ function renderKidPage(kid, history) {
   let hs = kid.holdings.slice().sort((a, b) => b.current_value - a.current_value);
   let maxV = Math.max.apply(null, hs.map(h => h.current_value).concat([0.01]));
   html += '<div class="kid-card">';
-  html += '  <h3>Companies you own a piece of</h3>';
+  html += '  <h3>You own a piece of</h3>';
   html += '  <div class="bubbles">';
   for (let h of hs) {
     let size = Math.round(64 + 76 * Math.sqrt(h.current_value / maxV));
     html += '<div class="bubble">';
-    html += '  <div class="logo" style="width:' + size + 'px;height:' + size + 'px">' + kidLogo(h.ticker) + '</div>';
+    html += '  <div class="logo" style="width:' + size + 'px;height:' + size + 'px">' + kidMark(h, size) + '</div>';
     html += '  <div class="b-name">' + h.name + '</div>';
     html += '  <div class="b-val">$' + h.current_value.toFixed(2) + '</div>';
     html += '</div>';
@@ -738,14 +878,14 @@ function renderKidPage(kid, history) {
       text = '<b>' + h.name + '</b> is the same so far';
       pill = '<span class="g-pill up">0\u00A2</span>';
     }
-    html += '<div class="gift"><div class="g-logo">' + kidLogo(h.ticker) + '</div>' +
+    html += '<div class="gift"><div class="g-logo">' + kidMark(h, 44) + '</div>' +
             '<div class="g-text">' + text + '</div>' + pill + '</div>';
   }
   html += '</div>';
 
   html += '<div class="kid-card kid-chart">';
   html += '  <h3>Watching it grow</h3>';
-  html += kidChart(kid, history);
+  html += kidChart(kid, k);
   html += '</div>';
 
   // Detail for the grown-ups
@@ -797,14 +937,15 @@ function renderKids(k, timestamp) {
   html += '</div>';
 
   if (KID === 'all') {
+    html += kidRace(k.kids);
     html += '<div class="family">';
     for (let c of k.kids) {
       html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
-      html += '  <div class="f-face">' + c.name.charAt(0) + '</div>';
+      html += '  <div class="f-face">' + kidIcon(c, 48) + '</div>';
       html += '  <div class="f-name">' + c.name + '</div>';
       html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
       html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';
-      html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidLogo(h.ticker) + '</span>').join('') + '</div>';
+      html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidMark(h, 30) + '</span>').join('') + '</div>';
       html += '</button>';
     }
     html += '</div>';
@@ -816,10 +957,11 @@ function renderKids(k, timestamp) {
             Math.abs(val - put).toFixed(2) + '</span>)</span>';
     html += '</div>';
   } else {
-    html += renderKidPage(k.kids[names.indexOf(KID)], k.history);
+    html += renderKidPage(k.kids[names.indexOf(KID)], k);
   }
 
   document.getElementById('dashboard').innerHTML = html;
+  if (KID === 'all') startRace();
 }
 
 let DATA = null;

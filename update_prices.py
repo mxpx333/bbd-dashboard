@@ -78,30 +78,39 @@ KIDS_START_DATE = "2026-12-23"
 KID_COMPANIES = {
     'AAPL': 'Apple', 'CMG': 'Chipotle', 'F': 'Ford',
     'GOOG': 'Google', 'SBUX': 'Starbucks', 'TSLA': 'Tesla',
+    'QQQM': '100 Top Companies', 'VOO': '500 Top Companies',
 }
+# Funds are drawn as a circle full of small company logos instead of one logo.
+KID_FUNDS = {'QQQM': 100, 'VOO': 500}
 KIDS = [
-    {'name': 'Levi', 'color': '#ff9f43', 'cash': 0.85, 'positions': [
+    {'name': 'Levi', 'color': '#ff9f43', 'icon': 'bus', 'cash': 1.05, 'positions': [
         {'ticker': 'AAPL', 'shares': 0.029, 'cost_basis': 9.79},
         {'ticker': 'CMG',  'shares': 0.693, 'cost_basis': 24.98},
         {'ticker': 'F',    'shares': 0.843, 'cost_basis': 9.99},
         {'ticker': 'GOOG', 'shares': 0.035, 'cost_basis': 9.74},
         {'ticker': 'SBUX', 'shares': 0.095, 'cost_basis': 9.99},
         {'ticker': 'TSLA', 'shares': 0.089, 'cost_basis': 34.66},
+        {'ticker': 'QQQM', 'shares': 0.18,  'cost_basis': 49.99},
+        {'ticker': 'VOO',  'shares': 0.074, 'cost_basis': 49.81},
     ]},
-    {'name': 'Sadie', 'color': '#c792ea', 'cash': 0.28, 'positions': [
+    {'name': 'Sadie', 'color': '#c792ea', 'icon': 'pacifier', 'cash': 0.49, 'positions': [
         {'ticker': 'AAPL', 'shares': 0.074, 'cost_basis': 24.99},
         {'ticker': 'CMG',  'shares': 0.554, 'cost_basis': 19.98},
         {'ticker': 'F',    'shares': 0.421, 'cost_basis': 4.99},
         {'ticker': 'GOOG', 'shares': 0.071, 'cost_basis': 19.76},
         {'ticker': 'TSLA', 'shares': 0.077, 'cost_basis': 30.00},
+        {'ticker': 'QQQM', 'shares': 0.18,  'cost_basis': 49.98},
+        {'ticker': 'VOO',  'shares': 0.074, 'cost_basis': 49.81},
     ]},
-    {'name': 'Gavin', 'color': '#2dd4bf', 'cash': 0.27, 'positions': [
+    {'name': 'Gavin', 'color': '#2dd4bf', 'icon': 'liberty', 'cash': 0.48, 'positions': [
         {'ticker': 'AAPL', 'shares': 0.074, 'cost_basis': 24.99},
         {'ticker': 'CMG',  'shares': 0.277, 'cost_basis': 10.00},
         {'ticker': 'F',    'shares': 0.421, 'cost_basis': 4.99},
         {'ticker': 'GOOG', 'shares': 0.071, 'cost_basis': 19.76},
         {'ticker': 'SBUX', 'shares': 0.095, 'cost_basis': 9.99},
         {'ticker': 'TSLA', 'shares': 0.077, 'cost_basis': 30.00},
+        {'ticker': 'QQQM', 'shares': 0.18,  'cost_basis': 49.98},
+        {'ticker': 'VOO',  'shares': 0.074, 'cost_basis': 49.81},
     ]},
 ]
 
@@ -298,13 +307,14 @@ def build_kids_data():
             put_in += p['cost_basis']
             holdings.append({
                 'ticker': p['ticker'], 'name': KID_COMPANIES.get(p['ticker'], p['ticker']),
+                'fund': KID_FUNDS.get(p['ticker']),
                 'shares': p['shares'], 'cost_basis': round(p['cost_basis'], 2),
                 'current_price': round(price, 2), 'current_value': round(cur, 2),
                 'gain_loss': round(gain, 2),
                 'gain_pct': round(gain / p['cost_basis'] * 100, 2) if p['cost_basis'] > 0 else 0,
             })
         kids.append({
-            'name': k['name'], 'color': k['color'], 'cash': round(k['cash'], 2),
+            'name': k['name'], 'color': k['color'], 'icon': k.get('icon'), 'cash': round(k['cash'], 2),
             'put_in': round(put_in, 2), 'value': round(value, 2),
             'gain': round(value - put_in, 2),
             'gain_pct': round((value - put_in) / put_in * 100, 2) if put_in > 0 else 0,
@@ -330,7 +340,37 @@ def build_kids_data():
         'start': KIDS_START_DATE,
         'kids': kids,
         'history': [{'date': d, 'kids': history[d]} for d in sorted(history)],
+        'today': build_kids_today(tickers),
     }
+
+
+def build_kids_today(tickers):
+    """Each child's value through the latest trading day, in 5-minute steps (Eastern time).
+
+    It prices the pieces each child holds now at every step of the day, so the
+    line shows how today's price moves changed what they own.
+    """
+    try:
+        df = yf.download(tickers, period='1d', interval='5m', progress=False, threads=False)
+        close = df['Close'] if 'Close' in df else None
+        if close is None or close.empty:
+            return None
+        if getattr(close.index, 'tz', None) is not None:
+            close = close.tz_convert('America/New_York')
+        close = close.ffill().bfill()
+        if close.isna().any().any():
+            return None
+        points = []
+        for ts, row in close.iterrows():
+            vals = {}
+            for k in KIDS:
+                v = k['cash'] + sum(p['shares'] * float(row[p['ticker']]) for p in k['positions'])
+                vals[k['name']] = round(v, 2)
+            points.append({'t': ts.strftime('%H:%M'), 'kids': vals})
+        return {'date': close.index[-1].strftime('%Y-%m-%d'), 'points': points}
+    except Exception as e:
+        print(f"Intraday data for the kids chart failed: {e}")
+        return None
 
 
 if __name__ == '__main__':

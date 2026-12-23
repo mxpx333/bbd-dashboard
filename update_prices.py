@@ -70,6 +70,42 @@ LEGACY_POSITIONS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Kids tab: each child's custodial (UTMA) account. Update shares, cost_basis
+# and cash from a new positions screenshot whenever money is added.
+# ---------------------------------------------------------------------------
+KIDS_START_DATE = "2026-12-23"
+KID_COMPANIES = {
+    'AAPL': 'Apple', 'CMG': 'Chipotle', 'F': 'Ford',
+    'GOOG': 'Google', 'SBUX': 'Starbucks', 'TSLA': 'Tesla',
+}
+KIDS = [
+    {'name': 'Levi', 'color': '#ff9f43', 'cash': 0.85, 'positions': [
+        {'ticker': 'AAPL', 'shares': 0.029, 'cost_basis': 9.79},
+        {'ticker': 'CMG',  'shares': 0.693, 'cost_basis': 24.98},
+        {'ticker': 'F',    'shares': 0.843, 'cost_basis': 9.99},
+        {'ticker': 'GOOG', 'shares': 0.035, 'cost_basis': 9.74},
+        {'ticker': 'SBUX', 'shares': 0.095, 'cost_basis': 9.99},
+        {'ticker': 'TSLA', 'shares': 0.089, 'cost_basis': 34.66},
+    ]},
+    {'name': 'Sadie', 'color': '#c792ea', 'cash': 0.28, 'positions': [
+        {'ticker': 'AAPL', 'shares': 0.074, 'cost_basis': 24.99},
+        {'ticker': 'CMG',  'shares': 0.554, 'cost_basis': 19.98},
+        {'ticker': 'F',    'shares': 0.421, 'cost_basis': 4.99},
+        {'ticker': 'GOOG', 'shares': 0.071, 'cost_basis': 19.76},
+        {'ticker': 'TSLA', 'shares': 0.077, 'cost_basis': 30.00},
+    ]},
+    {'name': 'Gavin', 'color': '#2dd4bf', 'cash': 0.27, 'positions': [
+        {'ticker': 'AAPL', 'shares': 0.074, 'cost_basis': 24.99},
+        {'ticker': 'CMG',  'shares': 0.277, 'cost_basis': 10.00},
+        {'ticker': 'F',    'shares': 0.421, 'cost_basis': 4.99},
+        {'ticker': 'GOOG', 'shares': 0.071, 'cost_basis': 19.76},
+        {'ticker': 'SBUX', 'shares': 0.095, 'cost_basis': 9.99},
+        {'ticker': 'TSLA', 'shares': 0.077, 'cost_basis': 30.00},
+    ]},
+]
+
+
 def aggregate_positions():
     tickers = {}
     for (ticker, acct), pos in POSITIONS.items():
@@ -244,10 +280,64 @@ def build_legacy_data():
     }
 
 
+def build_kids_data():
+    tickers = sorted({p['ticker'] for k in KIDS for p in k['positions']})
+    prices = fetch_prices(tickers)
+    kids = []
+    for k in KIDS:
+        holdings = []
+        value = k['cash']
+        put_in = k['cash']
+        for p in k['positions']:
+            price = prices.get(p['ticker'])
+            if price is None:
+                continue
+            cur = p['shares'] * price
+            gain = cur - p['cost_basis']
+            value += cur
+            put_in += p['cost_basis']
+            holdings.append({
+                'ticker': p['ticker'], 'name': KID_COMPANIES.get(p['ticker'], p['ticker']),
+                'shares': p['shares'], 'cost_basis': round(p['cost_basis'], 2),
+                'current_price': round(price, 2), 'current_value': round(cur, 2),
+                'gain_loss': round(gain, 2),
+                'gain_pct': round(gain / p['cost_basis'] * 100, 2) if p['cost_basis'] > 0 else 0,
+            })
+        kids.append({
+            'name': k['name'], 'color': k['color'], 'cash': round(k['cash'], 2),
+            'put_in': round(put_in, 2), 'value': round(value, 2),
+            'gain': round(value - put_in, 2),
+            'gain_pct': round((value - put_in) / put_in * 100, 2) if put_in > 0 else 0,
+            'missing': [p['ticker'] for p in k['positions'] if prices.get(p['ticker']) is None],
+            'holdings': holdings,
+        })
+
+    # One snapshot per day, so each child's value can be charted over time.
+    # The history lives inside data.json, so it is read back before the file is rewritten.
+    history = {}
+    try:
+        with open('data.json') as f:
+            for point in json.load(f).get('kids', {}).get('history', []):
+                history[point['date']] = point['kids']
+    except (FileNotFoundError, ValueError, AttributeError, KeyError, TypeError):
+        history = {}
+    # A day with a missing price would record a false drop, so it is not saved.
+    if not any(k['missing'] for k in kids):
+        today = datetime.now().strftime('%Y-%m-%d')
+        history[today] = {k['name']: {'value': k['value'], 'put_in': k['put_in']} for k in kids}
+
+    return {
+        'start': KIDS_START_DATE,
+        'kids': kids,
+        'history': [{'date': d, 'kids': history[d]} for d in sorted(history)],
+    }
+
+
 if __name__ == '__main__':
     print("Fetching prices...")
     data = build_portfolio_data()
     data['legacy'] = build_legacy_data()
+    data['kids'] = build_kids_data()
     with open('data.json', 'w') as f:
         json.dump(data, f, indent=2)
     print(f"Updated data.json — ${data['total_value']:,.0f} total value, "

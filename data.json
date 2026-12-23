@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-23 00:02:51",
+  "timestamp": "2026-12-23 12:14:45",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-02-25",
   "days_held": 492,
   "years_held": 1.35,
   "original_capital": 85187.0,
   "total_cost_basis": 119000.45,
-  "total_value": 123568.42,
-  "total_gain": 38381.42,
-  "total_gain_pct": 45.06,
-  "gain_vs_basis": 4567.97,
-  "gain_vs_basis_pct": 3.84,
-  "cagr": 31.8,
+  "total_value": 123994.42,
+  "total_gain": 38807.42,
+  "total_gain_pct": 45.56,
+  "gain_vs_basis": 4993.97,
+  "gain_vs_basis_pct": 4.2,
+  "cagr": 32.14,
   "num_stocks": 14,
   "holdings": [
     {
@@ -20,11 +20,11 @@
       "shares": 47,
       "avg_cost": 184.59,
       "cost_basis": 8675.7,
-      "current_price": 134.93,
-      "current_value": 6341.71,
-      "gain_loss": -2333.99,
-      "gain_pct": -26.9,
-      "weight": 5.13,
+      "current_price": 139.05,
+      "current_value": 6535.58,
+      "gain_loss": -2140.12,
+      "gain_pct": -24.67,
+      "weight": 5.27,
       "target_weight": 7.14
     },
     {
@@ -33,11 +33,11 @@
       "shares": 26,
       "avg_cost": 311.54,
       "cost_basis": 8100.0,
-      "current_price": 438.72,
-      "current_value": 11406.72,
-      "gain_loss": 3306.72,
-      "gain_pct": 40.82,
-      "weight": 9.23,
+      "current_price": 440.82,
+      "current_value": 11461.32,
+      "gain_loss": 3361.32,
+      "gain_pct": 41.5,
+      "weight": 9.24,
       "target_weight": 7.14
     },
     {
@@ -46,10 +46,10 @@
       "shares": 8,
       "avg_cost": 1033.32,
       "cost_basis": 8266.56,
-      "current_price": 1321.72,
-      "current_value": 10573.76,
-      "gain_loss": 2307.2,
-      "gain_pct": 27.91,
+      "current_price": 1326.45,
+      "current_value": 10611.61,
+      "gain_loss": 2345.05,
+      "gain_pct": 28.37,
       "weight": 8.56,
       "target_weight": 7.14
     },
@@ -59,11 +59,11 @@
       "shares": 16,
       "avg_cost": 508.4,
       "cost_basis": 8134.48,
-      "current_price": 669.88,
-      "current_value": 10718.08,
-      "gain_loss": 2583.6,
-      "gain_pct": 31.76,
-      "weight": 8.67,
+      "current_price": 673.28,
+      "current_value": 10772.48,
+      "gain_loss": 2638.0,
+      "gain_pct": 32.43,
+      "weight": 8.69,
       "target_weight": 7.14
     },
     {
@@ -72,11 +72,11 @@
       "shares": 81,
       "avg_cost": 103.57,
       "cost_basis": 8389.0,
-      "current_price": 78.9,
-      "current_value": 6390.9,
-      "gain_loss": -1998.1,
-      "gain_pct": -23.82,
-      "weight": 5.17,
+      "current_price": 78.31,
+      "current_value": 6342.71,
+      "gain_loss": -2046.29,
+      "gain_pct": -24.39,
+      "weight": 5.12,
       "target_weight": 7.14
     },
     {
@@ -85,11 +85,11 @@
       "shares": 25,
       "avg_cost": 332.23,
       "cost_basis": 8305.63,
-      "current_price": 388.94,
-      "current_value": 9723.5,
-      "gain_loss": 1417.87,
-      "gain_pct": 17.07,
-      "weight": 7.87,
+      "current_price": 396.03,
+      "current_value": 9900.75,
+      "gain_loss": 1595.12,
+      "gain_pct": 19.21,
+      "weight": 7.98,
       "target_weight": 7.14
     },
     {
@@ -98,11 +98,11 @@
       "shares": 32,
       "avg_cost": 254.91,
       "cost_basis": 8157.0,
-      "current_price": 205.89,
-      "current_value": 6588.48,
-      "gain_loss": -1568.52,
-      "gain_pct": -19.23,
-      "weight": 5.33,
+      "current_price": 204.06,
+      "current_value": 6529.92,
+      "gain_loss": -1627.08,
+      "gain_pct": -19.95,
+      "weight": 5.27,
       "target_weight": 7.14
     },
     {
@@ -111,11 +111,11 @@
       "shares": 21,
       "avg_cost": 493.44,
       "cost_basis": 10362.26,
-      "current_price": 458.91,
-      "current_value": 9637.11,
-      "gain_loss": -725.15,
-      "gain_pct": -7.0,
-      "weight": 7.8,
+      "current_price": 458.55,
+      "current_value": 9629.45,
+      "gain_loss": -732.81,
+      "gain_pct": -7.07,
+      "weight": 7.77,
       "target_weight": 7.14
     },
     {
@@ -124,11 +124,11 @@
       "shares": 26,
       "avg_cost": 249.88,
       "cost_basis": 6497.0,
-      "current_price": 289.92,
-      "current_value": 7537.92,
-      "gain_loss": 1040.92,
-      "gain_pct": 16.02,
-      "weight": 6.1,
+      "current_price": 288.71,
+      "current_value": 7506.46,
+      "gain_loss": 1009.46,
+      "gain_pct": 15.54,
+      "weight": 6.05,
       "target_weight": 7.14
     },
     {
@@ -137,11 +137,11 @@
       "shares": 12,
       "avg_cost": 746.88,
       "cost_basis": 8962.6,
-      "current_price": 732.04,
-      "current_value": 8784.48,
-      "gain_loss": -178.12,
-      "gain_pct": -1.99,
-      "weight": 7.11,
+      "current_price": 730.26,
+      "current_value": 8763.12,
+      "gain_loss": -199.48,
+      "gain_pct": -2.23,
+      "weight": 7.07,
       "target_weight": 7.14
     },
     {
@@ -150,11 +150,11 @@
       "shares": 44,
       "avg_cost": 189.25,
       "cost_basis": 8327.0,
-      "current_price": 154.69,
-      "current_value": 6806.36,
-      "gain_loss": -1520.64,
-      "gain_pct": -18.26,
-      "weight": 5.51,
+      "current_price": 153.5,
+      "current_value": 6754.0,
+      "gain_loss": -1573.0,
+      "gain_pct": -18.89,
+      "weight": 5.45,
       "target_weight": 7.14
     },
     {
@@ -163,11 +163,11 @@
       "shares": 30,
       "avg_cost": 273.47,
       "cost_basis": 8204.0,
-      "current_price": 341.54,
-      "current_value": 10246.2,
-      "gain_loss": 2042.2,
-      "gain_pct": 24.89,
-      "weight": 8.29,
+      "current_price": 342.18,
+      "current_value": 10265.4,
+      "gain_loss": 2061.4,
+      "gain_pct": 25.13,
+      "weight": 8.28,
       "target_weight": 7.14
     },
     {
@@ -176,11 +176,11 @@
       "shares": 125,
       "avg_cost": 81.99,
       "cost_basis": 10248.22,
-      "current_price": 63.2,
-      "current_value": 7900.0,
-      "gain_loss": -2348.22,
-      "gain_pct": -22.91,
-      "weight": 6.39,
+      "current_price": 64.44,
+      "current_value": 8055.62,
+      "gain_loss": -2192.6,
+      "gain_pct": -21.39,
+      "weight": 6.5,
       "target_weight": 7.14
     },
     {
@@ -189,11 +189,11 @@
       "shares": 40,
       "avg_cost": 209.28,
       "cost_basis": 8371.0,
-      "current_price": 272.83,
-      "current_value": 10913.2,
-      "gain_loss": 2542.2,
-      "gain_pct": 30.37,
-      "weight": 8.83,
+      "current_price": 271.65,
+      "current_value": 10866.0,
+      "gain_loss": 2495.0,
+      "gain_pct": 29.81,
+      "weight": 8.76,
       "target_weight": 7.14
     }
   ],
@@ -202,38 +202,38 @@
     "days_held": 1,
     "years_held": 0.0,
     "total_cost_basis": 639611.19,
-    "total_value": 642946.6,
-    "total_gain": 3335.41,
-    "total_gain_pct": 0.52,
+    "total_value": 650231.41,
+    "total_gain": 10620.22,
+    "total_gain_pct": 1.66,
     "cagr": null,
     "num_positions": 12,
     "missing": [],
     "sleeves": {
       "Core": {
-        "value": 543760.53,
+        "value": 547211.54,
         "cost_basis": 541164.68,
-        "weight": 84.57,
-        "gain_loss": 2595.85
+        "weight": 84.16,
+        "gain_loss": 6046.86
       },
       "Discretionary": {
-        "value": 99186.07,
+        "value": 103019.88,
         "cost_basis": 98446.51,
-        "weight": 15.43,
-        "gain_loss": 739.56
+        "weight": 15.84,
+        "gain_loss": 4573.37
       }
     },
     "accounts": {
       "Interactive Brokers": {
-        "value": 613180.72,
+        "value": 620247.38,
         "cost_basis": 609915.51,
-        "weight": 95.37,
-        "gain_loss": 3265.21
+        "weight": 95.39,
+        "gain_loss": 10331.87
       },
       "Schwab": {
-        "value": 29765.88,
+        "value": 29984.04,
         "cost_basis": 29695.68,
-        "weight": 4.63,
-        "gain_loss": 70.2
+        "weight": 4.61,
+        "gain_loss": 288.36
       }
     },
     "holdings": [
@@ -245,11 +245,11 @@
         "shares": 1236,
         "avg_cost": 273.99,
         "cost_basis": 338647.0,
-        "current_price": 275.61,
-        "current_value": 340653.94,
-        "gain_loss": 2006.94,
-        "gain_pct": 0.59,
-        "weight": 52.98
+        "current_price": 277.63,
+        "current_value": 343150.69,
+        "gain_loss": 4503.69,
+        "gain_pct": 1.33,
+        "weight": 52.77
       },
       {
         "ticker": "QQQM",
@@ -259,11 +259,11 @@
         "shares": 108,
         "avg_cost": 274.96,
         "cost_basis": 29695.68,
-        "current_price": 275.61,
-        "current_value": 29765.88,
-        "gain_loss": 70.2,
-        "gain_pct": 0.24,
-        "weight": 4.63
+        "current_price": 277.63,
+        "current_value": 29984.04,
+        "gain_loss": 288.36,
+        "gain_pct": 0.97,
+        "weight": 4.61
       },
       {
         "ticker": "VOO",
@@ -273,11 +273,11 @@
         "shares": 148,
         "avg_cost": 667.45,
         "cost_basis": 98782.0,
-        "current_price": 669.94,
-        "current_value": 99151.12,
-        "gain_loss": 369.12,
-        "gain_pct": 0.37,
-        "weight": 15.42
+        "current_price": 672.94,
+        "current_value": 99595.12,
+        "gain_loss": 813.12,
+        "gain_pct": 0.82,
+        "weight": 15.32
       },
       {
         "ticker": "BRK.B",
@@ -287,11 +287,11 @@
         "shares": 127,
         "avg_cost": 582.99,
         "cost_basis": 74040.0,
-        "current_price": 584.17,
-        "current_value": 74189.59,
-        "gain_loss": 149.59,
-        "gain_pct": 0.2,
-        "weight": 11.54
+        "current_price": 586.47,
+        "current_value": 74481.69,
+        "gain_loss": 441.69,
+        "gain_pct": 0.6,
+        "weight": 11.45
       },
       {
         "ticker": "TSLA",
@@ -301,11 +301,11 @@
         "shares": 64,
         "avg_cost": 389.64,
         "cost_basis": 24937.0,
-        "current_price": 392.16,
-        "current_value": 25098.24,
-        "gain_loss": 161.24,
-        "gain_pct": 0.65,
-        "weight": 3.9
+        "current_price": 394.08,
+        "current_value": 25221.44,
+        "gain_loss": 284.44,
+        "gain_pct": 1.14,
+        "weight": 3.88
       },
       {
         "ticker": "SPCX",
@@ -315,11 +315,11 @@
         "shares": 168,
         "avg_cost": 148.73,
         "cost_basis": 24986.0,
-        "current_price": 150.35,
-        "current_value": 25258.8,
-        "gain_loss": 272.8,
-        "gain_pct": 1.09,
-        "weight": 3.93
+        "current_price": 157.67,
+        "current_value": 26488.56,
+        "gain_loss": 1502.56,
+        "gain_pct": 6.01,
+        "weight": 4.07
       },
       {
         "ticker": "ANT",
@@ -329,11 +329,11 @@
         "shares": 183,
         "avg_cost": 136.52,
         "cost_basis": 24984.0,
-        "current_price": 137.85,
-        "current_value": 25226.55,
-        "gain_loss": 242.55,
-        "gain_pct": 0.97,
-        "weight": 3.92
+        "current_price": 151.66,
+        "current_value": 27753.8,
+        "gain_loss": 2769.8,
+        "gain_pct": 11.09,
+        "weight": 4.27
       },
       {
         "ticker": "AAPL",
@@ -343,10 +343,10 @@
         "shares": 14,
         "avg_cost": 341.43,
         "cost_basis": 4780.04,
-        "current_price": 341.54,
-        "current_value": 4781.56,
-        "gain_loss": 1.52,
-        "gain_pct": 0.03,
+        "current_price": 342.18,
+        "current_value": 4790.52,
+        "gain_loss": 10.48,
+        "gain_pct": 0.22,
         "weight": 0.74
       },
       {
@@ -357,10 +357,10 @@
         "shares": 10,
         "avg_cost": 457.06,
         "cost_basis": 4570.55,
-        "current_price": 458.91,
-        "current_value": 4589.1,
-        "gain_loss": 18.55,
-        "gain_pct": 0.41,
+        "current_price": 458.55,
+        "current_value": 4585.45,
+        "gain_loss": 14.9,
+        "gain_pct": 0.33,
         "weight": 0.71
       },
       {
@@ -371,11 +371,11 @@
         "shares": 18,
         "avg_cost": 271.15,
         "cost_basis": 4880.71,
-        "current_price": 272.83,
-        "current_value": 4910.94,
-        "gain_loss": 30.23,
-        "gain_pct": 0.62,
-        "weight": 0.76
+        "current_price": 271.65,
+        "current_value": 4889.7,
+        "gain_loss": 8.99,
+        "gain_pct": 0.18,
+        "weight": 0.75
       },
       {
         "ticker": "GOOGL",
@@ -385,11 +385,11 @@
         "shares": 17,
         "avg_cost": 287.91,
         "cost_basis": 4894.54,
-        "current_price": 289.92,
-        "current_value": 4928.64,
-        "gain_loss": 34.1,
-        "gain_pct": 0.7,
-        "weight": 0.77
+        "current_price": 288.71,
+        "current_value": 4908.07,
+        "gain_loss": 13.53,
+        "gain_pct": 0.28,
+        "weight": 0.75
       },
       {
         "ticker": "META",
@@ -399,11 +399,241 @@
         "shares": 6,
         "avg_cost": 735.61,
         "cost_basis": 4413.67,
-        "current_price": 732.04,
-        "current_value": 4392.24,
-        "gain_loss": -21.43,
-        "gain_pct": -0.49,
-        "weight": 0.68
+        "current_price": 730.39,
+        "current_value": 4382.34,
+        "gain_loss": -31.33,
+        "gain_pct": -0.71,
+        "weight": 0.67
+      }
+    ]
+  },
+  "kids": {
+    "start": "2026-12-23",
+    "kids": [
+      {
+        "name": "Levi",
+        "color": "#ff9f43",
+        "cash": 0.85,
+        "put_in": 100.0,
+        "value": 101.99,
+        "gain": 1.99,
+        "gain_pct": 1.99,
+        "missing": [],
+        "holdings": [
+          {
+            "ticker": "AAPL",
+            "name": "Apple",
+            "shares": 0.029,
+            "cost_basis": 9.79,
+            "current_price": 342.18,
+            "current_value": 9.92,
+            "gain_loss": 0.13,
+            "gain_pct": 1.36
+          },
+          {
+            "ticker": "CMG",
+            "name": "Chipotle",
+            "shares": 0.693,
+            "cost_basis": 24.98,
+            "current_price": 36.86,
+            "current_value": 25.54,
+            "gain_loss": 0.56,
+            "gain_pct": 2.26
+          },
+          {
+            "ticker": "F",
+            "name": "Ford",
+            "shares": 0.843,
+            "cost_basis": 9.99,
+            "current_price": 12.64,
+            "current_value": 10.65,
+            "gain_loss": 0.66,
+            "gain_pct": 6.62
+          },
+          {
+            "ticker": "GOOG",
+            "name": "Google",
+            "shares": 0.035,
+            "cost_basis": 9.74,
+            "current_price": 284.67,
+            "current_value": 9.96,
+            "gain_loss": 0.22,
+            "gain_pct": 2.29
+          },
+          {
+            "ticker": "SBUX",
+            "name": "Starbucks",
+            "shares": 0.095,
+            "cost_basis": 9.99,
+            "current_price": 105.09,
+            "current_value": 9.98,
+            "gain_loss": -0.01,
+            "gain_pct": -0.06
+          },
+          {
+            "ticker": "TSLA",
+            "name": "Tesla",
+            "shares": 0.089,
+            "cost_basis": 34.66,
+            "current_price": 394.08,
+            "current_value": 35.07,
+            "gain_loss": 0.41,
+            "gain_pct": 1.19
+          }
+        ]
+      },
+      {
+        "name": "Sadie",
+        "color": "#c792ea",
+        "cash": 0.28,
+        "put_in": 100.0,
+        "value": 101.9,
+        "gain": 1.9,
+        "gain_pct": 1.9,
+        "missing": [],
+        "holdings": [
+          {
+            "ticker": "AAPL",
+            "name": "Apple",
+            "shares": 0.074,
+            "cost_basis": 24.99,
+            "current_price": 342.18,
+            "current_value": 25.32,
+            "gain_loss": 0.33,
+            "gain_pct": 1.33
+          },
+          {
+            "ticker": "CMG",
+            "name": "Chipotle",
+            "shares": 0.554,
+            "cost_basis": 19.98,
+            "current_price": 36.86,
+            "current_value": 20.42,
+            "gain_loss": 0.44,
+            "gain_pct": 2.2
+          },
+          {
+            "ticker": "F",
+            "name": "Ford",
+            "shares": 0.421,
+            "cost_basis": 4.99,
+            "current_price": 12.64,
+            "current_value": 5.32,
+            "gain_loss": 0.33,
+            "gain_pct": 6.6
+          },
+          {
+            "ticker": "GOOG",
+            "name": "Google",
+            "shares": 0.071,
+            "cost_basis": 19.76,
+            "current_price": 284.67,
+            "current_value": 20.21,
+            "gain_loss": 0.45,
+            "gain_pct": 2.29
+          },
+          {
+            "ticker": "TSLA",
+            "name": "Tesla",
+            "shares": 0.077,
+            "cost_basis": 30.0,
+            "current_price": 394.08,
+            "current_value": 30.34,
+            "gain_loss": 0.34,
+            "gain_pct": 1.15
+          }
+        ]
+      },
+      {
+        "name": "Gavin",
+        "color": "#2dd4bf",
+        "cash": 0.27,
+        "put_in": 100.0,
+        "value": 101.66,
+        "gain": 1.66,
+        "gain_pct": 1.66,
+        "missing": [],
+        "holdings": [
+          {
+            "ticker": "AAPL",
+            "name": "Apple",
+            "shares": 0.074,
+            "cost_basis": 24.99,
+            "current_price": 342.18,
+            "current_value": 25.32,
+            "gain_loss": 0.33,
+            "gain_pct": 1.33
+          },
+          {
+            "ticker": "CMG",
+            "name": "Chipotle",
+            "shares": 0.277,
+            "cost_basis": 10.0,
+            "current_price": 36.86,
+            "current_value": 10.21,
+            "gain_loss": 0.21,
+            "gain_pct": 2.1
+          },
+          {
+            "ticker": "F",
+            "name": "Ford",
+            "shares": 0.421,
+            "cost_basis": 4.99,
+            "current_price": 12.64,
+            "current_value": 5.32,
+            "gain_loss": 0.33,
+            "gain_pct": 6.6
+          },
+          {
+            "ticker": "GOOG",
+            "name": "Google",
+            "shares": 0.071,
+            "cost_basis": 19.76,
+            "current_price": 284.67,
+            "current_value": 20.21,
+            "gain_loss": 0.45,
+            "gain_pct": 2.29
+          },
+          {
+            "ticker": "SBUX",
+            "name": "Starbucks",
+            "shares": 0.095,
+            "cost_basis": 9.99,
+            "current_price": 105.09,
+            "current_value": 9.98,
+            "gain_loss": -0.01,
+            "gain_pct": -0.06
+          },
+          {
+            "ticker": "TSLA",
+            "name": "Tesla",
+            "shares": 0.077,
+            "cost_basis": 30.0,
+            "current_price": 394.08,
+            "current_value": 30.34,
+            "gain_loss": 0.34,
+            "gain_pct": 1.15
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-23",
+        "kids": {
+          "Levi": {
+            "value": 101.99,
+            "put_in": 100.0
+          },
+          "Sadie": {
+            "value": 101.9,
+            "put_in": 100.0
+          },
+          "Gavin": {
+            "value": 101.66,
+            "put_in": 100.0
+          }
+        }
       }
     ]
   }

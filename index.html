@@ -317,6 +317,64 @@
     .hero-stat { padding: 10px 6px; }
     .hero-stat .label { font-size: 9px; }
   }
+  /* ---------- Kids tab ---------- */
+  .kid-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; }
+  .kid-tab {
+    font: inherit; font-size:15px; font-weight:700; color:var(--text);
+    background:var(--card); border:2px solid var(--border); border-radius:999px;
+    padding:8px 18px; cursor:pointer;
+  }
+  .kid-tab.active { color:#0d1117; }
+  .kid-banner { border-radius:24px; padding:28px 20px 24px; text-align:center; margin-bottom:16px; color:#0d1117; }
+  .kid-banner .kid-name { font-size:20px; font-weight:800; }
+  .kid-banner .kid-value { font-size:64px; font-weight:900; letter-spacing:-2px; line-height:1.05; margin:6px 0 10px; }
+  .kid-banner .kid-story { font-size:18px; font-weight:600; line-height:1.4; max-width:520px; margin:0 auto; }
+  .kid-banner .kid-story b { font-weight:900; }
+  .kid-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:18px; margin-bottom:16px; }
+  .kid-card h3 { font-size:18px; font-weight:800; margin-bottom:12px; }
+  .kid-card .hint { font-size:13px; color:var(--text-dim); margin-top:10px; text-align:center; }
+  .money-bar { display:flex; height:34px; border-radius:999px; overflow:hidden; background:#21262d; }
+  .money-bar .put { background:#58a6ff; }
+  .money-bar .grew { background:#3fb950; min-width:10px; }
+  .money-bar .lost { background:#f85149; min-width:10px; }
+  .money-legend { display:flex; justify-content:space-between; gap:12px; margin-top:10px; font-size:15px; font-weight:700; }
+  .money-legend .dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; }
+  .bubbles { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-items:flex-end; }
+  .bubble { text-align:center; }
+  .bubble .logo {
+    background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    margin:0 auto 6px; box-shadow:0 4px 0 rgba(0,0,0,0.35);
+  }
+  .bubble .logo img { width:62%; height:62%; object-fit:contain; }
+  .bubble .b-name { font-size:14px; font-weight:800; }
+  .bubble .b-val { font-size:13px; color:var(--text-dim); font-weight:600; }
+  .gift { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--border); }
+  .gift:first-of-type { border-top:none; }
+  .gift .g-logo { width:44px; height:44px; flex:none; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .gift .g-logo img { width:62%; height:62%; object-fit:contain; }
+  .gift .g-text { flex:1; font-size:16px; font-weight:600; }
+  .gift .g-pill { font-size:16px; font-weight:900; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+  .gift .g-pill.up { background:var(--green-bg); color:var(--green); }
+  .gift .g-pill.down { background:var(--red-bg); color:var(--red); }
+  .kid-chart svg { width:100%; height:140px; display:block; }
+  .kid-chart .axis { display:flex; justify-content:space-between; font-size:12px; color:var(--text-dim); margin-top:4px; }
+  .kid-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .kid-table th, .kid-table td { text-align:right; padding:7px 6px; border-top:1px solid var(--border); }
+  .kid-table th { color:var(--text-dim); font-weight:600; border-top:none; }
+  .kid-table th:first-child, .kid-table td:first-child { text-align:left; }
+  .family { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:16px; }
+  .family-card { border-radius:24px; padding:22px 16px; text-align:center; color:#0d1117; cursor:pointer; border:none; font:inherit; }
+  .family-card .f-face {
+    width:72px; height:72px; border-radius:50%; background:rgba(255,255,255,0.85); margin:0 auto 10px;
+    display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:900;
+  }
+  .family-card .f-name { font-size:20px; font-weight:800; }
+  .family-card .f-value { font-size:36px; font-weight:900; letter-spacing:-1px; margin:4px 0; }
+  .family-card .f-grew { font-size:15px; font-weight:700; }
+  .family-card .f-logos { display:flex; justify-content:center; gap:4px; margin-top:12px; flex-wrap:wrap; }
+  .family-card .f-logos span { width:30px; height:30px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .family-card .f-logos img { width:62%; height:62%; object-fit:contain; }
+  @media (max-width: 480px) { .kid-banner .kid-value { font-size:52px; } }
 </style>
 </head>
 <body>
@@ -330,6 +388,7 @@
 <div class="tabs">
   <button class="tab" id="tab-bbd" onclick="setTab('bbd')">Buy, Borrow, Die</button>
   <button class="tab" id="tab-legacy" onclick="setTab('legacy')">Legacy</button>
+  <button class="tab" id="tab-kids" onclick="setTab('kids')">Kids</button>
 </div>
 
 <div id="dashboard">
@@ -570,21 +629,235 @@ function renderLegacy(l, timestamp) {
   document.getElementById('dashboard').innerHTML = html;
 }
 
+// ---------- Kids tab ----------
+
+// Amounts under a dollar read better to a child as cents.
+function kidMoney(x) {
+  let a = Math.abs(x);
+  if (a < 0.995) return Math.round(a * 100) + '\u00A2';
+  return '$' + a.toFixed(2);
+}
+
+function kidLogo(ticker) {
+  return '<img src="logos/' + ticker + '.png" alt="' + ticker + '" onerror="this.style.display=\'none\'">';
+}
+
+function kidChart(kid, history) {
+  let pts = (history || []).filter(p => p.kids && p.kids[kid.name])
+    .map(p => ({ date: p.date, value: p.kids[kid.name].value, put: p.kids[kid.name].put_in }));
+  if (pts.length < 2) {
+    return '<div class="hint" style="margin-top:0">Your chart starts today. Come back tomorrow to see the first line!</div>';
+  }
+  let W = 600, H = 140, pad = 8;
+  let all = pts.map(p => p.value).concat(pts.map(p => p.put));
+  let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+  if (hi - lo < 0.01) { hi += 0.5; lo -= 0.5; }
+  let x = i => pad + i * (W - 2 * pad) / (pts.length - 1);
+  let y = v => H - pad - (v - lo) * (H - 2 * pad) / (hi - lo);
+  let line = k => pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p[k]).toFixed(1)).join(' ');
+  let last = pts.length - 1;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
+  s += '<path d="' + line('put') + '" fill="none" stroke="#58a6ff" stroke-width="3" stroke-dasharray="6 6"/>';
+  s += '<path d="' + line('value') + '" fill="none" stroke="' + kid.color + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<circle cx="' + x(last).toFixed(1) + '" cy="' + y(pts[last].value).toFixed(1) + '" r="7" fill="' + kid.color + '"/>';
+  s += '</svg>';
+  s += '<div class="axis"><span>' + pts[0].date + '</span><span>' + pts[last].date + '</span></div>';
+  s += '<div class="hint">Solid line: what your money is worth. Dotted line: what was put in.</div>';
+  return s;
+}
+
+function renderKidPage(kid, history) {
+  let up = kid.gain >= 0;
+  let html = '';
+
+  html += '<div class="kid-banner" style="background:' + kid.color + '">';
+  html += '  <div class="kid-name">' + kid.name + '\'s Money</div>';
+  html += '  <div class="kid-value">$' + kid.value.toFixed(2) + '</div>';
+  if (up) {
+    html += '  <div class="kid-story">You put in <b>$' + kid.put_in.toFixed(2) + '</b>. Now you have <b>$' +
+            kid.value.toFixed(2) + '</b>.<br>Your money grew by <b>' + kidMoney(kid.gain) + '</b>!</div>';
+  } else {
+    html += '  <div class="kid-story">You put in <b>$' + kid.put_in.toFixed(2) + '</b>. Right now you have <b>$' +
+            kid.value.toFixed(2) + '</b>.<br>That is <b>' + kidMoney(kid.gain) +
+            '</b> less for now. Prices go up and down, so we wait.</div>';
+  }
+  html += '</div>';
+
+  // Put in versus grown
+  let base = Math.max(kid.put_in, kid.value, 0.01);
+  html += '<div class="kid-card">';
+  html += '  <h3>Your money bar</h3>';
+  html += '  <div class="money-bar">';
+  if (up) {
+    html += '    <div class="put" style="width:' + (kid.put_in / base * 100) + '%"></div>';
+    html += '    <div class="grew" style="width:' + (kid.gain / base * 100) + '%"></div>';
+  } else {
+    html += '    <div class="put" style="width:' + (kid.value / base * 100) + '%"></div>';
+    html += '    <div class="lost" style="width:' + (-kid.gain / base * 100) + '%"></div>';
+  }
+  html += '  </div>';
+  html += '  <div class="money-legend">';
+  html += '    <span><span class="dot" style="background:#58a6ff"></span>Put in: $' + kid.put_in.toFixed(2) + '</span>';
+  html += '    <span><span class="dot" style="background:' + (up ? '#3fb950' : '#f85149') + '"></span>' +
+          (up ? 'Extra money: ' : 'Down for now: ') + kidMoney(kid.gain) + '</span>';
+  html += '  </div>';
+  html += '</div>';
+
+  // Logos sized by how much of each company the child owns
+  let hs = kid.holdings.slice().sort((a, b) => b.current_value - a.current_value);
+  let maxV = Math.max.apply(null, hs.map(h => h.current_value).concat([0.01]));
+  html += '<div class="kid-card">';
+  html += '  <h3>Companies you own a piece of</h3>';
+  html += '  <div class="bubbles">';
+  for (let h of hs) {
+    let size = Math.round(64 + 76 * Math.sqrt(h.current_value / maxV));
+    html += '<div class="bubble">';
+    html += '  <div class="logo" style="width:' + size + 'px;height:' + size + 'px">' + kidLogo(h.ticker) + '</div>';
+    html += '  <div class="b-name">' + h.name + '</div>';
+    html += '  <div class="b-val">$' + h.current_value.toFixed(2) + '</div>';
+    html += '</div>';
+  }
+  html += '  </div>';
+  html += '  <div class="hint">Bigger circle means you own more of it.</div>';
+  html += '</div>';
+
+  // Which company added or took away money
+  let gs = kid.holdings.slice().sort((a, b) => b.gain_loss - a.gain_loss);
+  html += '<div class="kid-card">';
+  html += '  <h3>Who gave you extra money?</h3>';
+  for (let h of gs) {
+    let cents = Math.round(h.gain_loss * 100);
+    let text, pill;
+    if (cents > 0) {
+      text = '<b>' + h.name + '</b> gave you';
+      pill = '<span class="g-pill up">+' + kidMoney(h.gain_loss) + '</span>';
+    } else if (cents < 0) {
+      text = '<b>' + h.name + '</b> is down for now';
+      pill = '<span class="g-pill down">-' + kidMoney(h.gain_loss) + '</span>';
+    } else {
+      text = '<b>' + h.name + '</b> is the same so far';
+      pill = '<span class="g-pill up">0\u00A2</span>';
+    }
+    html += '<div class="gift"><div class="g-logo">' + kidLogo(h.ticker) + '</div>' +
+            '<div class="g-text">' + text + '</div>' + pill + '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="kid-card kid-chart">';
+  html += '  <h3>Watching it grow</h3>';
+  html += kidChart(kid, history);
+  html += '</div>';
+
+  // Detail for the grown-ups
+  html += '<div class="kid-card">';
+  html += '  <h3>For the grown-ups</h3>';
+  if (kid.missing && kid.missing.length) {
+    html += '<div class="hint" style="margin:0 0 10px">No price returned for: ' + kid.missing.join(', ') +
+            '. Totals exclude these.</div>';
+  }
+  html += '  <div style="overflow-x:auto"><table class="kid-table"><tr><th>Stock</th><th>Shares</th><th>Cost basis</th><th>Price</th><th>Value</th><th>Gain</th></tr>';
+  for (let h of hs) {
+    html += '<tr><td>' + h.ticker + '</td><td>' + h.shares.toFixed(3) + '</td><td>$' + h.cost_basis.toFixed(2) +
+            '</td><td>$' + h.current_price.toFixed(2) + '</td><td>$' + h.current_value.toFixed(2) +
+            '</td><td class="' + cls(h.gain_loss) + '">' + sign(h.gain_loss) + '$' + Math.abs(h.gain_loss).toFixed(2) +
+            ' (' + sign(h.gain_pct) + Math.abs(h.gain_pct).toFixed(1) + '%)</td></tr>';
+  }
+  html += '<tr><td>Cash</td><td></td><td>$' + kid.cash.toFixed(2) + '</td><td></td><td>$' + kid.cash.toFixed(2) + '</td><td></td></tr>';
+  html += '<tr><td><b>Total</b></td><td></td><td><b>$' + kid.put_in.toFixed(2) + '</b></td><td></td><td><b>$' +
+          kid.value.toFixed(2) + '</b></td><td class="' + cls(kid.gain) + '"><b>' + sign(kid.gain) + '$' +
+          Math.abs(kid.gain).toFixed(2) + ' (' + sign(kid.gain_pct) + Math.abs(kid.gain_pct).toFixed(2) + '%)</b></td></tr>';
+  html += '  </table></div>';
+  html += '</div>';
+  return html;
+}
+
+function renderKids(k, timestamp) {
+  document.getElementById('page-title').textContent = 'Kids\' Accounts';
+  document.getElementById('page-subtitle').textContent = 'Custodial accounts, tracked from Dec 23, 2026';
+
+  if (!k || !k.kids) {
+    document.getElementById('last-updated').textContent = '';
+    document.getElementById('dashboard').innerHTML =
+      '<div class="loading"><div>Kids data has not been generated yet. It appears after the next price update.</div></div>';
+    return;
+  }
+  document.getElementById('last-updated').textContent = 'Prices as of ' + timestamp;
+
+  let names = k.kids.map(c => c.name);
+  if (KID !== 'all' && names.indexOf(KID) < 0) KID = 'all';
+
+  let html = '<div class="kid-tabs">';
+  html += '<button class="kid-tab' + (KID === 'all' ? ' active' : '') + '" style="' +
+          (KID === 'all' ? 'background:#e6edf3;border-color:#e6edf3' : '') + '" onclick="setKid(\'all\')">Everyone</button>';
+  for (let c of k.kids) {
+    let on = KID === c.name;
+    html += '<button class="kid-tab' + (on ? ' active' : '') + '" style="border-color:' + c.color +
+            (on ? ';background:' + c.color : '') + '" onclick="setKid(\'' + c.name + '\')">' + c.name + '</button>';
+  }
+  html += '</div>';
+
+  if (KID === 'all') {
+    html += '<div class="family">';
+    for (let c of k.kids) {
+      html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
+      html += '  <div class="f-face">' + c.name.charAt(0) + '</div>';
+      html += '  <div class="f-name">' + c.name + '</div>';
+      html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
+      html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';
+      html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidLogo(h.ticker) + '</span>').join('') + '</div>';
+      html += '</button>';
+    }
+    html += '</div>';
+
+    let put = k.kids.reduce((a, c) => a + c.put_in, 0), val = k.kids.reduce((a, c) => a + c.value, 0);
+    html += '<div class="info-bar">';
+    html += '  <span>All three put in: <span class="basis">$' + put.toFixed(2) + '</span></span>';
+    html += '  <span>Worth now: $' + val.toFixed(2) + ' (<span class="' + cls(val - put) + '">' + sign(val - put) + '$' +
+            Math.abs(val - put).toFixed(2) + '</span>)</span>';
+    html += '</div>';
+  } else {
+    html += renderKidPage(k.kids[names.indexOf(KID)], k.history);
+  }
+
+  document.getElementById('dashboard').innerHTML = html;
+}
+
 let DATA = null;
-let TAB = location.hash === '#legacy' ? 'legacy' : 'bbd';
+let KID = 'all';
+let TAB = 'bbd';
+if (location.hash === '#legacy') TAB = 'legacy';
+if (location.hash.indexOf('#kids') === 0) {
+  TAB = 'kids';
+  if (location.hash.indexOf('#kids-') === 0) KID = decodeURIComponent(location.hash.slice(6));
+}
 
 function render() {
   document.getElementById('tab-bbd').className = 'tab' + (TAB === 'bbd' ? ' active' : '');
   document.getElementById('tab-legacy').className = 'tab' + (TAB === 'legacy' ? ' active' : '');
+  document.getElementById('tab-kids').className = 'tab' + (TAB === 'kids' ? ' active' : '');
   if (!DATA) return;
   if (TAB === 'legacy') renderLegacy(DATA.legacy, DATA.timestamp);
+  else if (TAB === 'kids') renderKids(DATA.kids, DATA.timestamp);
   else renderDashboard(DATA);
 }
 
 function setTab(t) {
   TAB = t;
-  history.replaceState(null, '', t === 'legacy' ? '#legacy' : location.pathname);
+  history.replaceState(null, '', tabHash());
   render();
+}
+
+function tabHash() {
+  if (TAB === 'legacy') return '#legacy';
+  if (TAB === 'kids') return KID === 'all' ? '#kids' : '#kids-' + encodeURIComponent(KID);
+  return location.pathname;
+}
+
+function setKid(name) {
+  KID = name;
+  history.replaceState(null, '', tabHash());
+  render();
+  window.scrollTo(0, 0);
 }
 
 async function refresh() {

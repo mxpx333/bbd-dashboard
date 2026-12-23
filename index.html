@@ -627,6 +627,9 @@ function renderLegacy(l, timestamp) {
       html += '  <div class="label">' + sc.label + '</div>';
       html += '  <div class="value">$' + fmtBig(sc.value) + '</div>';
       html += '  <div class="sub">' + fmtD(sc.real_rate, 1) + '% a year after inflation | ' + fmtD(sc.multiple, 0) + 'x</div>';
+      html += '  <div class="sub" style="margin-top:8px;color:var(--text)">4% a year: <b>$' + fmtBig(sc.value * 0.04) +
+              '</b> income</div>';
+      html += '  <div class="sub">$' + fmt(sc.value * 0.04 / 12) + ' a month, in today\'s dollars</div>';
       html += '</div>';
     }
     html += '</div>';

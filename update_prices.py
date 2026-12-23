@@ -66,7 +66,8 @@ LEGACY_SCENARIOS = [
 LEGACY_AT_85_NOTE = (
     "Projection from past returns, not a forecast. 'This mix since 1985' is what 73.5% Nasdaq 100, "
     "15% S&P 500 and 11.5% Berkshire returned from Oct 1985 to Dec 2026 (about 14.6% a year, or 11.5% "
-    "after 2.8% inflation). That period was unusually strong and included a 64% fall. No new money is added."
+    "after 2.8% inflation). That period was unusually strong and included a 64% fall. No new money is added. "
+    "Income is 4% of the value at 85, taken each year."
 )
 
 LEGACY_POSITIONS = [

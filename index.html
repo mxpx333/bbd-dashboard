@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BBD Portfolio</title>
+<title>Legacy Fund</title>
 <style>
   :root {
     --bg: #0d1117;
@@ -443,13 +443,12 @@
 <body>
 
 <div class="header">
-  <h1 id="page-title">Buy, Borrow, Die</h1>
-  <div class="subtitle" id="page-subtitle">14-Stock Equal-Weight Portfolio</div>
+  <h1 id="page-title">Legacy Fund</h1>
+  <div class="subtitle" id="page-subtitle">Never-Sell Index Core Plus Discretionary</div>
   <div class="last-updated" id="last-updated">Loading...</div>
 </div>
 
 <div class="tabs">
-  <button class="tab" id="tab-bbd" onclick="setTab('bbd')">Buy, Borrow, Die</button>
   <button class="tab" id="tab-legacy" onclick="setTab('legacy')">Legacy</button>
   <button class="tab" id="tab-kids" onclick="setTab('kids')">Kids</button>
 </div>
@@ -521,7 +520,7 @@ function renderDashboard(d) {
   html += '<div class="info-bar">';
   html += '  <span>Position Basis: <span class="basis">$' + fmt(d.total_cost_basis) + '</span>';
   html += '  (' + sign(d.gain_vs_basis_pct) + fmtD(Math.abs(d.gain_vs_basis_pct), 1) + '% vs cost basis)</span>';
-  html += '  <span>Moved into the Legacy fund's stocks Dec 24, 2026</span>';
+  html += '  <span>Holds the Legacy fund stocks since Dec 24, 2026</span>';
   html += '</div>';
 
   // Holdings header
@@ -1143,7 +1142,7 @@ function setLegacySort(k) { LSORT = k; render(); }
 
 let DATA = null;
 let KID = 'all';
-let TAB = 'bbd';
+let TAB = 'legacy';
 if (location.hash === '#legacy') TAB = 'legacy';
 if (location.hash.indexOf('#kids') === 0) {
   TAB = 'kids';
@@ -1151,7 +1150,6 @@ if (location.hash.indexOf('#kids') === 0) {
 }
 
 function render() {
-  document.getElementById('tab-bbd').className = 'tab' + (TAB === 'bbd' ? ' active' : '');
   document.getElementById('tab-legacy').className = 'tab' + (TAB === 'legacy' ? ' active' : '');
   document.getElementById('tab-kids').className = 'tab' + (TAB === 'kids' ? ' active' : '');
   if (!DATA) return;

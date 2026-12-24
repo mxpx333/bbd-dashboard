@@ -66,13 +66,13 @@ LEGACY_AT_85_NOTE = (
 FID401K = 'Fidelity 401(k)'
 FIDIRA = 'Fidelity IRA'
 # Cash by broker. A negative figure is a margin loan and is taken off the fund's value.
-LEGACY_CASH = {IBKR: -35951.37, FID401K: 435.62, FIDIRA: 296.29}
+LEGACY_CASH = {IBKR: 270.47, FID401K: 435.62, FIDIRA: 296.29}
 # 2026-12-24: the individual stocks moved from Interactive Brokers to Fidelity.
 # The two Fidelity solo 401(k) accounts are confirmed from their positions pages.
 # The IRA is confirmed from its positions page too.
 # The other Fidelity rows are older shares kept at their original cost basis.
 LEGACY_POSITIONS = [
-    {'ticker': 'QQQM',  'account': IBKR,   'shares': 1737, 'cost_basis': 479069.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
+    {'ticker': 'QQQM',  'account': IBKR,   'shares': 1608, 'cost_basis': 443752.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'QQQM',  'account': SCHWAB, 'shares': 108,  'cost_basis': 29695.68,  'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'VOO',   'account': IBKR,   'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
     {'ticker': 'BRK-B', 'account': IBKR,   'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},

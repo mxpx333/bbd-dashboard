@@ -399,9 +399,24 @@
   .racer {
     position:absolute; top:8px; width:110px; text-align:center;
     left:calc((100% - 150px) * var(--p));
-    transition:left 1.6s cubic-bezier(.2,.9,.3,1.1);
   }
   .racer .r-label { font-size:13px; font-weight:800; white-space:nowrap; margin-top:2px; }
+  .race { position:relative; }
+  .race.running .racer .kid-icon { animation:raceBob .32s ease-in-out infinite alternate; }
+  .race.running .lane:nth-of-type(odd) .racer .kid-icon { animation-duration:.27s; }
+  @keyframes raceBob { from { transform:translateY(0) rotate(-4deg); } to { transform:translateY(-7px) rotate(4deg); } }
+  .race-cover { position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:rgba(13,17,23,0.82); border-radius:inherit; }
+  .race-go { font:inherit; font-size:26px; font-weight:900; color:#0d1117; background:#ffd54f; border:none; border-radius:999px;
+    padding:18px 38px; cursor:pointer; box-shadow:0 6px 0 #c79a00; }
+  .race-go:active { transform:translateY(4px); box-shadow:0 2px 0 #c79a00; }
+  .race-count { font-size:96px; font-weight:900; color:#ffd54f; line-height:1; animation:countPop .9s ease-out; }
+  @keyframes countPop { 0% { transform:scale(2.2); opacity:0; } 30% { opacity:1; } 100% { transform:scale(1); opacity:1; } }
+  .race-cover .sub { font-size:14px; color:var(--text-dim); font-weight:700; }
+  .race .lead { min-height:22px; }
+  .race-again { font:inherit; font-size:13px; font-weight:800; color:var(--text); background:var(--card); border:1px solid var(--border);
+    border-radius:999px; padding:6px 14px; cursor:pointer; margin-top:10px; }
+  .lane .place.won { color:#ffd54f; font-size:13px; }
   .banner-top { display:flex; justify-content:center; align-items:flex-end; gap:14px; margin-bottom:4px; }
   .kid-place { display:inline-block; background:rgba(255,255,255,0.6); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:800; margin-top:6px; }
   .kid-tab .kid-icon { vertical-align:-4px; margin-right:6px; }
@@ -1073,42 +1088,119 @@ function kidDividends(kid) {
 }
 
 // The three accounts as a race, placed by how much each has grown.
-let RACE_RAN = false;
-function kidRace(kids) {
-  let order = kids.slice().sort((a, b) => b.gain_pct - a.gain_pct);
-  let lo = Math.min(0, order[order.length - 1].gain_pct);
-  let hi = Math.max(order[0].gain_pct, 0) * 1.12;
+// The race hides every number until it is run. RACE is 'ready', 'running' or 'done'.
+let RACE = 'ready';
+const RACE_SECONDS = 15;
+const RACE_PLACES = ['1ST', '2ND', '3RD', '4TH', '5TH'];
+
+function raceScale(kids) {
+  let pcts = kids.map(c => c.gain_pct);
+  let lo = Math.min(0, Math.min.apply(null, pcts));
+  let hi = Math.max(Math.max.apply(null, pcts), 0) * 1.12;
   if (hi - lo < 0.0001) hi = lo + 1;
-  let places = ['1ST', '2ND', '3RD', '4TH', '5TH'];
-  let s = '<div class="kid-card race"><h3>The Great Money Race</h3>';
-  if (order.length > 1) {
-    let gap = order[0].gain - order[1].gain;
-    s += '<div class="lead">' + (Math.round(gap * 100) > 0
-      ? order[0].name + ' is in the lead by ' + kidMoney(gap) + '!'
-      : 'It is a tie at the front!') + '</div>';
-  }
+  return { start: (0 - lo) / (hi - lo), at: c => (c.gain_pct - lo) / (hi - lo) };
+}
+
+function raceRanks(kids) {
+  // Children with the same gain to the cent share a place.
+  let order = kids.slice().sort((a, b) => b.gain - a.gain), rank = {};
   order.forEach(function (c, i) {
-    let p = (c.gain_pct - lo) / (hi - lo);
+    rank[c.name] = i > 0 && Math.round(order[i - 1].gain * 100) === Math.round(c.gain * 100) ? rank[order[i - 1].name] : i;
+  });
+  return { order: order, rank: rank };
+}
+
+function raceResult(kids) {
+  let r = raceRanks(kids), first = r.order.filter(c => r.rank[c.name] === 0);
+  if (first.length > 1) return first.map(c => c.name).join(' and ') + ' tie for first!';
+  if (r.order.length < 2) return '';
+  return first[0].name + ' wins by ' + kidMoney(first[0].gain - r.order[1].gain) + '!';
+}
+
+function kidRace(kids) {
+  let sc = raceScale(kids), done = RACE === 'done', r = raceRanks(kids);
+  let s = '<div class="kid-card race" id="race-card"><h3>The Great Money Race</h3>';
+  s += '<div class="lead" id="race-lead">' + (done ? raceResult(kids) : 'Who grew their money the most? Nobody knows yet!') + '</div>';
+  kids.forEach(function (c) {
+    let p = done ? sc.at(c) : sc.start;
     s += '<div class="lane">';
-    s += '<div class="place">' + places[i] + '</div>';
-    s += '<div class="start" style="left:calc((100% - 150px) * ' + ((0 - lo) / (hi - lo)).toFixed(4) + ' + 55px)"></div>';
-    s += '<div class="racer" data-p="' + p.toFixed(4) + '" style="--p:' + (RACE_RAN ? p.toFixed(4) : 0) + '">' +
-         kidIcon(c, 46) + '<div class="r-label" style="color:' + c.color + '">' + c.name + ' ' +
-         (c.gain >= 0 ? '+' : '-') + kidMoney(c.gain) + '</div></div>';
+    s += '<div class="place' + (done && r.rank[c.name] === 0 ? ' won' : '') + '" data-race-place="' + c.name + '">' +
+         (done ? RACE_PLACES[r.rank[c.name]] : '') + '</div>';
+    s += '<div class="start" style="left:calc((100% - 150px) * ' + sc.start.toFixed(4) + ' + 55px)"></div>';
+    s += '<div class="racer" data-race="' + c.name + '" style="--p:' + p.toFixed(4) + '">' +
+         kidIcon(c, 46) + '<div class="r-label" style="color:' + c.color + '">' + c.name + ' <span data-race-gain="' + c.name + '">' +
+         (done ? (c.gain >= 0 ? '+' : '-') + kidMoney(c.gain) : '') + '</span></div></div>';
     s += '<div class="finish">\uD83C\uDFC1</div>';
     s += '</div>';
   });
-  s += '<div class="hint">Everyone starts at the grey line. The more your money grows, the farther you go.</div></div>';
-  return s;
+  s += '<div class="hint">Everyone starts at the grey line. The more your money grows, the farther you go.</div>';
+  if (done) s += '<div style="text-align:center"><button class="race-again" onclick="resetRace()">Race again</button></div>';
+  if (RACE === 'ready') {
+    s += '<div class="race-cover" id="race-cover"><button class="race-go" onclick="startRace()">Start the race!</button>' +
+         '<div class="sub">The numbers stay hidden until the race is run.</div></div>';
+  }
+  return s + '</div>';
 }
 
+function resetRace() { RACE = 'ready'; render(); }
+
 function startRace() {
-  RACE_RAN = true;
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      document.querySelectorAll('.racer').forEach(function (el) { el.style.setProperty('--p', el.dataset.p); });
+  if (RACE !== 'ready' || !DATA || !DATA.kids) return;
+  RACE = 'running';
+  let kids = DATA.kids.kids.slice();
+  let cover = document.getElementById('race-cover');
+  let n = 3;
+  function count() {
+    if (!cover) return go();
+    if (n === 0) { cover.innerHTML = '<div class="race-count">GO!</div>'; setTimeout(function () { cover.remove(); go(); }, 600); return; }
+    cover.innerHTML = '<div class="race-count">' + n + '</div>';
+    n--;
+    setTimeout(count, 900);
+  }
+  function go() {
+    let card = document.getElementById('race-card');
+    if (!card) { RACE = 'ready'; return; }
+    card.classList.add('running');
+    let sc = raceScale(kids), lead = document.getElementById('race-lead');
+    // Each racer surges and fades on its own rhythm; the wobble dies away only in the last moments.
+    let racers = kids.map(function (c) {
+      return { c: c, el: card.querySelector('[data-race="' + c.name + '"]'), gainEl: card.querySelector('[data-race-gain="' + c.name + '"]'),
+               valEl: document.querySelector('[data-tally-value="' + c.name + '"]'), grewEl: document.querySelector('[data-tally-grew="' + c.name + '"]'),
+               f1: 0.5 + Math.random() * 0.5, f2: 1.1 + Math.random() * 0.9, f3: 2.3 + Math.random() * 1.5,
+               a1: Math.random() * 6.28, a2: Math.random() * 6.28, a3: Math.random() * 6.28 };
     });
-  });
+    let t0 = null, lastLeader = null, lastSwap = 0;
+    function frame(now) {
+      if (RACE !== 'running' || !document.getElementById('race-card')) { if (RACE === 'running') RACE = 'ready'; return; }
+      if (t0 === null) t0 = now;
+      let t = Math.min((now - t0) / (RACE_SECONDS * 1000), 1);
+      let env = t < 0.88 ? Math.min(1, t * 6) : Math.max(0, (1 - t) / 0.12);
+      let best = null;
+      racers.forEach(function (r) {
+        let fin = sc.at(r.c), wob = (Math.sin(r.f1 * t * 12 + r.a1) * 0.5 + Math.sin(r.f2 * t * 12 + r.a2) * 0.32 + Math.sin(r.f3 * t * 12 + r.a3) * 0.18);
+        let p = sc.start + (fin - sc.start) * t + wob * 0.13 * env * (0.35 + 0.65 * t);
+        p = Math.max(0, Math.min(0.97, p));
+        r.p = p;
+        if (r.el) r.el.style.setProperty('--p', p.toFixed(4));
+        let span = fin - sc.start;
+        let g = Math.abs(span) > 1e-6 ? r.c.gain * (p - sc.start) / span : r.c.gain * t;
+        if (t >= 1) g = r.c.gain;
+        if (r.gainEl) r.gainEl.textContent = (g >= 0 ? '+' : '-') + kidMoney(g);
+        if (r.valEl) r.valEl.textContent = '$' + (r.c.put_in + g).toFixed(2);
+        if (r.grewEl) r.grewEl.textContent = (g >= 0 ? 'Grew by ' : 'Down ') + kidMoney(g);
+        if (!best || p > best.p) best = r;
+      });
+      if (lead && t < 1 && best && best.c.name !== lastLeader && now - lastSwap > 900) {
+        let words = t < 0.15 ? ' jumps out in front!' : t > 0.8 ? ' pushes ahead near the finish!' : ' takes the lead!';
+        lead.textContent = best.c.name + words;
+        lastLeader = best.c.name; lastSwap = now;
+      }
+      if (t < 1) requestAnimationFrame(frame);
+      else { RACE = 'done'; render(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  count();
 }
 
 function renderKidPage(kid, k) {
@@ -1256,25 +1348,26 @@ function renderKids(k, timestamp) {
       html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
       html += '  <div class="f-face">' + kidIcon(c, 48) + (k.silver ? ' ' + silverCoins(k.silver.ounces, 22) : '') + '</div>';
       html += '  <div class="f-name">' + c.name + '</div>';
-      html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
-      html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';
+      html += '  <div class="f-value" data-tally-value="' + c.name + '">' + (RACE === 'done' ? '$' + c.value.toFixed(2) : '$???') + '</div>';
+      html += '  <div class="f-grew" data-tally-grew="' + c.name + '">' + (RACE === 'done' ? (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) : 'Ready to race') + '</div>';
       html += '  <div class="f-logos">' + c.holdings.map(h => '<span>' + kidMark(h, 30) + '</span>').join('') + '</div>';
       html += '</button>';
     }
     html += '</div>';
 
     let put = k.kids.reduce((a, c) => a + c.put_in, 0), val = k.kids.reduce((a, c) => a + c.value, 0);
-    html += '<div class="info-bar">';
-    html += '  <span>All three put in: <span class="basis">$' + put.toFixed(2) + '</span></span>';
-    html += '  <span>Worth now: $' + val.toFixed(2) + ' (<span class="' + cls(val - put) + '">' + sign(val - put) + '$' +
-            Math.abs(val - put).toFixed(2) + '</span>)</span>';
-    html += '</div>';
+    if (RACE === 'done') {
+      html += '<div class="info-bar">';
+      html += '  <span>All three put in: <span class="basis">$' + put.toFixed(2) + '</span></span>';
+      html += '  <span>Worth now: $' + val.toFixed(2) + ' (<span class="' + cls(val - put) + '">' + pm(val - put) + '$' +
+              Math.abs(val - put).toFixed(2) + '</span>)</span>';
+      html += '</div>';
+    }
   } else {
     html += renderKidPage(k.kids[names.indexOf(KID)], k);
   }
 
   document.getElementById('dashboard').innerHTML = html;
-  if (KID === 'all') startRace();
 }
 
 function fmtBig(v) {
@@ -1333,7 +1426,7 @@ async function refresh() {
       return;
     }
     DATA = data;
-    render();
+    if (RACE !== 'running') render();
   } catch (e) {
     document.getElementById('dashboard').innerHTML =
       '<div class="loading"><div>Failed to load data. Try refreshing.</div></div>';

@@ -18,7 +18,7 @@ except ImportError:
 
 # ─── PORTFOLIO DATA ──────────────────────────────────────────────────────────
 PORTFOLIO_START_DATE = "2025-08-18"
-RESHUFFLE_DATE = "2026-02-25"
+RESHUFFLE_DATE = "2026-12-24"
 ORIGINAL_CAPITAL = 85187.00
 
 QUALITY_SCORES = {
@@ -27,26 +27,19 @@ QUALITY_SCORES = {
     'CRM': 69.1, 'AAPL': 66.9, 'NFLX': 66.7, 'AMZN': 63.3,
 }
 
+# 2026-12-24: the 14 earlier stocks were sold and these accounts now hold the
+# Legacy fund's individual stocks. Source: Fidelity positions pages, 2026-12-24.
 POSITIONS = {
-    ('AVGO', '2797'): {'shares': 25, 'avg_cost': 332.23, 'cost_basis': 8305.63},
-    ('LLY', '2797'):  {'shares': 8,  'avg_cost': 1033.32, 'cost_basis': 8266.56},
-    ('MSFT', '2797'): {'shares': 4,  'avg_cost': 397.58,  'cost_basis': 1590.30},
-    ('NFLX', '2797'): {'shares': 61, 'avg_cost': 81.99,   'cost_basis': 5001.09},
-    ('AMZN', '0309'): {'shares': 40, 'avg_cost': 209.28,  'cost_basis': 8371.00},
-    ('MA', '0309'):   {'shares': 16, 'avg_cost': 508.41,  'cost_basis': 8134.48},
-    ('META', '0309'): {'shares': 12, 'avg_cost': 746.88,  'cost_basis': 8962.60},
-    ('MSFT', '0309'): {'shares': 4,  'avg_cost': 515.99,  'cost_basis': 2063.96},
-    ('NFLX', '0309'): {'shares': 33, 'avg_cost': 81.85,   'cost_basis': 2701.13},
-    ('NVDA', '0309'): {'shares': 2,  'avg_cost': 197.35,  'cost_basis': 394.70},
-    ('AAPL', '2667'): {'shares': 30, 'avg_cost': 273.47,  'cost_basis': 8204.00},
-    ('ADBE', '2667'): {'shares': 32, 'avg_cost': 254.91,  'cost_basis': 8157.00},
-    ('CRM', '2667'):  {'shares': 44, 'avg_cost': 189.25,  'cost_basis': 8327.00},
-    ('GOOGL', '2667'):{'shares': 26, 'avg_cost': 249.88,  'cost_basis': 6497.00},
-    ('MSFT', '2667'): {'shares': 13, 'avg_cost': 516.00,  'cost_basis': 6708.00},
-    ('NFLX', '2667'): {'shares': 31, 'avg_cost': 82.13,   'cost_basis': 2546.00},
-    ('NOW', '2667'):  {'shares': 81, 'avg_cost': 103.57,  'cost_basis': 8389.00},
-    ('NVDA', '2667'): {'shares': 45, 'avg_cost': 184.02,  'cost_basis': 8281.00},
-    ('V', '2667'):    {'shares': 26, 'avg_cost': 311.54,  'cost_basis': 8100.00},
+    ('TSLA', '2797'): {'shares': 67,  'avg_cost': 394.53, 'cost_basis': 26433.51},
+    ('SPCX', '0309'): {'shares': 173, 'avg_cost': 156.45, 'cost_basis': 27065.85},
+    ('AMZN', '0309'): {'shares': 18,  'avg_cost': 209.28, 'cost_basis': 3766.95},
+    ('META', '0309'): {'shares': 6,   'avg_cost': 727.86, 'cost_basis': 4367.14},
+    ('ANT', '2667'):  {'shares': 233, 'avg_cost': 159.55, 'cost_basis': 37175.15},
+    ('SPCX', '2667'): {'shares': 45,  'avg_cost': 156.38, 'cost_basis': 7037.10},
+    ('TSLA', '2667'): {'shares': 17,  'avg_cost': 394.57, 'cost_basis': 6707.69},
+    ('AAPL', '2667'): {'shares': 14,  'avg_cost': 273.90, 'cost_basis': 3834.60},
+    ('GOOGL', '2667'):{'shares': 17,  'avg_cost': 234.63, 'cost_basis': 3988.64},
+    ('MSFT', '2667'): {'shares': 10,  'avg_cost': 515.99, 'cost_basis': 5159.94},
 }
 
 
@@ -73,10 +66,10 @@ LEGACY_AT_85_NOTE = (
 FID401K = 'Fidelity 401(k)'
 FIDIRA = 'Fidelity IRA'
 # Cash by broker. A negative figure is a margin loan and is taken off the fund's value.
-LEGACY_CASH = {IBKR: -35951.37, FID401K: 435.62}
+LEGACY_CASH = {IBKR: -35951.37, FID401K: 435.62, FIDIRA: 296.29}
 # 2026-12-24: the individual stocks moved from Interactive Brokers to Fidelity.
 # The two Fidelity solo 401(k) accounts are confirmed from their positions pages.
-# The IRA row is still a planned buy; replace it once that page is seen.
+# The IRA is confirmed from its positions page too.
 # The other Fidelity rows are older shares kept at their original cost basis.
 LEGACY_POSITIONS = [
     {'ticker': 'QQQM',  'account': IBKR,   'shares': 1737, 'cost_basis': 479069.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
@@ -86,7 +79,7 @@ LEGACY_POSITIONS = [
     {'ticker': 'ANT',   'account': FID401K, 'shares': 233, 'cost_basis': 37175.15, 'sleeve': 'Discretionary', 'name': 'Anthropic'},
     {'ticker': 'SPCX',  'account': FID401K, 'shares': 218, 'cost_basis': 34102.95, 'sleeve': 'Discretionary', 'name': 'SpaceX'},
     {'ticker': 'TSLA',  'account': FID401K, 'shares': 17,  'cost_basis': 6707.69,  'sleeve': 'Discretionary', 'name': 'Tesla'},
-    {'ticker': 'TSLA',  'account': FIDIRA,  'shares': 67,  'cost_basis': 26432.17, 'sleeve': 'Discretionary', 'name': 'Tesla', 'estimated': True},
+    {'ticker': 'TSLA',  'account': FIDIRA,  'shares': 67,  'cost_basis': 26433.51, 'sleeve': 'Discretionary', 'name': 'Tesla'},
     {'ticker': 'AAPL',  'account': FID401K, 'shares': 14,  'cost_basis': 3834.60,  'sleeve': 'Discretionary', 'name': 'Apple'},
     {'ticker': 'MSFT',  'account': FID401K, 'shares': 10,  'cost_basis': 5159.94,  'sleeve': 'Discretionary', 'name': 'Microsoft'},
     {'ticker': 'AMZN',  'account': FID401K, 'shares': 18,  'cost_basis': 3766.95,  'sleeve': 'Discretionary', 'name': 'Amazon'},
@@ -184,11 +177,11 @@ def fetch_prices(tickers):
 def build_portfolio_data():
     agg = aggregate_positions()
     total_basis = sum(d['cost_basis'] for d in agg.values())
-    prices = fetch_prices(list(QUALITY_SCORES.keys()))
+    prices = fetch_prices(sorted(agg.keys()))
 
     holdings = []
     total_value = 0
-    sorted_tickers = sorted(agg.keys(), key=lambda t: QUALITY_SCORES.get(t, 0), reverse=True)
+    sorted_tickers = sorted(agg.keys(), key=lambda t: agg[t]['cost_basis'], reverse=True)
 
     for ticker in sorted_tickers:
         data = agg[ticker]

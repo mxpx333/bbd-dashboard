@@ -520,8 +520,8 @@ function renderDashboard(d) {
   // Info bar
   html += '<div class="info-bar">';
   html += '  <span>Position Basis: <span class="basis">$' + fmt(d.total_cost_basis) + '</span>';
-  html += '  (' + sign(d.gain_vs_basis_pct) + fmtD(Math.abs(d.gain_vs_basis_pct), 1) + '% since reshuffle)</span>';
-  html += '  <span>Reshuffled Feb 25, 2026</span>';
+  html += '  (' + sign(d.gain_vs_basis_pct) + fmtD(Math.abs(d.gain_vs_basis_pct), 1) + '% vs cost basis)</span>';
+  html += '  <span>Moved into the Legacy fund's stocks Dec 24, 2026</span>';
   html += '</div>';
 
   // Holdings header
@@ -537,7 +537,7 @@ function renderDashboard(d) {
     html += '<div class="holding-card">';
     html += '  <div class="holding-left">';
     html += '    <div class="holding-ticker">' + h.ticker +
-            ' <span class="score">' + h.score.toFixed(1) + '</span></div>';
+            (h.score ? ' <span class="score">' + h.score.toFixed(1) + '</span>' : '') + '</div>';
     html += '    <div class="holding-detail">' + h.shares + ' shares @ $' +
             fmtD(h.avg_cost, 2) + ' avg</div>';
     html += '    <div class="holding-detail">$' + fmtD(h.current_price, 2) + ' / share</div>';

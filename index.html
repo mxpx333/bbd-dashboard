@@ -727,8 +727,8 @@ function renderLegacy(l, timestamp) {
   html += '      <div class="label">Investment Return</div>';
   html += '      <div class="value ' + cls(twr) + '">' + pm(twr) + fmtD(Math.abs(twr), 1) + '%</div>';
   html += '      <div class="sub">' + (tot.twr_pct !== undefined ? 'time-weighted since Aug 2025' +
-          (tot.twr_annual ? ', ' + fmtD(tot.twr_annual, 1) + '% a year' : '') + '<br>' : '') +
-          'gain is ' + pm(tot.gain_pct) + fmtD(Math.abs(tot.gain_pct), 1) + '% of all money put in</div>';
+          (tot.twr_annual ? ', ' + fmtD(tot.twr_annual, 1) + '% a year' : '') : '') +
+          '</div>';
   html += '    </div>';
   if (dayMove !== null) {
     html += '    <div class="hero-stat ' + clsBg(dayMove) + '">';
@@ -771,9 +771,11 @@ function renderLegacy(l, timestamp) {
       html += '  <div class="sub">' + fmtD(lf.value / tot.value * 100, 1) + '% of fund | lifetime gain <span class="' + cls(lf.gain) + '">' +
               pm(lf.gain) + '$' + fmt(Math.abs(lf.gain)) + '</span></div>';
     }
-    let slPct = sl.cost_basis > 0 ? sl.gain_loss / sl.cost_basis * 100 : 0;
-    html += '  <div class="sub">on today\'s holdings: <span class="' + cls(sl.gain_loss) + '">' +
-            pm(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + ' (' + pm(slPct) + fmtD(Math.abs(slPct), 2) + '%)</span></div>';
+    if (lf && lf.twr_pct !== undefined && lf.twr_pct !== null) {
+      let mon = lf.since ? new Date(lf.since + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      html += '  <div class="sub">return <span class="' + cls(lf.twr_pct) + '">' + pm(lf.twr_pct) + fmtD(Math.abs(lf.twr_pct), 1) +
+              '%</span> time-weighted' + (mon ? ' since ' + mon : '') + (lf.twr_annual ? ', ' + fmtD(lf.twr_annual, 1) + '% a year' : '') + '</div>';
+    }
     html += '</div>';
   }
   html += '</div>';

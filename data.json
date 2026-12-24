@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24 16:10:50",
+  "timestamp": "2026-12-24 16:15:53",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
   "days_held": 493,
@@ -172,12 +172,18 @@
       "Core": {
         "value": 656798.88,
         "put_in": 646455.42,
-        "gain": 10343.46
+        "gain": 10343.46,
+        "twr_pct": 1.84,
+        "twr_annual": null,
+        "since": "2026-12-22"
       },
       "Discretionary": {
         "value": 128045.21,
         "put_in": 78342.77,
-        "gain": 49702.44
+        "gain": 49702.44,
+        "twr_pct": 55.72,
+        "twr_annual": 38.83,
+        "since": "2025-08-18"
       },
       "total": {
         "value": 784844.09,

@@ -363,17 +363,31 @@ def build_legacy_data():
     # Time-weighted return: each day's growth is measured on the money already there, with
     # any new money counted from the start of the day it arrived, then the days are chained.
     # Adding money therefore does not dilute it.
-    series = [(d, history[d]['core']['value'] + history[d]['disc']['value'],
-               history[d]['core']['put_in'] + history[d]['disc']['put_in']) for d in sorted(history)]
-    growth = 1.0
-    for (d0, v0, p0), (d1, v1, p1) in zip(series, series[1:]):
-        base = v0 + (p1 - p0)
-        if base > 0:
-            growth *= v1 / base
-    if len(series) > 1:
+    def time_weighted(series):
+        # Keep the last empty day before money arrived, so the first day's move is counted.
+        funded = [i for i, x in enumerate(series) if x[2] > 0]
+        if not funded:
+            return None, None
+        series = series[max(funded[0] - 1, 0):]
+        if len(series) < 2:
+            return None, None
+        growth = 1.0
+        for (d0, v0, p0), (d1, v1, p1) in zip(series, series[1:]):
+            base = v0 + (p1 - p0)
+            if base > 0:
+                growth *= v1 / base
         span = (datetime.strptime(series[-1][0], '%Y-%m-%d') - datetime.strptime(series[0][0], '%Y-%m-%d')).days / 365.25
-        lifetime['total']['twr_pct'] = round((growth - 1) * 100, 2)
-        lifetime['total']['twr_annual'] = round((growth ** (1 / span) - 1) * 100, 2) if span >= 0.25 else None
+        return round((growth - 1) * 100, 2), (round((growth ** (1 / span) - 1) * 100, 2) if span >= 0.25 else None)
+
+    days = sorted(history)
+    for key, name in (('core', 'Core'), ('disc', 'Discretionary')):
+        pct, annual = time_weighted([(d, history[d][key]['value'], history[d][key]['put_in']) for d in days])
+        lifetime[name]['twr_pct'], lifetime[name]['twr_annual'] = pct, annual
+        first = [d for d in days if history[d][key]['put_in'] > 0]
+        lifetime[name]['since'] = first[0] if first else None
+    pct, annual = time_weighted([(d, history[d]['core']['value'] + history[d]['disc']['value'],
+                                 history[d]['core']['put_in'] + history[d]['disc']['put_in']) for d in days])
+    lifetime['total']['twr_pct'], lifetime['total']['twr_annual'] = pct, annual
 
     return {
         'portfolio_start': LEGACY_START_DATE,

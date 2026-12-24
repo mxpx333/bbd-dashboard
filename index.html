@@ -877,6 +877,7 @@ const FUND_LOGOS = {
 
 // A holding's picture: one logo for a company, a circle of many small logos for a fund.
 function kidMark(h, size) {
+  if (h.silver) return SILVER_SVG;
   if (!h.fund) return kidLogo(h.ticker);
   if (size < 40) return '<span class="m-num">' + h.fund + '</span>';
   let n = size < 60 ? 3 : (h.fund >= 500 ? 7 : 4);
@@ -977,7 +978,7 @@ function kidSilver(kid, k) {
         cents < 0 ? 'Your silver is down <b>' + kidMoney(d) + '</b> for now. Prices go up and down, so we wait.' :
         'Your silver is worth the same so far.') + '</div>';
   h += '  <div class="hint">One ounce was $' + sv.then_price.toFixed(2) + ' around ' + sv.date + ' and is $' + sv.now_price.toFixed(2) +
-       ' now. The silver is yours to keep at home, so it is not part of the money number at the top.</div>';
+       ' now. Your silver is counted in the money number at the top.</div>';
   return h + '</div>';
 }
 

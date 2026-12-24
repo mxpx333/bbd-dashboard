@@ -388,6 +388,7 @@ def build_kids_data():
     tickers = sorted({p['ticker'] for k in KIDS for p in k['positions']})
     prices = fetch_prices(tickers)
     prev_close, dividends = fetch_kids_extras(tickers)
+    silver = fetch_silver()
     kids = []
     for k in KIDS:
         holdings = []
@@ -418,6 +419,21 @@ def build_kids_data():
                              'name': KID_COMPANIES.get(p['ticker'], p['ticker']),
                              'fund': KID_FUNDS.get(p['ticker']),
                              'amount': round(p['shares'] * per_share, 4)})
+        # The gift of silver counts toward the child's total: what it was worth when given is
+        # money put in, and what it is worth now is its value.
+        if silver:
+            oz = silver['ounces']
+            s_cost, s_cur = oz * silver['then_price'], oz * silver['now_price']
+            value += s_cur
+            put_in += s_cost
+            holdings.append({
+                'ticker': 'SILVER', 'name': 'Silver', 'fund': None, 'silver': True,
+                'day_change': round(oz * (silver['now_price'] - silver['prev_price']), 4),
+                'shares': oz, 'cost_basis': round(s_cost, 2),
+                'current_price': silver['now_price'], 'current_value': round(s_cur, 2),
+                'gain_loss': round(s_cur - s_cost, 2),
+                'gain_pct': round((s_cur - s_cost) / s_cost * 100, 2) if s_cost > 0 else 0,
+            })
         paid.sort(key=lambda d: d['date'], reverse=True)
         kids.append({
             'dividends': paid,
@@ -439,18 +455,28 @@ def build_kids_data():
                 history[point['date']] = point['kids']
     except (FileNotFoundError, ValueError, AttributeError, KeyError, TypeError):
         history = {}
+    # Days saved before the silver was counted get it added once, at that day's silver price.
+    if silver:
+        by_date = {h['date']: h['price'] for h in silver['history']}
+        for d, entry in history.items():
+            past = [by_date[x] for x in sorted(by_date) if x <= d]
+            for rec in entry.values():
+                if not rec.get('silver') and past:
+                    rec['value'] = round(rec['value'] + silver['ounces'] * past[-1], 2)
+                    rec['put_in'] = round(rec['put_in'] + silver['ounces'] * silver['then_price'], 2)
+                    rec['silver'] = True
     # A day with a missing price would record a false drop, so it is not saved.
-    if not any(k['missing'] for k in kids):
+    if not any(k['missing'] for k in kids) and silver:
         today = datetime.now().strftime('%Y-%m-%d')
-        history[today] = {k['name']: {'value': k['value'], 'put_in': k['put_in']} for k in kids}
+        history[today] = {k['name']: {'value': k['value'], 'put_in': k['put_in'], 'silver': True} for k in kids}
 
     return {
         'start': KIDS_START_DATE,
         'kids': kids,
         'history': [{'date': d, 'kids': history[d]} for d in sorted(history)],
-        'today': build_kids_today(tickers),
+        'today': build_kids_today(tickers, silver['ounces'] * silver['now_price'] if silver else 0),
         'future': {'years': KID_FUTURE_YEARS, 'real_rate': KID_FUTURE_REAL_RATE},
-        'silver': fetch_silver(),
+        'silver': silver,
     }
 
 
@@ -479,7 +505,7 @@ def fetch_kids_extras(tickers):
     return prev_close, dividends
 
 
-def build_kids_today(tickers):
+def build_kids_today(tickers, extra=0):
     """Each child's value through the latest trading day, in 5-minute steps (Eastern time).
 
     It prices the pieces each child holds now at every step of the day, so the
@@ -499,7 +525,7 @@ def build_kids_today(tickers):
         for ts, row in close.iterrows():
             vals = {}
             for k in KIDS:
-                v = k['cash'] + sum(p['shares'] * float(row[p['ticker']]) for p in k['positions'])
+                v = extra + k['cash'] + sum(p['shares'] * float(row[p['ticker']]) for p in k['positions'])
                 vals[k['name']] = round(v, 2)
             points.append({'t': ts.strftime('%H:%M'), 'kids': vals})
         return {'date': close.index[-1].strftime('%Y-%m-%d'), 'points': points}
@@ -546,8 +572,9 @@ def fetch_silver():
             return None
         then = float(h.iloc[on_or_before[-1]])
         now = float(h.iloc[-1])
+        prev = float(h.iloc[-2]) if len(h) > 1 else now
         return {'ounces': KID_SILVER['ounces'], 'date': KID_SILVER['date'],
-                'then_price': round(then, 2), 'now_price': round(now, 2),
+                'then_price': round(then, 2), 'now_price': round(now, 2), 'prev_price': round(prev, 2),
                 'history': [{'date': d, 'price': round(float(v), 2)}
                             for d, v in zip(days, h.values) if d >= KID_SILVER['date']]}
     except Exception as e:

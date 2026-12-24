@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24 15:48:56",
+  "timestamp": "2026-12-24 15:55:17",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
   "days_held": 493,
@@ -2828,15 +2828,15 @@
     "kids": [
       {
         "dividends": [],
-        "day_change": 1.19,
+        "day_change": 3.77,
         "name": "Levi",
         "color": "#ff9f43",
         "icon": "bus",
         "cash": 1.05,
-        "put_in": 200.0,
-        "value": 203.7,
-        "gain": 3.7,
-        "gain_pct": 1.85,
+        "put_in": 281.52,
+        "value": 289.2,
+        "gain": 7.68,
+        "gain_pct": 2.73,
         "missing": [],
         "holdings": [
           {
@@ -2934,20 +2934,33 @@
             "current_value": 50.37,
             "gain_loss": 0.56,
             "gain_pct": 1.12
+          },
+          {
+            "ticker": "SILVER",
+            "name": "Silver",
+            "fund": null,
+            "silver": true,
+            "day_change": 2.58,
+            "shares": 2,
+            "cost_basis": 81.52,
+            "current_price": 42.75,
+            "current_value": 85.5,
+            "gain_loss": 3.98,
+            "gain_pct": 4.88
           }
         ]
       },
       {
         "dividends": [],
-        "day_change": 1.28,
+        "day_change": 3.86,
         "name": "Sadie",
         "color": "#c792ea",
         "icon": "pacifier",
         "cash": 0.49,
-        "put_in": 200.0,
-        "value": 203.7,
-        "gain": 3.7,
-        "gain_pct": 1.85,
+        "put_in": 281.52,
+        "value": 289.2,
+        "gain": 7.68,
+        "gain_pct": 2.73,
         "missing": [],
         "holdings": [
           {
@@ -3033,20 +3046,33 @@
             "current_value": 50.37,
             "gain_loss": 0.56,
             "gain_pct": 1.12
+          },
+          {
+            "ticker": "SILVER",
+            "name": "Silver",
+            "fund": null,
+            "silver": true,
+            "day_change": 2.58,
+            "shares": 2,
+            "cost_basis": 81.52,
+            "current_price": 42.75,
+            "current_value": 85.5,
+            "gain_loss": 3.98,
+            "gain_pct": 4.88
           }
         ]
       },
       {
         "dividends": [],
-        "day_change": 1.36,
+        "day_change": 3.94,
         "name": "Gavin",
         "color": "#2dd4bf",
         "icon": "liberty",
         "cash": 0.48,
-        "put_in": 200.0,
-        "value": 203.53,
-        "gain": 3.53,
-        "gain_pct": 1.76,
+        "put_in": 281.52,
+        "value": 289.03,
+        "gain": 7.51,
+        "gain_pct": 2.67,
         "missing": [],
         "holdings": [
           {
@@ -3144,6 +3170,19 @@
             "current_value": 50.37,
             "gain_loss": 0.56,
             "gain_pct": 1.12
+          },
+          {
+            "ticker": "SILVER",
+            "name": "Silver",
+            "fund": null,
+            "silver": true,
+            "day_change": 2.58,
+            "shares": 2,
+            "cost_basis": 81.52,
+            "current_price": 42.75,
+            "current_value": 85.5,
+            "gain_loss": 3.98,
+            "gain_pct": 4.88
           }
         ]
       }
@@ -3153,16 +3192,19 @@
         "date": "2026-12-23",
         "kids": {
           "Levi": {
-            "value": 202.51,
-            "put_in": 200.0
+            "value": 285.43,
+            "put_in": 281.52,
+            "silver": true
           },
           "Sadie": {
-            "value": 202.44,
-            "put_in": 200.0
+            "value": 285.36,
+            "put_in": 281.52,
+            "silver": true
           },
           "Gavin": {
-            "value": 202.18,
-            "put_in": 200.0
+            "value": 285.1,
+            "put_in": 281.52,
+            "silver": true
           }
         }
       },
@@ -3170,16 +3212,19 @@
         "date": "2026-12-24",
         "kids": {
           "Levi": {
-            "value": 203.7,
-            "put_in": 200.0
+            "value": 289.2,
+            "put_in": 281.52,
+            "silver": true
           },
           "Sadie": {
-            "value": 203.7,
-            "put_in": 200.0
+            "value": 289.2,
+            "put_in": 281.52,
+            "silver": true
           },
           "Gavin": {
-            "value": 203.53,
-            "put_in": 200.0
+            "value": 289.03,
+            "put_in": 281.52,
+            "silver": true
           }
         }
       }
@@ -3190,337 +3235,337 @@
         {
           "t": "09:30",
           "kids": {
-            "Levi": 203.29,
-            "Sadie": 203.26,
-            "Gavin": 203.0
+            "Levi": 288.79,
+            "Sadie": 288.76,
+            "Gavin": 288.5
           }
         },
         {
           "t": "09:35",
           "kids": {
-            "Levi": 203.5,
-            "Sadie": 203.44,
-            "Gavin": 203.18
+            "Levi": 289.0,
+            "Sadie": 288.94,
+            "Gavin": 288.68
           }
         },
         {
           "t": "09:40",
           "kids": {
-            "Levi": 203.52,
-            "Sadie": 203.48,
-            "Gavin": 203.24
+            "Levi": 289.02,
+            "Sadie": 288.98,
+            "Gavin": 288.74
           }
         },
         {
           "t": "09:45",
           "kids": {
-            "Levi": 203.54,
-            "Sadie": 203.49,
-            "Gavin": 203.22
+            "Levi": 289.04,
+            "Sadie": 288.99,
+            "Gavin": 288.72
           }
         },
         {
           "t": "09:50",
           "kids": {
-            "Levi": 203.67,
-            "Sadie": 203.62,
-            "Gavin": 203.35
+            "Levi": 289.17,
+            "Sadie": 289.12,
+            "Gavin": 288.85
           }
         },
         {
           "t": "09:55",
           "kids": {
-            "Levi": 203.61,
-            "Sadie": 203.57,
-            "Gavin": 203.3
+            "Levi": 289.11,
+            "Sadie": 289.07,
+            "Gavin": 288.8
           }
         },
         {
           "t": "10:00",
           "kids": {
-            "Levi": 203.88,
-            "Sadie": 203.83,
-            "Gavin": 203.57
+            "Levi": 289.38,
+            "Sadie": 289.33,
+            "Gavin": 289.07
           }
         },
         {
           "t": "10:05",
           "kids": {
-            "Levi": 203.89,
-            "Sadie": 203.83,
-            "Gavin": 203.57
+            "Levi": 289.39,
+            "Sadie": 289.33,
+            "Gavin": 289.07
           }
         },
         {
           "t": "10:10",
           "kids": {
-            "Levi": 204.09,
-            "Sadie": 204.0,
-            "Gavin": 203.71
+            "Levi": 289.59,
+            "Sadie": 289.5,
+            "Gavin": 289.21
           }
         },
         {
           "t": "10:15",
           "kids": {
-            "Levi": 204.04,
-            "Sadie": 203.92,
-            "Gavin": 203.61
+            "Levi": 289.54,
+            "Sadie": 289.42,
+            "Gavin": 289.11
           }
         },
         {
           "t": "10:20",
           "kids": {
-            "Levi": 204.08,
-            "Sadie": 203.96,
-            "Gavin": 203.63
+            "Levi": 289.58,
+            "Sadie": 289.46,
+            "Gavin": 289.13
           }
         },
         {
           "t": "10:25",
           "kids": {
-            "Levi": 204.06,
-            "Sadie": 203.94,
-            "Gavin": 203.63
+            "Levi": 289.56,
+            "Sadie": 289.44,
+            "Gavin": 289.13
           }
         },
         {
           "t": "10:30",
           "kids": {
-            "Levi": 204.03,
-            "Sadie": 203.95,
-            "Gavin": 203.66
+            "Levi": 289.53,
+            "Sadie": 289.45,
+            "Gavin": 289.16
           }
         },
         {
           "t": "10:35",
           "kids": {
-            "Levi": 203.85,
-            "Sadie": 203.78,
-            "Gavin": 203.51
+            "Levi": 289.35,
+            "Sadie": 289.28,
+            "Gavin": 289.01
           }
         },
         {
           "t": "10:40",
           "kids": {
-            "Levi": 203.88,
-            "Sadie": 203.82,
-            "Gavin": 203.56
+            "Levi": 289.38,
+            "Sadie": 289.32,
+            "Gavin": 289.06
           }
         },
         {
           "t": "10:45",
           "kids": {
-            "Levi": 203.84,
-            "Sadie": 203.78,
-            "Gavin": 203.52
+            "Levi": 289.34,
+            "Sadie": 289.28,
+            "Gavin": 289.02
           }
         },
         {
           "t": "10:50",
           "kids": {
-            "Levi": 203.86,
-            "Sadie": 203.81,
-            "Gavin": 203.55
+            "Levi": 289.36,
+            "Sadie": 289.31,
+            "Gavin": 289.05
           }
         },
         {
           "t": "10:55",
           "kids": {
-            "Levi": 203.82,
-            "Sadie": 203.75,
-            "Gavin": 203.49
+            "Levi": 289.32,
+            "Sadie": 289.25,
+            "Gavin": 288.99
           }
         },
         {
           "t": "11:00",
           "kids": {
-            "Levi": 203.81,
-            "Sadie": 203.76,
-            "Gavin": 203.51
+            "Levi": 289.31,
+            "Sadie": 289.26,
+            "Gavin": 289.01
           }
         },
         {
           "t": "11:05",
           "kids": {
-            "Levi": 203.75,
-            "Sadie": 203.69,
-            "Gavin": 203.47
+            "Levi": 289.25,
+            "Sadie": 289.19,
+            "Gavin": 288.97
           }
         },
         {
           "t": "11:10",
           "kids": {
-            "Levi": 203.97,
-            "Sadie": 203.92,
-            "Gavin": 203.7
+            "Levi": 289.47,
+            "Sadie": 289.42,
+            "Gavin": 289.2
           }
         },
         {
           "t": "11:15",
           "kids": {
-            "Levi": 203.89,
-            "Sadie": 203.84,
-            "Gavin": 203.61
+            "Levi": 289.39,
+            "Sadie": 289.34,
+            "Gavin": 289.11
           }
         },
         {
           "t": "11:20",
           "kids": {
-            "Levi": 204.0,
-            "Sadie": 203.94,
-            "Gavin": 203.72
+            "Levi": 289.5,
+            "Sadie": 289.44,
+            "Gavin": 289.22
           }
         },
         {
           "t": "11:25",
           "kids": {
-            "Levi": 203.99,
-            "Sadie": 203.94,
-            "Gavin": 203.72
+            "Levi": 289.49,
+            "Sadie": 289.44,
+            "Gavin": 289.22
           }
         },
         {
           "t": "11:30",
           "kids": {
-            "Levi": 203.99,
-            "Sadie": 203.94,
-            "Gavin": 203.71
+            "Levi": 289.49,
+            "Sadie": 289.44,
+            "Gavin": 289.21
           }
         },
         {
           "t": "11:35",
           "kids": {
-            "Levi": 203.77,
-            "Sadie": 203.71,
-            "Gavin": 203.5
+            "Levi": 289.27,
+            "Sadie": 289.21,
+            "Gavin": 289.0
           }
         },
         {
           "t": "11:40",
           "kids": {
-            "Levi": 203.73,
-            "Sadie": 203.66,
-            "Gavin": 203.44
+            "Levi": 289.23,
+            "Sadie": 289.16,
+            "Gavin": 288.94
           }
         },
         {
           "t": "11:45",
           "kids": {
-            "Levi": 203.73,
-            "Sadie": 203.67,
-            "Gavin": 203.44
+            "Levi": 289.23,
+            "Sadie": 289.17,
+            "Gavin": 288.94
           }
         },
         {
           "t": "11:50",
           "kids": {
-            "Levi": 203.79,
-            "Sadie": 203.77,
-            "Gavin": 203.56
+            "Levi": 289.29,
+            "Sadie": 289.27,
+            "Gavin": 289.06
           }
         },
         {
           "t": "11:55",
           "kids": {
-            "Levi": 203.76,
-            "Sadie": 203.72,
-            "Gavin": 203.51
+            "Levi": 289.26,
+            "Sadie": 289.22,
+            "Gavin": 289.01
           }
         },
         {
           "t": "12:00",
           "kids": {
-            "Levi": 203.89,
-            "Sadie": 203.86,
-            "Gavin": 203.65
+            "Levi": 289.39,
+            "Sadie": 289.36,
+            "Gavin": 289.15
           }
         },
         {
           "t": "12:05",
           "kids": {
-            "Levi": 203.88,
-            "Sadie": 203.82,
-            "Gavin": 203.61
+            "Levi": 289.38,
+            "Sadie": 289.32,
+            "Gavin": 289.11
           }
         },
         {
           "t": "12:10",
           "kids": {
-            "Levi": 203.78,
-            "Sadie": 203.73,
-            "Gavin": 203.52
+            "Levi": 289.28,
+            "Sadie": 289.23,
+            "Gavin": 289.02
           }
         },
         {
           "t": "12:15",
           "kids": {
-            "Levi": 203.8,
-            "Sadie": 203.75,
-            "Gavin": 203.54
+            "Levi": 289.3,
+            "Sadie": 289.25,
+            "Gavin": 289.04
           }
         },
         {
           "t": "12:20",
           "kids": {
-            "Levi": 203.84,
-            "Sadie": 203.75,
-            "Gavin": 203.57
+            "Levi": 289.34,
+            "Sadie": 289.25,
+            "Gavin": 289.07
           }
         },
         {
           "t": "12:25",
           "kids": {
-            "Levi": 203.92,
-            "Sadie": 203.84,
-            "Gavin": 203.64
+            "Levi": 289.42,
+            "Sadie": 289.34,
+            "Gavin": 289.14
           }
         },
         {
           "t": "12:30",
           "kids": {
-            "Levi": 203.77,
-            "Sadie": 203.68,
-            "Gavin": 203.5
+            "Levi": 289.27,
+            "Sadie": 289.18,
+            "Gavin": 289.0
           }
         },
         {
           "t": "12:35",
           "kids": {
-            "Levi": 203.65,
-            "Sadie": 203.56,
-            "Gavin": 203.38
+            "Levi": 289.15,
+            "Sadie": 289.06,
+            "Gavin": 288.88
           }
         },
         {
           "t": "12:40",
           "kids": {
-            "Levi": 203.56,
-            "Sadie": 203.5,
-            "Gavin": 203.29
+            "Levi": 289.06,
+            "Sadie": 289.0,
+            "Gavin": 288.79
           }
         },
         {
           "t": "12:45",
           "kids": {
-            "Levi": 203.68,
-            "Sadie": 203.63,
-            "Gavin": 203.41
+            "Levi": 289.18,
+            "Sadie": 289.13,
+            "Gavin": 288.91
           }
         },
         {
           "t": "12:50",
           "kids": {
-            "Levi": 203.8,
-            "Sadie": 203.76,
-            "Gavin": 203.54
+            "Levi": 289.3,
+            "Sadie": 289.26,
+            "Gavin": 289.04
           }
         },
         {
           "t": "12:55",
           "kids": {
-            "Levi": 203.73,
-            "Sadie": 203.7,
-            "Gavin": 203.49
+            "Levi": 289.23,
+            "Sadie": 289.2,
+            "Gavin": 288.99
           }
         }
       ]
@@ -3534,6 +3579,7 @@
       "date": "2026-11-24",
       "then_price": 40.76,
       "now_price": 42.75,
+      "prev_price": 41.46,
       "history": [
         {
           "date": "2026-11-24",

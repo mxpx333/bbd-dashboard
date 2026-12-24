@@ -438,6 +438,14 @@
     border-radius:999px; padding:5px 12px; cursor:pointer; }
   .sort-btn.active { color:var(--blue); border-color:var(--blue); }
   .kid-chart .now { font-size:16px; font-weight:700; margin:-4px 0 10px; }
+  .l-chart { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+  .l-chart svg { width:100%; height:200px; display:block; }
+  .l-chart .axis { display:flex; justify-content:space-between; font-size:12px; color:var(--text-dim); margin-top:4px; }
+  .l-chart .move { font-size:22px; font-weight:700; }
+  .l-chart .move-sub { font-size:12px; color:var(--text-dim); margin-bottom:10px; }
+  .l-chart .hint { font-size:12px; color:var(--text-dim); margin-top:8px; }
+  .silver-coin { display:inline-block; vertical-align:middle; }
+  .silver-coin svg { width:100%; height:100%; display:block; }
 </style>
 </head>
 <body>
@@ -562,6 +570,98 @@ function renderDashboard(d) {
   document.getElementById('dashboard').innerHTML = html;
 }
 
+// ---------- Range charts (Legacy and Kids) ----------
+const RANGES = [['1D', '1D'], ['1W', '1W'], ['1M', '1M'], ['6M', '6M'], ['1Y', '1Y'], ['5Y', '5Y'], ['ALL', 'All']];
+const RANGE_DAYS = { '1W': 7, '1M': 31, '6M': 183, '1Y': 366, '5Y': 1827 };
+let RANGE = { legacy: 'ALL', kids: '1D' };
+let LSLEEVE = 'both';
+function setRange(key, r) { RANGE[key] = r; render(); }
+function setSleeve(v) { LSLEEVE = v; render(); }
+
+function rangeButtons(key) {
+  let h = '<div class="sort-row" style="margin:0 0 10px">';
+  for (let r of RANGES) {
+    h += '<button class="sort-btn' + (RANGE[key] === r[0] ? ' active' : '') + '" onclick="setRange(\'' + key + '\',\'' + r[0] + '\')">' + r[1] + '</button>';
+  }
+  return h + '</div>';
+}
+
+// Daily points inside the chosen range, plus the last point before it as the starting level.
+function cutPoints(hist, r) {
+  if (r === 'ALL' || !RANGE_DAYS[r]) return hist;
+  let c = new Date(Date.now() - RANGE_DAYS[r] * 86400000).toISOString().slice(0, 10);
+  let out = hist.filter(p => p.date >= c);
+  let before = hist.filter(p => p.date < c);
+  if (before.length) out.unshift(before[before.length - 1]);
+  return out;
+}
+
+function pm(n) { return n < 0 ? '-' : '+'; }
+
+// pts = [{label, y}]
+function plainLine(pts, color) {
+  let W = 600, H = 200, pad = 8;
+  let ys = pts.map(p => p.y);
+  let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+  if (hi - lo < 0.01) { hi += 1; lo -= 1; }
+  let x = i => pad + i * (W - 2 * pad) / (pts.length - 1);
+  let y = v => H - pad - (v - lo) * (H - 2 * pad) / (hi - lo);
+  let d = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.y).toFixed(1)).join(' ');
+  let last = pts.length - 1;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
+  if (lo < 0 && hi > 0) {
+    s += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) +
+         '" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 4"/>';
+  }
+  s += '<path d="' + d + ' L' + x(last).toFixed(1) + ' ' + (H - pad) + ' L' + x(0).toFixed(1) + ' ' + (H - pad) + ' Z" fill="' + color + '" opacity="0.12"/>';
+  s += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  s += '</svg>';
+  s += '<div class="axis"><span>' + pts[0].label + '</span><span>low ' + pm(lo) + '$' + fmt(Math.abs(lo)) + ' | high ' + pm(hi) + '$' + fmt(Math.abs(hi)) +
+       '</span><span>' + pts[last].label + '</span></div>';
+  return s;
+}
+
+function legacyChart(l) {
+  let r = RANGE.legacy, which = LSLEEVE;
+  let use = which === 'core' ? ['core'] : which === 'disc' ? ['disc'] : ['core', 'disc'];
+  let nameOf = { core: 'Core', disc: 'Discretionary' };
+  let pts = [];
+  if (r === '1D') {
+    let put = use.reduce((a, k) => a + ((l.lifetime || {})[nameOf[k]] || { put_in: 0 }).put_in, 0);
+    pts = ((l.today || {}).points || []).map(p => ({ label: clock(p.t), y: use.reduce((a, k) => a + p[k], 0) - put }));
+  } else {
+    pts = cutPoints(l.history || [], r).map(p => ({ label: p.date, y: use.reduce((a, k) => a + (p[k].value - p[k].put_in), 0) }));
+  }
+  let h = '<div class="holdings-header"><h2>Growth over time</h2><span class="count">dollars gained on the money put in</span></div>';
+  h += '<div class="l-chart">';
+  h += '<div class="sort-row" style="margin:0 0 8px"><span>Show</span>';
+  for (let o of [['both', 'Both'], ['core', 'Core'], ['disc', 'Discretionary']]) {
+    h += '<button class="sort-btn' + (which === o[0] ? ' active' : '') + '" onclick="setSleeve(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }
+  h += '</div>' + rangeButtons('legacy');
+  if (pts.length >= 2) {
+    let first = pts[0].y, last = pts[pts.length - 1].y, move = last - first;
+    h += '<div class="move ' + cls(move) + '">' + pm(move) + '$' + fmt(Math.abs(move)) + '</div>';
+    h += '<div class="move-sub">' + (r === '1D' ? 'today, since the open' : 'from ' + pts[0].label + ' to ' + pts[pts.length - 1].label) +
+         ' | total gain now ' + pm(last) + '$' + fmt(Math.abs(last)) + '</div>';
+    h += plainLine(pts, move >= 0 ? '#3fb950' : '#f85149');
+  } else {
+    h += '<div class="hint">No data for this view yet.</div>';
+  }
+  h += '<div class="hint">The line is gain in dollars, so money added or moved between sleeves does not bend it. Core starts Dec 22, 2026. ' +
+       'Discretionary starts Aug 18, 2025; there is no daily record before Mar 2026, so that stretch is a straight line.</div>';
+  return h + '</div>';
+}
+
+const SILVER_SVG = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#d5dbe1" stroke="#8b949e" stroke-width="2"/>' +
+  '<circle cx="20" cy="20" r="14" fill="none" stroke="#aab2bb" stroke-width="1.5"/>' +
+  '<text x="20" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#57606a" font-family="sans-serif">1 oz</text></svg>';
+function silverCoins(n, px) {
+  let h = '';
+  for (let i = 0; i < n; i++) h += '<span class="silver-coin" title="1 ounce of silver" style="width:' + px + 'px;height:' + px + 'px;margin-left:' + (i ? -px / 4 : 0) + 'px">' + SILVER_SVG + '</span>';
+  return h;
+}
+
 function renderLegacy(l, timestamp) {
   document.getElementById('page-title').textContent = 'Legacy Fund';
   document.getElementById('page-subtitle').textContent = 'Never-Sell Index Core Plus Discretionary';
@@ -577,55 +677,34 @@ function renderLegacy(l, timestamp) {
     'Prices as of ' + timestamp + ' | Held ' + l.days_held + ' days (' + l.years_held + ' yrs)';
 
   let html = '';
+  let life = l.lifetime || {};
+  let tot = life.total || { value: l.total_value, put_in: l.total_cost_basis, gain: l.total_gain, gain_pct: l.total_gain_pct };
+  let dayPts = (l.today || {}).points || [];
+  let dayMove = dayPts.length >= 2 ? (dayPts[dayPts.length - 1].core + dayPts[dayPts.length - 1].disc) - (dayPts[0].core + dayPts[0].disc) : null;
 
   html += '<div class="hero">';
   html += '  <div class="total-label">Portfolio Value</div>';
-  html += '  <div class="total-value">$' + fmt(l.total_value) + '</div>';
+  html += '  <div class="total-value">$' + fmt(tot.value) + '</div>';
   html += '  <div class="hero-stats">';
-
-  html += '    <div class="hero-stat ' + clsBg(l.total_gain) + '">';
-  html += '      <div class="label">Gain/Loss</div>';
-  html += '      <div class="value ' + cls(l.total_gain) + '">' + sign(l.total_gain) + '$' + fmt(Math.abs(l.total_gain)) + '</div>';
-  html += '      <div class="sub">on $' + fmt(l.total_cost_basis) + ' invested</div>';
+  html += '    <div class="hero-stat ' + clsBg(tot.gain) + '">';
+  html += '      <div class="label">Lifetime Gain</div>';
+  html += '      <div class="value ' + cls(tot.gain) + '">' + pm(tot.gain) + '$' + fmt(Math.abs(tot.gain)) + '</div>';
+  html += '      <div class="sub">on $' + fmt(tot.put_in) + ' put in</div>';
   html += '    </div>';
-
-  html += '    <div class="hero-stat ' + clsBg(l.total_gain_pct) + '">';
-  html += '      <div class="label">Total Return</div>';
-  html += '      <div class="value ' + cls(l.total_gain_pct) + '">' + sign(l.total_gain_pct) + fmtD(Math.abs(l.total_gain_pct), 1) + '%</div>';
-  html += '      <div class="sub">since Dec 2026</div>';
+  html += '    <div class="hero-stat ' + clsBg(tot.gain_pct) + '">';
+  html += '      <div class="label">Lifetime Return</div>';
+  html += '      <div class="value ' + cls(tot.gain_pct) + '">' + pm(tot.gain_pct) + fmtD(Math.abs(tot.gain_pct), 1) + '%</div>';
+  html += '      <div class="sub">all accounts, since each started</div>';
   html += '    </div>';
-
-  if (l.cagr === null || l.cagr === undefined) {
-    html += '    <div class="hero-stat">';
-    html += '      <div class="label">CAGR</div>';
-    html += '      <div class="value">n/a</div>';
-    html += '      <div class="sub">shown after 90 days</div>';
-    html += '    </div>';
-  } else {
-    html += '    <div class="hero-stat ' + clsBg(l.cagr) + '">';
-    html += '      <div class="label">CAGR</div>';
-    html += '      <div class="value ' + cls(l.cagr) + '">' + sign(l.cagr) + fmtD(Math.abs(l.cagr), 1) + '%</div>';
-    html += '      <div class="sub">annualized</div>';
+  if (dayMove !== null) {
+    html += '    <div class="hero-stat ' + clsBg(dayMove) + '">';
+    html += '      <div class="label">Today</div>';
+    html += '      <div class="value ' + cls(dayMove) + '">' + pm(dayMove) + '$' + fmt(Math.abs(dayMove)) + '</div>';
+    html += '      <div class="sub">since the open, ' + l.today.date + '</div>';
     html += '    </div>';
   }
-
   html += '  </div>';
   html += '</div>';
-
-  html += '<div class="info-bar">';
-  html += '  <span>Cost Basis: <span class="basis">$' + fmt(l.total_cost_basis) + '</span></span>';
-  html += '  <span>Started Dec 22, 2026</span>';
-  html += '</div>';
-
-  for (let name of Object.keys(l.cash || {})) {
-    let c = l.cash[name];
-    html += '<div class="info-bar"><span>' + (c < 0 ? 'Margin loan' : 'Cash') + ' at ' + name + ': <b>' +
-            (c < 0 ? '-' : '') + '$' + fmt(Math.abs(c)) + '</b>' +
-            (c < 0 ? '. Holdings are $' + fmt(l.holdings_value) + '; the value above is after the loan.' : '') + '</span></div>';
-  }
-  if (l.holdings.some(h => h.estimated)) {
-    html += '<div class="info-bar"><span>Rows marked estimate are planned buys at planning prices, not confirmed fills.</span></div>';
-  }
 
   if (l.at_85 && l.at_85.scenarios) {
     html += '<div class="holdings-header"><h2>At 85</h2><span class="count">' + fmtD(l.at_85.years, 0) +
@@ -645,20 +724,91 @@ function renderLegacy(l, timestamp) {
     html += '<div class="info-bar"><span>' + l.at_85.note + '</span></div>';
   }
 
+
   html += '<div class="sleeves">';
   for (let name of ['Core', 'Discretionary']) {
     let sl = (l.sleeves || {})[name];
     if (!sl) continue;
+    let lf = life[name];
     html += '<div class="sleeve-card">';
     html += '  <div class="label">' + name + '</div>';
-    html += '  <div class="value">$' + fmt(sl.value) + '</div>';
+    html += '  <div class="value">$' + fmt(lf ? lf.value : sl.value) + '</div>';
+    if (lf) {
+      html += '  <div class="sub">' + fmtD(lf.value / tot.value * 100, 1) + '% of fund | lifetime gain <span class="' + cls(lf.gain) + '">' +
+              pm(lf.gain) + '$' + fmt(Math.abs(lf.gain)) + '</span></div>';
+    }
     let slPct = sl.cost_basis > 0 ? sl.gain_loss / sl.cost_basis * 100 : 0;
-    html += '  <div class="sub">' + fmtD(sl.weight, 1) + '% of fund | <span class="' + cls(sl.gain_loss) + '">' +
-            sign(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + ' (' + sign(slPct) + fmtD(Math.abs(slPct), 2) + '%)</span></div>';
+    html += '  <div class="sub">on today\'s holdings: <span class="' + cls(sl.gain_loss) + '">' +
+            pm(sl.gain_loss) + '$' + fmt(Math.abs(sl.gain_loss)) + ' (' + pm(slPct) + fmtD(Math.abs(slPct), 2) + '%)</span></div>';
     html += '</div>';
   }
   html += '</div>';
 
+  html += legacyChart(l);
+
+  // One row per asset, whichever accounts hold it.
+  let merged = {};
+  for (let h of l.holdings) {
+    let m = merged[h.ticker];
+    if (!m) m = merged[h.ticker] = { ticker: h.ticker, name: h.name, sleeve: h.sleeve, shares: 0, cost_basis: 0, current_value: 0,
+                                     weight: 0, current_price: h.current_price, accounts: [], estimated: false };
+    m.shares += h.shares; m.cost_basis += h.cost_basis; m.current_value += h.current_value; m.weight += h.weight;
+    m.estimated = m.estimated || h.estimated;
+    if (h.account && m.accounts.indexOf(h.account) < 0) m.accounts.push(h.account);
+  }
+  let rows = Object.keys(merged).map(t => merged[t]);
+  for (let m of rows) {
+    m.gain_loss = m.current_value - m.cost_basis;
+    m.gain_pct = m.cost_basis > 0 ? m.gain_loss / m.cost_basis * 100 : 0;
+    m.avg_cost = m.shares > 0 ? m.cost_basis / m.shares : 0;
+  }
+
+  html += '<div class="holdings-header">';
+  html += '  <h2>Holdings</h2>';
+  html += '  <span class="count">' + rows.length + ' assets | ' + fmt(rows.reduce((a, h) => a + h.shares, 0)) + ' shares</span>';
+  html += '</div>';
+
+  if (l.missing && l.missing.length) {
+    html += '<div class="info-bar"><span>No price returned for: ' + l.missing.join(', ') +
+            '. Totals exclude these positions.</span></div>';
+  }
+
+  let sortKey = { value: 'current_value', gain: 'gain_loss', pct: 'gain_pct' }[LSORT] || 'current_value';
+  html += '<div class="sort-row"><span>Sort by</span>';
+  for (let o of [['value', 'Total value'], ['gain', '$ gain'], ['pct', '% gain']]) {
+    html += '<button class="sort-btn' + (LSORT === o[0] ? ' active' : '') + '" onclick="setLegacySort(\'' + o[0] + '\')">' + o[1] + '</button>';
+  }
+  html += '</div>';
+  rows.sort((a, b) => b[sortKey] - a[sortKey]);
+  let maxWeight = Math.max.apply(null, rows.map(h => h.weight).concat([1]));
+
+  for (let h of rows) {
+    let tagClass = h.sleeve === 'Core' ? 'tag-core' : 'tag-disc';
+    html += '<div class="holding-card">';
+    html += '  <div class="holding-left">';
+    html += '    <div class="holding-ticker">' + h.ticker + ' <span class="' + tagClass + '">' + h.sleeve + '</span>' +
+            h.accounts.map(a => ' <span class="tag-acct">' + a + '</span>').join('') +
+            (h.estimated ? ' <span class="tag-acct">estimate</span>' : '') + '</div>';
+    html += '    <div class="holding-detail">' + h.name + '</div>';
+    html += '    <div class="holding-detail">' + fmt(h.shares) + ' shares @ $' + fmtD(h.avg_cost, 2) + ' avg</div>';
+    html += '    <div class="holding-detail">$' + fmtD(h.current_price, 2) + ' / share | basis $' + fmt(h.cost_basis) + '</div>';
+    html += '    <div class="weight-bar-container">';
+    html += '      <div class="weight-bar"><div class="weight-bar-fill" style="width:' +
+            Math.min(h.weight / maxWeight * 100, 100) + '%;background:' +
+            (h.sleeve === 'Core' ? '#58a6ff' : '#d29922') + '"></div></div>';
+    html += '      <span class="weight-label">' + fmtD(h.weight, 1) + '%</span>';
+    html += '    </div>';
+    html += '  </div>';
+    html += '  <div class="holding-right">';
+    html += '    <div class="holding-value">$' + fmt(h.current_value) + '</div>';
+    html += '    <div class="holding-gain ' + cls(h.gain_loss) + '">' + pm(h.gain_loss) + '$' + fmt(Math.abs(h.gain_loss)) + '</div>';
+    html += '    <div class="holding-sub ' + cls(h.gain_pct) + '">' + pm(h.gain_pct) + fmtD(Math.abs(h.gain_pct), 1) + '%</div>';
+    html += '  </div>';
+    html += '</div>';
+  }
+
+  // Account detail sits at the bottom.
+  html += '<div class="holdings-header" style="margin-top:28px"><h2>Accounts</h2><span class="count">where it is held</span></div>';
   let acctNames = Object.keys(l.accounts || {}).sort((a,b) => l.accounts[b].value - l.accounts[a].value);
   if (acctNames.length) {
     html += '<div class="sleeves">';
@@ -669,7 +819,8 @@ function renderLegacy(l, timestamp) {
       html += '  <div class="value">$' + fmt(ac.value) + '</div>';
       let acPct = ac.cost_basis > 0 ? ac.gain_loss / ac.cost_basis * 100 : 0;
       html += '  <div class="sub">' + fmtD(ac.weight, 1) + '% of fund | <span class="' + cls(ac.gain_loss) + '">' +
-              sign(ac.gain_loss) + '$' + fmt(Math.abs(ac.gain_loss)) + ' (' + sign(acPct) + fmtD(Math.abs(acPct), 2) + '%)</span></div>';
+              pm(ac.gain_loss) + '$' + fmt(Math.abs(ac.gain_loss)) + ' (' + pm(acPct) + fmtD(Math.abs(acPct), 2) + '%)</span>' +
+              (ac.cash ? ' | cash ' + (ac.cash < 0 ? '-' : '') + '$' + fmt(Math.abs(ac.cash)) : '') + '</div>';
       html += '</div>';
     }
     html += '</div>';
@@ -684,63 +835,19 @@ function renderLegacy(l, timestamp) {
     html += '<div class="sleeve-card"><div class="label">Worth now</div><div class="value">$' + fmt(fh.value) + '</div>' +
             '<div class="sub">401(k)s and IRA, with cash</div></div>';
     html += '<div class="sleeve-card"><div class="label">Gain since the start</div><div class="value ' + cls(fh.gain) + '">' +
-            sign(fh.gain) + '$' + fmt(Math.abs(fh.gain)) + '</div><div class="sub"><span class="' + cls(fh.gain) + '">' +
-            sign(fh.gain_pct) + fmtD(Math.abs(fh.gain_pct), 1) + '%</span>' +
+            pm(fh.gain) + '$' + fmt(Math.abs(fh.gain)) + '</div><div class="sub"><span class="' + cls(fh.gain) + '">' +
+            pm(fh.gain_pct) + fmtD(Math.abs(fh.gain_pct), 1) + '%</span>' +
             (fh.cagr !== null ? ' | ' + fmtD(fh.cagr, 1) + '% a year' : '') + '</div></div>';
-    html += '<div class="sleeve-card"><div class="label">Whole fund, counting that gain</div><div class="value ' + cls(fh.fund_gain) + '">' +
-            sign(fh.fund_gain) + '$' + fmt(Math.abs(fh.fund_gain)) + '</div><div class="sub"><span class="' + cls(fh.fund_gain) + '">' +
-            sign(fh.fund_gain_pct) + fmtD(Math.abs(fh.fund_gain_pct), 1) + '%</span> on $' + fmt(fh.fund_put_in) + ' put in</div></div>';
     html += '</div>';
   }
 
-  html += '<div class="holdings-header">';
-  html += '  <h2>Holdings</h2>';
-  html += '  <span class="count">' + l.num_positions + ' positions | ' +
-          fmt(l.holdings.reduce((a,h) => a + h.shares, 0)) + ' shares</span>';
+  html += '<div class="info-bar">';
+  html += '  <span>Cost basis of today\'s holdings: <span class="basis">$' + fmt(l.total_cost_basis) + '</span> (' +
+          pm(l.total_gain) + '$' + fmt(Math.abs(l.total_gain)) + ' since bought)</span>';
+  html += '  <span>Core bought Dec 22, 2026</span>';
   html += '</div>';
-
-  if (l.missing && l.missing.length) {
-    html += '<div class="info-bar"><span>No price returned for: ' + l.missing.join(', ') +
-            '. Totals exclude these positions.</span></div>';
-  }
-
-  let sortKey = { value: 'current_value', gain: 'gain_loss', pct: 'gain_pct' }[LSORT] || 'current_value';
-  html += '<div class="sort-row"><span>Sort by</span>';
-  for (let o of [['value', 'Total value'], ['gain', '$ gain'], ['pct', '% gain']]) {
-    html += '<button class="sort-btn' + (LSORT === o[0] ? ' active' : '') + '" onclick="setLegacySort(\'' + o[0] + '\')">' + o[1] + '</button>';
-  }
-  html += '</div>';
-  let holdings = l.holdings.slice().sort((a,b) => b[sortKey] - a[sortKey]);
-  let maxWeight = Math.max.apply(null, holdings.map(h => h.weight).concat([1]));
-
-  for (let h of holdings) {
-    let tagClass = h.sleeve === 'Core' ? 'tag-core' : 'tag-disc';
-    html += '<div class="holding-card">';
-    html += '  <div class="holding-left">';
-    html += '    <div class="holding-ticker">' + h.ticker +
-            ' <span class="' + tagClass + '">' + h.sleeve + '</span>' +
-            (h.account && h.account !== 'Interactive Brokers' ? ' <span class="tag-acct">' + h.account + '</span>' : '') +
-            (h.estimated ? ' <span class="tag-acct">estimate</span>' : '') + '</div>';
-    html += '    <div class="holding-detail">' + h.name + (h.account ? ' | ' + h.account : '') + '</div>';
-    html += '    <div class="holding-detail">' + fmt(h.shares) + ' shares @ $' +
-            fmtD(h.avg_cost, 2) + ' avg</div>';
-    html += '    <div class="holding-detail">$' + fmtD(h.current_price, 2) + ' / share | basis $' +
-            fmt(h.cost_basis) + '</div>';
-    html += '    <div class="weight-bar-container">';
-    html += '      <div class="weight-bar"><div class="weight-bar-fill" style="width:' +
-            Math.min(h.weight / maxWeight * 100, 100) + '%;background:' +
-            (h.sleeve === 'Core' ? '#58a6ff' : '#d29922') + '"></div></div>';
-    html += '      <span class="weight-label">' + fmtD(h.weight, 1) + '%</span>';
-    html += '    </div>';
-    html += '  </div>';
-    html += '  <div class="holding-right">';
-    html += '    <div class="holding-value">$' + fmt(h.current_value) + '</div>';
-    html += '    <div class="holding-gain ' + cls(h.gain_loss) + '">' +
-            sign(h.gain_loss) + '$' + fmt(Math.abs(h.gain_loss)) + '</div>';
-    html += '    <div class="holding-sub ' + cls(h.gain_pct) + '">' +
-            sign(h.gain_pct) + fmtD(Math.abs(h.gain_pct), 1) + '%</div>';
-    html += '  </div>';
-    html += '</div>';
+  if (l.holdings.some(h => h.estimated)) {
+    html += '<div class="info-bar"><span>Rows marked estimate are planned buys at planning prices, not confirmed fills.</span></div>';
   }
 
   document.getElementById('dashboard').innerHTML = html;
@@ -832,27 +939,46 @@ function kidLine(kid, pts) {
 }
 
 function kidChart(kid, k) {
-  let s = '';
-  let t = k.today;
-  let day = t && t.points ? t.points.filter(p => p.kids && p.kids[kid.name] !== undefined)
-    .map(p => ({ label: clock(p.t), value: p.kids[kid.name], put: kid.put_in })) : [];
-  if (day.length >= 2) {
-    let move = day[day.length - 1].value - day[0].value;
-    let cents = Math.round(move * 100);
-    s += '<div class="now">' + (cents > 0 ? 'Up ' + kidMoney(move) + ' since this morning!' :
-         cents < 0 ? 'Down ' + kidMoney(move) + ' since this morning.' : 'Same as this morning.') + '</div>';
-    s += kidLine(kid, day);
-    s += '<div class="hint">Today (' + t.date + ', New York time). The wiggly line is your money. The dotted line is what was put in.</div>';
+  let r = RANGE.kids, pts = [];
+  let s = rangeButtons('kids');
+  if (r === '1D') {
+    let t = k.today;
+    pts = t && t.points ? t.points.filter(p => p.kids && p.kids[kid.name] !== undefined)
+      .map(p => ({ label: clock(p.t), value: p.kids[kid.name], put: kid.put_in })) : [];
+  } else {
+    pts = cutPoints((k.history || []).filter(p => p.kids && p.kids[kid.name]), r)
+      .map(p => ({ label: p.date, value: p.kids[kid.name].value, put: p.kids[kid.name].put_in }));
   }
-  let hist = (k.history || []).filter(p => p.kids && p.kids[kid.name])
-    .map(p => ({ label: p.date, value: p.kids[kid.name].value, put: p.kids[kid.name].put_in }));
-  if (hist.length >= 2) {
-    s += '<h3 style="margin-top:18px">Since the start</h3>' + kidLine(kid, hist);
-    s += '<div class="hint">One dot for every day since ' + hist[0].label + '.</div>';
-  } else if (!s) {
-    s = '<div class="hint" style="margin-top:0">Your chart starts today. Come back soon to see the line!</div>';
+  if (pts.length >= 2) {
+    let move = (pts[pts.length - 1].value - pts[pts.length - 1].put) - (pts[0].value - pts[0].put);
+    let cents = Math.round(move * 100);
+    let when = r === '1D' ? 'since this morning' : 'since ' + pts[0].label;
+    s += '<div class="now">' + (cents > 0 ? 'Up ' + kidMoney(move) + ' ' + when + '!' :
+         cents < 0 ? 'Down ' + kidMoney(move) + ' ' + when + '.' : 'The same ' + when + '.') + '</div>';
+    s += kidLine(kid, pts);
+    s += '<div class="hint">' + (r === '1D' ? 'Today (' + k.today.date + ', New York time). ' : 'One dot for every day. ') +
+         'The wiggly line is your money. The dotted line is what was put in.</div>';
+  } else {
+    s += '<div class="hint" style="margin-top:0">Not enough days yet for this view. Come back soon to see the line!</div>';
   }
   return s;
+}
+
+// The silver each child was given, priced then and now.
+function kidSilver(kid, k) {
+  let sv = k.silver;
+  if (!sv) return '';
+  let then = sv.ounces * sv.then_price, now = sv.ounces * sv.now_price, d = now - then, cents = Math.round(d * 100);
+  let h = '<div class="kid-card">';
+  h += '  <h3>Your silver ' + silverCoins(sv.ounces, 34) + '</h3>';
+  h += '  <div class="kid-story" style="font-size:17px;line-height:1.5">Dad gave you <b>' + sv.ounces + ' ounces of silver</b>. ' +
+       'Back then it was worth <b>$' + then.toFixed(2) + '</b>. Now it is worth <b>$' + now.toFixed(2) + '</b>.<br>' +
+       (cents > 0 ? 'Your silver went up by <b>' + kidMoney(d) + '</b>!' :
+        cents < 0 ? 'Your silver is down <b>' + kidMoney(d) + '</b> for now. Prices go up and down, so we wait.' :
+        'Your silver is worth the same so far.') + '</div>';
+  h += '  <div class="hint">One ounce was $' + sv.then_price.toFixed(2) + ' around ' + sv.date + ' and is $' + sv.now_price.toFixed(2) +
+       ' now. The silver is yours to keep at home, so it is not part of the money number at the top.</div>';
+  return h + '</div>';
 }
 
 // The extra money as real coins and bills, biggest first.
@@ -989,7 +1115,7 @@ function renderKidPage(kid, k) {
   let html = '';
 
   html += '<div class="kid-banner" style="background:' + kid.color + '">';
-  html += '  <div class="banner-top">' + kidIcon(kid, 64) + '</div>';
+  html += '  <div class="banner-top">' + kidIcon(kid, 64) + (k.silver ? '<span>' + silverCoins(k.silver.ounces, 30) + '</span>' : '') + '</div>';
   html += '  <div class="kid-name">' + kid.name + '\'s Money</div>';
   html += '  <div class="kid-value">$' + kid.value.toFixed(2) + '</div>';
   if (up) {
@@ -1003,6 +1129,7 @@ function renderKidPage(kid, k) {
   html += '</div>';
 
   html += kidStar(kid);
+  html += kidSilver(kid, k);
   html += kidCoins(kid);
 
   // Put in versus grown
@@ -1126,7 +1253,7 @@ function renderKids(k, timestamp) {
     html += '<div class="family">';
     for (let c of k.kids) {
       html += '<button class="family-card" style="background:' + c.color + '" onclick="setKid(\'' + c.name + '\')">';
-      html += '  <div class="f-face">' + kidIcon(c, 48) + '</div>';
+      html += '  <div class="f-face">' + kidIcon(c, 48) + (k.silver ? ' ' + silverCoins(k.silver.ounces, 22) : '') + '</div>';
       html += '  <div class="f-name">' + c.name + '</div>';
       html += '  <div class="f-value">$' + c.value.toFixed(2) + '</div>';
       html += '  <div class="f-grew">' + (c.gain >= 0 ? 'Grew by ' : 'Down ') + kidMoney(c.gain) + '</div>';

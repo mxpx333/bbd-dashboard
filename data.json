@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24 19:18:50",
+  "timestamp": "2026-12-24 15:48:56",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
   "days_held": 493,
@@ -166,10 +166,2420 @@
       "value": 128045.21,
       "gain": 42858.21,
       "gain_pct": 50.31,
-      "cagr": 35.25,
-      "fund_put_in": 731456.68,
-      "fund_gain": 53116.94,
-      "fund_gain_pct": 7.26
+      "cagr": 35.25
+    },
+    "lifetime": {
+      "Core": {
+        "value": 656798.88,
+        "put_in": 646455.42,
+        "gain": 10343.46
+      },
+      "Discretionary": {
+        "value": 128045.21,
+        "put_in": 78342.77,
+        "gain": 49702.44
+      },
+      "total": {
+        "value": 784844.09,
+        "put_in": 724798.19,
+        "gain": 60045.9,
+        "gain_pct": 8.28
+      }
+    },
+    "history": [
+      {
+        "date": "2025-08-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 85187.0,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122743.81,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122864.96,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123486.59,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 124219.55,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-05",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125684.5,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125117.56,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125621.64,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 124572.9,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-11",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123831.86,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122343.57,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 120489.01,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121973.69,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121515.87,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 119499.81,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 117704.64,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-23",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 118999.84,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 116376.3,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 116901.97,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-26",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 115508.33,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 112563.11,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 113595.9,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-03-31",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 116893.7,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 117390.74,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 117708.68,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 117708.68,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 118152.36,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 118264.33,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 120119.76,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 120162.29,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 119783.82,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122026.05,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123713.53,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126376.07,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126988.47,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126834.62,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126293.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125502.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-22",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127885.08,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-23",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 124100.43,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125964.74,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125924.41,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125676.95,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-29",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126250.63,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-04-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126274.44,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127403.57,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127544.35,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-05",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127676.72,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127914.37,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128706.11,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128456.75,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127228.43,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127542.36,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128799.3,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129100.18,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 130561.22,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-19",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129485.86,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 130168.18,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129689.06,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-22",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129820.83,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129820.83,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-26",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129437.7,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 130072.02,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 131454.65,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-05-29",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134181.52,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136255.6,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133671.2,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 130998.76,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 131116.36,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-05",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127918.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127628.63,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125940.1,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123803.2,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-11",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123527.11,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122471.49,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 124688.51,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123828.94,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121084.26,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122001.18,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-22",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 119151.95,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 118696.95,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 116425.28,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-26",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 119450.27,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-06-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121309.3,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125310.32,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125310.32,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125676.44,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126575.64,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126022.26,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126800.32,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127048.55,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127558.0,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126806.54,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128481.52,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128442.69,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126491.22,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126762.35,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126322.13,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-22",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 124746.66,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-23",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 122240.6,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123843.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125606.27,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 127754.76,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-29",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128171.0,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128057.4,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-07-31",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 130168.51,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 132478.82,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134306.44,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-05",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134557.86,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134800.48,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135892.61,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136971.34,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-11",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135522.92,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134365.42,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136435.29,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134688.53,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 132433.41,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133218.69,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-19",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135364.05,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134679.28,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135198.64,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135688.97,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135895.77,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-26",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135239.4,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139499.85,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 141005.6,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-08-31",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 140450.29,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139250.03,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139400.52,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 141423.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138989.17,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138989.29,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136700.46,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135800.72,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135444.39,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-11",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136788.24,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139099.44,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137746.92,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136598.22,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137318.83,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136497.88,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138856.81,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-22",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137571.77,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-23",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137033.89,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137597.19,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137439.73,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135719.93,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-29",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135626.31,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-09-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135852.22,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-01",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 135893.11,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 136246.24,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-05",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137485.09,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138373.29,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138687.65,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138409.11,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139537.01,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139983.19,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 140598.63,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-14",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139556.75,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 142013.64,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 139428.45,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-19",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 140521.85,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 141231.68,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138842.48,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-28",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 138615.3,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-29",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 134674.88,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133214.85,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133179.1,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133868.45,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 137136.43,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 131343.1,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133561.8,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-10",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133042.2,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133689.08,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-13",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 133895.46,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 131642.99,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128844.34,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121007.56,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126089.36,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126679.82,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126650.1,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-26",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126650.1,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128404.05,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 128689.97,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 129023.31,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125773.92,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125163.15,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-08",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126597.45,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125171.72,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-12",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123197.0,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 121764.45,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 120509.16,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 123998.18,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 125479.78,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "core": {
+          "value": 0,
+          "put_in": 0
+        },
+        "disc": {
+          "value": 126622.45,
+          "put_in": 85187.0
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "core": {
+          "value": 543760.53,
+          "put_in": 541164.68
+        },
+        "disc": {
+          "value": 225963.15,
+          "put_in": 183633.51
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "core": {
+          "value": 549134.24,
+          "put_in": 541164.68
+        },
+        "disc": {
+          "value": 230427.91,
+          "put_in": 183633.51
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "core": {
+          "value": 656798.88,
+          "put_in": 646455.42
+        },
+        "disc": {
+          "value": 128045.21,
+          "put_in": 78342.77
+        }
+      }
+    ],
+    "today": {
+      "date": "2026-12-24",
+      "points": [
+        {
+          "t": "09:30",
+          "core": 656260.98,
+          "disc": 128938.43
+        },
+        {
+          "t": "09:35",
+          "core": 656623.68,
+          "disc": 128152.47
+        },
+        {
+          "t": "09:40",
+          "core": 657105.06,
+          "disc": 128426.88
+        },
+        {
+          "t": "09:45",
+          "core": 657129.81,
+          "disc": 128807.32
+        },
+        {
+          "t": "09:50",
+          "core": 657546.59,
+          "disc": 128823.78
+        },
+        {
+          "t": "09:55",
+          "core": 657407.61,
+          "disc": 128509.39
+        },
+        {
+          "t": "10:00",
+          "core": 657734.87,
+          "disc": 128892.16
+        },
+        {
+          "t": "10:05",
+          "core": 657815.41,
+          "disc": 128989.08
+        },
+        {
+          "t": "10:10",
+          "core": 658270.56,
+          "disc": 128955.62
+        },
+        {
+          "t": "10:15",
+          "core": 657535.3,
+          "disc": 128699.7
+        },
+        {
+          "t": "10:20",
+          "core": 657654.17,
+          "disc": 128970.91
+        },
+        {
+          "t": "10:25",
+          "core": 657747.63,
+          "disc": 128834.75
+        },
+        {
+          "t": "10:30",
+          "core": 658117.8,
+          "disc": 128949.78
+        },
+        {
+          "t": "10:35",
+          "core": 657832.25,
+          "disc": 128889.48
+        },
+        {
+          "t": "10:40",
+          "core": 658064.21,
+          "disc": 128854.06
+        },
+        {
+          "t": "10:45",
+          "core": 657881.23,
+          "disc": 128886.27
+        },
+        {
+          "t": "10:50",
+          "core": 658019.09,
+          "disc": 129008.26
+        },
+        {
+          "t": "10:55",
+          "core": 657919.39,
+          "disc": 128829.14
+        },
+        {
+          "t": "11:00",
+          "core": 657917.96,
+          "disc": 129083.94
+        },
+        {
+          "t": "11:05",
+          "core": 657800.98,
+          "disc": 129153.41
+        },
+        {
+          "t": "11:10",
+          "core": 658338.0,
+          "disc": 129445.87
+        },
+        {
+          "t": "11:15",
+          "core": 658171.5,
+          "disc": 129402.53
+        },
+        {
+          "t": "11:20",
+          "core": 658124.83,
+          "disc": 129274.31
+        },
+        {
+          "t": "11:25",
+          "core": 657999.7,
+          "disc": 129142.83
+        },
+        {
+          "t": "11:30",
+          "core": 658042.23,
+          "disc": 129183.45
+        },
+        {
+          "t": "11:35",
+          "core": 657309.59,
+          "disc": 129069.89
+        },
+        {
+          "t": "11:40",
+          "core": 657157.27,
+          "disc": 128746.16
+        },
+        {
+          "t": "11:45",
+          "core": 657126.27,
+          "disc": 128837.5
+        },
+        {
+          "t": "11:50",
+          "core": 657519.09,
+          "disc": 129044.33
+        },
+        {
+          "t": "11:55",
+          "core": 657468.41,
+          "disc": 128919.73
+        },
+        {
+          "t": "12:00",
+          "core": 657991.21,
+          "disc": 128941.78
+        },
+        {
+          "t": "12:05",
+          "core": 657861.24,
+          "disc": 128783.85
+        },
+        {
+          "t": "12:10",
+          "core": 657223.58,
+          "disc": 128575.72
+        },
+        {
+          "t": "12:15",
+          "core": 657364.42,
+          "disc": 128504.31
+        },
+        {
+          "t": "12:20",
+          "core": 657457.95,
+          "disc": 128420.66
+        },
+        {
+          "t": "12:25",
+          "core": 657595.66,
+          "disc": 128452.03
+        },
+        {
+          "t": "12:30",
+          "core": 656941.16,
+          "disc": 128316.13
+        },
+        {
+          "t": "12:35",
+          "core": 656590.66,
+          "disc": 128022.04
+        },
+        {
+          "t": "12:40",
+          "core": 656064.32,
+          "disc": 128050.35
+        },
+        {
+          "t": "12:45",
+          "core": 656540.49,
+          "disc": 128466.78
+        },
+        {
+          "t": "12:50",
+          "core": 656506.19,
+          "disc": 128372.66
+        },
+        {
+          "t": "12:55",
+          "core": 656523.31,
+          "disc": 128053.72
+        }
+      ]
     },
     "sleeves": {
       "Core": {
@@ -1118,6 +3528,102 @@
     "future": {
       "years": 25,
       "real_rate": 0.07
+    },
+    "silver": {
+      "ounces": 2,
+      "date": "2026-11-24",
+      "then_price": 40.76,
+      "now_price": 42.75,
+      "history": [
+        {
+          "date": "2026-11-24",
+          "price": 40.76
+        },
+        {
+          "date": "2026-11-25",
+          "price": 40.05
+        },
+        {
+          "date": "2026-11-27",
+          "price": 43.17
+        },
+        {
+          "date": "2026-11-30",
+          "price": 42.92
+        },
+        {
+          "date": "2026-12-01",
+          "price": 42.8
+        },
+        {
+          "date": "2026-12-02",
+          "price": 44.24
+        },
+        {
+          "date": "2026-12-03",
+          "price": 45.93
+        },
+        {
+          "date": "2026-12-04",
+          "price": 45.68
+        },
+        {
+          "date": "2026-12-07",
+          "price": 44.63
+        },
+        {
+          "date": "2026-12-08",
+          "price": 44.92
+        },
+        {
+          "date": "2026-12-09",
+          "price": 45.47
+        },
+        {
+          "date": "2026-12-10",
+          "price": 43.9
+        },
+        {
+          "date": "2026-12-11",
+          "price": 43.29
+        },
+        {
+          "date": "2026-12-14",
+          "price": 41.73
+        },
+        {
+          "date": "2026-12-15",
+          "price": 42.94
+        },
+        {
+          "date": "2026-12-16",
+          "price": 41.38
+        },
+        {
+          "date": "2026-12-17",
+          "price": 43.32
+        },
+        {
+          "date": "2026-12-18",
+          "price": 42.75
+        },
+        {
+          "date": "2026-12-21",
+          "price": 41.92
+        },
+        {
+          "date": "2026-12-22",
+          "price": 40.98
+        },
+        {
+          "date": "2026-12-23",
+          "price": 41.46
+        },
+        {
+          "date": "2026-12-24",
+          "price": 42.75
+        }
+      ]
     }
   }
 }

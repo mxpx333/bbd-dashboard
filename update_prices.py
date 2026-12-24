@@ -65,6 +65,16 @@ LEGACY_AT_85_NOTE = (
 
 FID401K = 'Fidelity 401(k)'
 FIDIRA = 'Fidelity IRA'
+# Lifetime money put in, by sleeve. Discretionary began as the Fidelity accounts ($85,187 from
+# 2025-08-18) plus $98,446.51 bought at Interactive Brokers on 2026-12-22. On 2026-12-24 those
+# Interactive Brokers stocks were sold for $105,290.74 and the proceeds went into Core, so that
+# amount moved from Discretionary's figure to Core's. The two always sum to the cash put in.
+LEGACY_PUT_IN = {'Core': 646455.42, 'Discretionary': 78342.77}
+# Which sleeve each broker's cash belongs to.
+LEGACY_CASH_SLEEVE = {'Interactive Brokers': 'Core', 'Schwab': 'Core',
+                      'Fidelity 401(k)': 'Discretionary', 'Fidelity IRA': 'Discretionary'}
+# Each child was given two ounces of silver. The date is approximate ("about a month ago").
+KID_SILVER = {'ounces': 2, 'date': '2026-11-24', 'ticker': 'SI=F'}
 # Cash by broker. A negative figure is a margin loan and is taken off the fund's value.
 LEGACY_CASH = {IBKR: 270.47, FID401K: 435.62, FIDIRA: 296.29}
 # 2026-12-24: the individual stocks moved from Interactive Brokers to Fidelity.
@@ -323,11 +333,32 @@ def build_legacy_data():
         'gain': round(fid_gain, 2), 'gain_pct': round(fid_gain / ORIGINAL_CAPITAL * 100, 2),
         'cagr': round(((fid_value / ORIGINAL_CAPITAL) ** (1 / fid_years) - 1) * 100, 2) if fid_years > 0 else None,
     }
-    lifetime_basis = total_basis - sum(ac['cost_basis'] for name, ac in accounts.items() if name in (FID401K, FIDIRA)) + ORIGINAL_CAPITAL
-    lifetime_holdings = holdings_value + sum(LEGACY_CASH.get(a, 0) for a in (FID401K, FIDIRA))
-    fidelity_history['fund_put_in'] = round(lifetime_basis, 2)
-    fidelity_history['fund_gain'] = round(lifetime_holdings - lifetime_basis, 2)
-    fidelity_history['fund_gain_pct'] = round((lifetime_holdings - lifetime_basis) / lifetime_basis * 100, 2)
+
+    # Lifetime view: value now (with cash) against the money put in, for each sleeve and in total.
+    lifetime = {}
+    for name, put in LEGACY_PUT_IN.items():
+        val = sleeves.get(name, {}).get('value', 0) + sum(
+            c for acct, c in LEGACY_CASH.items() if LEGACY_CASH_SLEEVE.get(acct) == name)
+        lifetime[name] = {'value': round(val, 2), 'put_in': put, 'gain': round(val - put, 2)}
+    put_total = sum(LEGACY_PUT_IN.values())
+    lifetime['total'] = {'value': round(total_value, 2), 'put_in': round(put_total, 2),
+                         'gain': round(total_value - put_total, 2),
+                         'gain_pct': round((total_value - put_total) / put_total * 100, 2)}
+
+    # One snapshot a day, kept inside data.json and read back before the file is rewritten.
+    history = {}
+    try:
+        with open('data.json') as f:
+            for point in json.load(f).get('legacy', {}).get('history', []):
+                history[point['date']] = point
+    except (FileNotFoundError, ValueError, AttributeError, KeyError, TypeError):
+        history = {}
+    missing = [t for t in legacy_tickers if prices.get(t) is None]
+    if not missing:
+        today = datetime.now().strftime('%Y-%m-%d')
+        history[today] = {'date': today,
+                          'core': {'value': lifetime['Core']['value'], 'put_in': lifetime['Core']['put_in']},
+                          'disc': {'value': lifetime['Discretionary']['value'], 'put_in': lifetime['Discretionary']['put_in']}}
 
     return {
         'portfolio_start': LEGACY_START_DATE,
@@ -344,6 +375,9 @@ def build_legacy_data():
         'missing': [t for t in legacy_tickers if prices.get(t) is None],
         'at_85': build_at_85(total_value),
         'fidelity_history': fidelity_history,
+        'lifetime': lifetime,
+        'history': [history[d] for d in sorted(history)],
+        'today': build_legacy_today(legacy_tickers),
         'sleeves': sleeves,
         'accounts': accounts,
         'holdings': holdings,
@@ -416,6 +450,7 @@ def build_kids_data():
         'history': [{'date': d, 'kids': history[d]} for d in sorted(history)],
         'today': build_kids_today(tickers),
         'future': {'years': KID_FUTURE_YEARS, 'real_rate': KID_FUTURE_REAL_RATE},
+        'silver': fetch_silver(),
     }
 
 
@@ -473,12 +508,59 @@ def build_kids_today(tickers):
         return None
 
 
+def build_legacy_today(tickers):
+    """The fund's value by sleeve through the latest trading day, in 5-minute steps (Eastern time)."""
+    try:
+        df = yf.download(tickers, period='1d', interval='5m', progress=False, threads=False)
+        close = df['Close'] if 'Close' in df else None
+        if close is None or close.empty:
+            return None
+        if getattr(close.index, 'tz', None) is not None:
+            close = close.tz_convert('America/New_York')
+        close = close.ffill().bfill()
+        if close.isna().any().any():
+            return None
+        cash = {'Core': 0.0, 'Discretionary': 0.0}
+        for acct, c in LEGACY_CASH.items():
+            cash[LEGACY_CASH_SLEEVE.get(acct, 'Core')] += c
+        points = []
+        for ts, row in close.iterrows():
+            vals = dict(cash)
+            for pos in LEGACY_POSITIONS:
+                vals[pos['sleeve']] += pos['shares'] * float(row[pos['ticker']])
+            points.append({'t': ts.strftime('%H:%M'), 'core': round(vals['Core'], 2),
+                           'disc': round(vals['Discretionary'], 2)})
+        return {'date': close.index[-1].strftime('%Y-%m-%d'), 'points': points}
+    except Exception as e:
+        print(f"Intraday data for the Legacy chart failed: {e}")
+        return None
+
+
+def fetch_silver():
+    """Silver price on the gift date and now, from the front futures contract as a stand-in for spot."""
+    try:
+        h = yf.Ticker(KID_SILVER['ticker']).history(period='6mo')['Close'].dropna()
+        days = [d.strftime('%Y-%m-%d') for d in h.index]
+        on_or_before = [i for i, d in enumerate(days) if d <= KID_SILVER['date']]
+        if not on_or_before:
+            return None
+        then = float(h.iloc[on_or_before[-1]])
+        now = float(h.iloc[-1])
+        return {'ounces': KID_SILVER['ounces'], 'date': KID_SILVER['date'],
+                'then_price': round(then, 2), 'now_price': round(now, 2),
+                'history': [{'date': d, 'price': round(float(v), 2)}
+                            for d, v in zip(days, h.values) if d >= KID_SILVER['date']]}
+    except Exception as e:
+        print(f"Silver price failed: {e}")
+        return None
+
+
 if __name__ == '__main__':
     print("Fetching prices...")
     data = build_portfolio_data()
     data['legacy'] = build_legacy_data()
     data['kids'] = build_kids_data()
     with open('data.json', 'w') as f:
-        json.dump(data, f, indent=2)
+        json.dump(data, f, indent=2, allow_nan=False)
     print(f"Updated data.json — ${data['total_value']:,.0f} total value, "
           f"+{data['total_gain_pct']:.1f}% return, {data['cagr']:.1f}% CAGR")

@@ -313,6 +313,22 @@ def build_legacy_data():
     if days_held >= 90 and total_basis > 0:
         cagr = round(((holdings_value / total_basis) ** (1 / years_held) - 1) * 100, 2)
 
+    # The Fidelity accounts were funded with ORIGINAL_CAPITAL from PORTFOLIO_START_DATE and
+    # held other stocks until 2026-12-24, so their gain since then is shown separately.
+    fid_value = sum(ac['value'] for name, ac in accounts.items() if name in (FID401K, FIDIRA))
+    fid_years = (datetime.now() - datetime.strptime(PORTFOLIO_START_DATE, '%Y-%m-%d')).days / 365.25
+    fid_gain = fid_value - ORIGINAL_CAPITAL
+    fidelity_history = {
+        'start': PORTFOLIO_START_DATE, 'put_in': ORIGINAL_CAPITAL, 'value': round(fid_value, 2),
+        'gain': round(fid_gain, 2), 'gain_pct': round(fid_gain / ORIGINAL_CAPITAL * 100, 2),
+        'cagr': round(((fid_value / ORIGINAL_CAPITAL) ** (1 / fid_years) - 1) * 100, 2) if fid_years > 0 else None,
+    }
+    lifetime_basis = total_basis - sum(ac['cost_basis'] for name, ac in accounts.items() if name in (FID401K, FIDIRA)) + ORIGINAL_CAPITAL
+    lifetime_holdings = holdings_value + sum(LEGACY_CASH.get(a, 0) for a in (FID401K, FIDIRA))
+    fidelity_history['fund_put_in'] = round(lifetime_basis, 2)
+    fidelity_history['fund_gain'] = round(lifetime_holdings - lifetime_basis, 2)
+    fidelity_history['fund_gain_pct'] = round((lifetime_holdings - lifetime_basis) / lifetime_basis * 100, 2)
+
     return {
         'portfolio_start': LEGACY_START_DATE,
         'days_held': days_held,
@@ -327,6 +343,7 @@ def build_legacy_data():
         'num_positions': len(holdings),
         'missing': [t for t in legacy_tickers if prices.get(t) is None],
         'at_85': build_at_85(total_value),
+        'fidelity_history': fidelity_history,
         'sleeves': sleeves,
         'accounts': accounts,
         'holdings': holdings,

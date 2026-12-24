@@ -675,6 +675,24 @@ function renderLegacy(l, timestamp) {
     html += '</div>';
   }
 
+  if (l.fidelity_history) {
+    let fh = l.fidelity_history;
+    html += '<div class="holdings-header"><h2>Fidelity accounts since Aug 2025</h2><span class="count">includes gains from the stocks held before Dec 24, 2026</span></div>';
+    html += '<div class="sleeves">';
+    html += '<div class="sleeve-card"><div class="label">Put in</div><div class="value">$' + fmt(fh.put_in) + '</div>' +
+            '<div class="sub">started Aug 18, 2025</div></div>';
+    html += '<div class="sleeve-card"><div class="label">Worth now</div><div class="value">$' + fmt(fh.value) + '</div>' +
+            '<div class="sub">401(k)s and IRA, with cash</div></div>';
+    html += '<div class="sleeve-card"><div class="label">Gain since the start</div><div class="value ' + cls(fh.gain) + '">' +
+            sign(fh.gain) + '$' + fmt(Math.abs(fh.gain)) + '</div><div class="sub"><span class="' + cls(fh.gain) + '">' +
+            sign(fh.gain_pct) + fmtD(Math.abs(fh.gain_pct), 1) + '%</span>' +
+            (fh.cagr !== null ? ' | ' + fmtD(fh.cagr, 1) + '% a year' : '') + '</div></div>';
+    html += '<div class="sleeve-card"><div class="label">Whole fund, counting that gain</div><div class="value ' + cls(fh.fund_gain) + '">' +
+            sign(fh.fund_gain) + '$' + fmt(Math.abs(fh.fund_gain)) + '</div><div class="sub"><span class="' + cls(fh.fund_gain) + '">' +
+            sign(fh.fund_gain_pct) + fmtD(Math.abs(fh.fund_gain_pct), 1) + '%</span> on $' + fmt(fh.fund_put_in) + ' put in</div></div>';
+    html += '</div>';
+  }
+
   html += '<div class="holdings-header">';
   html += '  <h2>Holdings</h2>';
   html += '  <span class="count">' + l.num_positions + ' positions | ' +

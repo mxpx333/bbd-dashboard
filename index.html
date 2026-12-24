@@ -417,6 +417,22 @@
   .race-again { font:inherit; font-size:13px; font-weight:800; color:var(--text); background:var(--card); border:1px solid var(--border);
     border-radius:999px; padding:6px 14px; cursor:pointer; margin-top:10px; }
   .lane .place.won { color:#ffd54f; font-size:13px; }
+  .race-win { position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:rgba(13,17,23,0.9); border-radius:inherit; overflow:hidden; cursor:pointer; animation:winFade 5s linear forwards; }
+  @keyframes winFade { 0% { opacity:0; } 6% { opacity:1; } 90% { opacity:1; } 100% { opacity:0; } }
+  .race-win .burst { position:absolute; left:50%; top:46%; width:560px; height:560px; margin:-280px 0 0 -280px; border-radius:50%;
+    background:repeating-conic-gradient(from 0deg, rgba(255,213,79,0.95) 0deg 10deg, rgba(255,213,79,0) 10deg 20deg);
+    -webkit-mask:radial-gradient(circle, #000 18%, rgba(0,0,0,0.75) 34%, transparent 68%); mask:radial-gradient(circle, #000 18%, rgba(0,0,0,0.75) 34%, transparent 68%);
+    animation:burstSpin 9s linear infinite, burstPulse 1.1s ease-in-out infinite alternate; }
+  @keyframes burstSpin { to { transform:rotate(360deg); } }
+  @keyframes burstPulse { from { opacity:0.75; } to { opacity:1; } }
+  .race-win .who { position:relative; display:flex; gap:26px; align-items:center; animation:winPop .9s cubic-bezier(.2,1.6,.4,1) both; }
+  .race-win .who .disc { width:150px; height:150px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 8px #ffd54f, 0 0 40px 12px rgba(255,213,79,0.7); animation:winBounce .6s ease-in-out .9s infinite alternate; }
+  @keyframes winPop { from { transform:scale(0.1) rotate(-25deg); opacity:0; } to { transform:scale(1) rotate(0); opacity:1; } }
+  @keyframes winBounce { from { transform:translateY(0); } to { transform:translateY(-12px); } }
+  .race-win .words { position:relative; margin-top:20px; font-size:30px; font-weight:900; color:#ffd54f; text-shadow:0 2px 0 #000; text-align:center; }
+  .race-win .words small { display:block; font-size:16px; color:#fff; font-weight:700; margin-top:4px; }
   .banner-top { display:flex; justify-content:center; align-items:flex-end; gap:14px; margin-bottom:4px; }
   .kid-place { display:inline-block; background:rgba(255,255,255,0.6); border-radius:999px; padding:4px 14px; font-size:14px; font-weight:800; margin-top:6px; }
   .kid-tab .kid-icon { vertical-align:-4px; margin-right:6px; }
@@ -1147,6 +1163,24 @@ function kidRace(kids) {
 
 function resetRace() { RACE = 'ready'; render(); }
 
+// Five seconds of sunburst around whoever finished first (both, if it is a tie).
+function celebrate(kids) {
+  let card = document.getElementById('race-card');
+  if (!card) return;
+  let r = raceRanks(kids), first = r.order.filter(c => r.rank[c.name] === 0);
+  let size = first.length > 1 ? 84 : 100;
+  let el = document.createElement('div');
+  el.className = 'race-win';
+  el.innerHTML = '<div class="burst"></div><div class="who">' +
+    first.map(c => '<div class="disc" style="box-shadow:0 0 0 8px ' + c.color + ', 0 0 40px 12px rgba(255,213,79,0.7)">' + kidIcon(c, size) + '</div>').join('') +
+    '</div><div class="words">' + (first.length > 1 ? first.map(c => c.name).join(' and ') + ' tie for first!' : first[0].name + ' wins!') +
+    '<small>' + (first.length > 1 ? 'Both grew by ' + kidMoney(first[0].gain) : 'Grew by ' + kidMoney(first[0].gain) +
+      (r.order.length > 1 ? ', ahead by ' + kidMoney(first[0].gain - r.order[1].gain) : '')) + '</small></div>';
+  el.onclick = function () { el.remove(); };
+  card.appendChild(el);
+  setTimeout(function () { el.remove(); }, 5000);
+}
+
 function startRace() {
   if (RACE !== 'ready' || !DATA || !DATA.kids) return;
   RACE = 'running';
@@ -1199,7 +1233,7 @@ function startRace() {
         lastLeader = best.c.name; lastSwap = now;
       }
       if (t < 1) requestAnimationFrame(frame);
-      else { RACE = 'done'; render(); }
+      else { RACE = 'done'; render(); celebrate(kids); }
     }
     requestAnimationFrame(frame);
   }

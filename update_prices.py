@@ -70,26 +70,28 @@ LEGACY_AT_85_NOTE = (
     "Income is 4% of the value at 85, taken each year."
 )
 
-FIDELITY = 'Fidelity'
+FID401K = 'Fidelity 401(k)'
+FIDIRA = 'Fidelity IRA'
 # Cash by broker. A negative figure is a margin loan and is taken off the fund's value.
-LEGACY_CASH = {IBKR: -35951.37}
+LEGACY_CASH = {IBKR: -35951.37, FID401K: 435.62}
 # 2026-12-24: the individual stocks moved from Interactive Brokers to Fidelity.
-# Fidelity rows marked estimated are planned buys priced at the time of planning;
-# replace shares and cost basis from the Fidelity positions page once they fill.
+# The two Fidelity solo 401(k) accounts are confirmed from their positions pages.
+# The IRA row is still a planned buy; replace it once that page is seen.
 # The other Fidelity rows are older shares kept at their original cost basis.
 LEGACY_POSITIONS = [
     {'ticker': 'QQQM',  'account': IBKR,   'shares': 1737, 'cost_basis': 479069.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'QQQM',  'account': SCHWAB, 'shares': 108,  'cost_basis': 29695.68,  'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'VOO',   'account': IBKR,   'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
     {'ticker': 'BRK-B', 'account': IBKR,   'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},
-    {'ticker': 'ANT',   'account': FIDELITY, 'shares': 233, 'cost_basis': 37268.35, 'sleeve': 'Discretionary', 'name': 'Anthropic', 'estimated': True},
-    {'ticker': 'SPCX',  'account': FIDELITY, 'shares': 218, 'cost_basis': 34079.94, 'sleeve': 'Discretionary', 'name': 'SpaceX', 'estimated': True},
-    {'ticker': 'TSLA',  'account': FIDELITY, 'shares': 84,  'cost_basis': 33138.84, 'sleeve': 'Discretionary', 'name': 'Tesla', 'estimated': True},
-    {'ticker': 'AAPL',  'account': FIDELITY, 'shares': 14,  'cost_basis': 3834.60,  'sleeve': 'Discretionary', 'name': 'Apple'},
-    {'ticker': 'MSFT',  'account': FIDELITY, 'shares': 10,  'cost_basis': 5159.90,  'sleeve': 'Discretionary', 'name': 'Microsoft'},
-    {'ticker': 'AMZN',  'account': FIDELITY, 'shares': 18,  'cost_basis': 3767.04,  'sleeve': 'Discretionary', 'name': 'Amazon'},
-    {'ticker': 'GOOGL', 'account': FIDELITY, 'shares': 17,  'cost_basis': 3801.37,  'sleeve': 'Discretionary', 'name': 'Alphabet'},
-    {'ticker': 'META',  'account': FIDELITY, 'shares': 6,   'cost_basis': 4481.28,  'sleeve': 'Discretionary', 'name': 'Meta'},
+    {'ticker': 'ANT',   'account': FID401K, 'shares': 233, 'cost_basis': 37175.15, 'sleeve': 'Discretionary', 'name': 'Anthropic'},
+    {'ticker': 'SPCX',  'account': FID401K, 'shares': 218, 'cost_basis': 34102.95, 'sleeve': 'Discretionary', 'name': 'SpaceX'},
+    {'ticker': 'TSLA',  'account': FID401K, 'shares': 17,  'cost_basis': 6707.69,  'sleeve': 'Discretionary', 'name': 'Tesla'},
+    {'ticker': 'TSLA',  'account': FIDIRA,  'shares': 67,  'cost_basis': 26432.17, 'sleeve': 'Discretionary', 'name': 'Tesla', 'estimated': True},
+    {'ticker': 'AAPL',  'account': FID401K, 'shares': 14,  'cost_basis': 3834.60,  'sleeve': 'Discretionary', 'name': 'Apple'},
+    {'ticker': 'MSFT',  'account': FID401K, 'shares': 10,  'cost_basis': 5159.94,  'sleeve': 'Discretionary', 'name': 'Microsoft'},
+    {'ticker': 'AMZN',  'account': FID401K, 'shares': 18,  'cost_basis': 3766.95,  'sleeve': 'Discretionary', 'name': 'Amazon'},
+    {'ticker': 'GOOGL', 'account': FID401K, 'shares': 17,  'cost_basis': 3988.64,  'sleeve': 'Discretionary', 'name': 'Alphabet'},
+    {'ticker': 'META',  'account': FID401K, 'shares': 6,   'cost_basis': 4367.14,  'sleeve': 'Discretionary', 'name': 'Meta'},
 ]
 
 

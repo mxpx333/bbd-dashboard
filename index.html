@@ -625,7 +625,7 @@ function renderLegacy(l, timestamp) {
             (c < 0 ? '. Holdings are $' + fmt(l.holdings_value) + '; the value above is after the loan.' : '') + '</span></div>';
   }
   if (l.holdings.some(h => h.estimated)) {
-    html += '<div class="info-bar"><span>Rows marked estimate are planned Fidelity buys at planning prices, not confirmed fills.</span></div>';
+    html += '<div class="info-bar"><span>Rows marked estimate are planned buys at planning prices, not confirmed fills.</span></div>';
   }
 
   if (l.at_85 && l.at_85.scenarios) {

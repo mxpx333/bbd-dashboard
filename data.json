@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24 15:55:17",
+  "timestamp": "2026-12-24 16:10:50",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
   "days_held": 493,
@@ -183,7 +183,9 @@
         "value": 784844.09,
         "put_in": 724798.19,
         "gain": 60045.9,
-        "gain_pct": 8.28
+        "gain_pct": 8.28,
+        "twr_pct": 52.25,
+        "twr_annual": 36.54
       }
     },
     "history": [

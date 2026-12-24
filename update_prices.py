@@ -360,6 +360,21 @@ def build_legacy_data():
                           'core': {'value': lifetime['Core']['value'], 'put_in': lifetime['Core']['put_in']},
                           'disc': {'value': lifetime['Discretionary']['value'], 'put_in': lifetime['Discretionary']['put_in']}}
 
+    # Time-weighted return: each day's growth is measured on the money already there, with
+    # any new money counted from the start of the day it arrived, then the days are chained.
+    # Adding money therefore does not dilute it.
+    series = [(d, history[d]['core']['value'] + history[d]['disc']['value'],
+               history[d]['core']['put_in'] + history[d]['disc']['put_in']) for d in sorted(history)]
+    growth = 1.0
+    for (d0, v0, p0), (d1, v1, p1) in zip(series, series[1:]):
+        base = v0 + (p1 - p0)
+        if base > 0:
+            growth *= v1 / base
+    if len(series) > 1:
+        span = (datetime.strptime(series[-1][0], '%Y-%m-%d') - datetime.strptime(series[0][0], '%Y-%m-%d')).days / 365.25
+        lifetime['total']['twr_pct'] = round((growth - 1) * 100, 2)
+        lifetime['total']['twr_annual'] = round((growth ** (1 / span) - 1) * 100, 2) if span >= 0.25 else None
+
     return {
         'portfolio_start': LEGACY_START_DATE,
         'days_held': days_held,

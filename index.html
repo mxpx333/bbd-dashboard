@@ -706,10 +706,13 @@ function renderLegacy(l, timestamp) {
   html += '      <div class="value ' + cls(tot.gain) + '">' + pm(tot.gain) + '$' + fmt(Math.abs(tot.gain)) + '</div>';
   html += '      <div class="sub">on $' + fmt(tot.put_in) + ' put in</div>';
   html += '    </div>';
-  html += '    <div class="hero-stat ' + clsBg(tot.gain_pct) + '">';
-  html += '      <div class="label">Lifetime Return</div>';
-  html += '      <div class="value ' + cls(tot.gain_pct) + '">' + pm(tot.gain_pct) + fmtD(Math.abs(tot.gain_pct), 1) + '%</div>';
-  html += '      <div class="sub">all accounts, since each started</div>';
+  let twr = tot.twr_pct !== undefined && tot.twr_pct !== null ? tot.twr_pct : tot.gain_pct;
+  html += '    <div class="hero-stat ' + clsBg(twr) + '">';
+  html += '      <div class="label">Investment Return</div>';
+  html += '      <div class="value ' + cls(twr) + '">' + pm(twr) + fmtD(Math.abs(twr), 1) + '%</div>';
+  html += '      <div class="sub">' + (tot.twr_pct !== undefined ? 'time-weighted since Aug 2025' +
+          (tot.twr_annual ? ', ' + fmtD(tot.twr_annual, 1) + '% a year' : '') + '<br>' : '') +
+          'gain is ' + pm(tot.gain_pct) + fmtD(Math.abs(tot.gain_pct), 1) + '% of all money put in</div>';
   html += '    </div>';
   if (dayMove !== null) {
     html += '    <div class="hero-stat ' + clsBg(dayMove) + '">';

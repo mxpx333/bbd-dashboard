@@ -70,19 +70,26 @@ LEGACY_AT_85_NOTE = (
     "Income is 4% of the value at 85, taken each year."
 )
 
+FIDELITY = 'Fidelity'
+# Cash by broker. A negative figure is a margin loan and is taken off the fund's value.
+LEGACY_CASH = {IBKR: -35951.37}
+# 2026-12-24: the individual stocks moved from Interactive Brokers to Fidelity.
+# Fidelity rows marked estimated are planned buys priced at the time of planning;
+# replace shares and cost basis from the Fidelity positions page once they fill.
+# The other Fidelity rows are older shares kept at their original cost basis.
 LEGACY_POSITIONS = [
-    {'ticker': 'QQQM',  'account': IBKR,   'shares': 1236, 'cost_basis': 338647.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
+    {'ticker': 'QQQM',  'account': IBKR,   'shares': 1737, 'cost_basis': 479069.00, 'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'QQQM',  'account': SCHWAB, 'shares': 108,  'cost_basis': 29695.68,  'sleeve': 'Core', 'name': 'Invesco Nasdaq 100 ETF'},
     {'ticker': 'VOO',   'account': IBKR,   'shares': 148,  'cost_basis': 98782.00,  'sleeve': 'Core', 'name': 'Vanguard S&P 500 ETF'},
     {'ticker': 'BRK-B', 'account': IBKR,   'shares': 127,  'cost_basis': 74040.00,  'sleeve': 'Core', 'name': 'Berkshire Hathaway B'},
-    {'ticker': 'TSLA',  'account': IBKR,   'shares': 64,   'cost_basis': 24937.00,  'sleeve': 'Discretionary', 'name': 'Tesla'},
-    {'ticker': 'SPCX',  'account': IBKR,   'shares': 168,  'cost_basis': 24986.00,  'sleeve': 'Discretionary', 'name': 'SpaceX'},
-    {'ticker': 'ANT',   'account': IBKR,   'shares': 183,  'cost_basis': 24984.00,  'sleeve': 'Discretionary', 'name': 'Anthropic'},
-    {'ticker': 'AAPL',  'account': IBKR,   'shares': 14,   'cost_basis': 4780.04,   'sleeve': 'Discretionary', 'name': 'Apple'},
-    {'ticker': 'MSFT',  'account': IBKR,   'shares': 10,   'cost_basis': 4570.55,   'sleeve': 'Discretionary', 'name': 'Microsoft'},
-    {'ticker': 'AMZN',  'account': IBKR,   'shares': 18,   'cost_basis': 4880.71,   'sleeve': 'Discretionary', 'name': 'Amazon'},
-    {'ticker': 'GOOGL', 'account': IBKR,   'shares': 17,   'cost_basis': 4894.54,   'sleeve': 'Discretionary', 'name': 'Alphabet'},
-    {'ticker': 'META',  'account': IBKR,   'shares': 6,    'cost_basis': 4413.67,   'sleeve': 'Discretionary', 'name': 'Meta'},
+    {'ticker': 'ANT',   'account': FIDELITY, 'shares': 233, 'cost_basis': 37268.35, 'sleeve': 'Discretionary', 'name': 'Anthropic', 'estimated': True},
+    {'ticker': 'SPCX',  'account': FIDELITY, 'shares': 218, 'cost_basis': 34079.94, 'sleeve': 'Discretionary', 'name': 'SpaceX', 'estimated': True},
+    {'ticker': 'TSLA',  'account': FIDELITY, 'shares': 84,  'cost_basis': 33138.84, 'sleeve': 'Discretionary', 'name': 'Tesla', 'estimated': True},
+    {'ticker': 'AAPL',  'account': FIDELITY, 'shares': 14,  'cost_basis': 3834.60,  'sleeve': 'Discretionary', 'name': 'Apple'},
+    {'ticker': 'MSFT',  'account': FIDELITY, 'shares': 10,  'cost_basis': 5159.90,  'sleeve': 'Discretionary', 'name': 'Microsoft'},
+    {'ticker': 'AMZN',  'account': FIDELITY, 'shares': 18,  'cost_basis': 3767.04,  'sleeve': 'Discretionary', 'name': 'Amazon'},
+    {'ticker': 'GOOGL', 'account': FIDELITY, 'shares': 17,  'cost_basis': 3801.37,  'sleeve': 'Discretionary', 'name': 'Alphabet'},
+    {'ticker': 'META',  'account': FIDELITY, 'shares': 6,   'cost_basis': 4481.28,  'sleeve': 'Discretionary', 'name': 'Meta'},
 ]
 
 
@@ -261,7 +268,7 @@ def build_legacy_data():
         total_basis += cost_basis
         holdings.append({
             'ticker': ticker.replace('-', '.'), 'name': pos['name'], 'sleeve': pos['sleeve'],
-            'account': pos['account'],
+            'account': pos['account'], 'estimated': bool(pos.get('estimated')),
             'shares': pos['shares'], 'avg_cost': round(cost_basis / pos['shares'], 2),
             'cost_basis': round(cost_basis, 2), 'current_price': round(price, 2),
             'current_value': round(current_value, 2), 'gain_loss': round(gain_loss, 2),
@@ -270,13 +277,19 @@ def build_legacy_data():
     for h in holdings:
         h['weight'] = round(h['current_value'] / total_value * 100, 2) if total_value > 0 else 0
 
+    # Weights above are shares of the invested holdings. Cash (a loan when negative)
+    # then comes off the fund's value and off the broker that holds it.
+    holdings_value = total_value
+    cash_total = sum(LEGACY_CASH.values())
+    total_value += cash_total
+
     sleeves = {}
     for h in holdings:
         sl = sleeves.setdefault(h['sleeve'], {'value': 0, 'cost_basis': 0})
         sl['value'] += h['current_value']
         sl['cost_basis'] += h['cost_basis']
     for sl in sleeves.values():
-        sl['weight'] = round(sl['value'] / total_value * 100, 2) if total_value > 0 else 0
+        sl['weight'] = round(sl['value'] / holdings_value * 100, 2) if holdings_value > 0 else 0
         sl['gain_loss'] = round(sl['value'] - sl['cost_basis'], 2)
         sl['value'] = round(sl['value'], 2)
         sl['cost_basis'] = round(sl['cost_basis'], 2)
@@ -286,21 +299,24 @@ def build_legacy_data():
         ac = accounts.setdefault(h['account'], {'value': 0, 'cost_basis': 0})
         ac['value'] += h['current_value']
         ac['cost_basis'] += h['cost_basis']
+    for name, ac in accounts.items():
+        ac['cash'] = round(LEGACY_CASH.get(name, 0), 2)
+        ac['value'] += ac['cash']
     for ac in accounts.values():
         ac['weight'] = round(ac['value'] / total_value * 100, 2) if total_value > 0 else 0
-        ac['gain_loss'] = round(ac['value'] - ac['cost_basis'], 2)
+        ac['gain_loss'] = round(ac['value'] - ac['cash'] - ac['cost_basis'], 2)
         ac['value'] = round(ac['value'], 2)
         ac['cost_basis'] = round(ac['cost_basis'], 2)
 
     start = datetime.strptime(LEGACY_START_DATE, '%Y-%m-%d')
     days_held = max((datetime.now() - start).days, 0)
     years_held = days_held / 365.25
-    total_gain = total_value - total_basis
+    total_gain = holdings_value - total_basis
     total_gain_pct = (total_gain / total_basis * 100) if total_basis > 0 else 0
     # An annualized rate is not meaningful over a few weeks, so it is withheld for the first 90 days.
     cagr = None
     if days_held >= 90 and total_basis > 0:
-        cagr = round(((total_value / total_basis) ** (1 / years_held) - 1) * 100, 2)
+        cagr = round(((holdings_value / total_basis) ** (1 / years_held) - 1) * 100, 2)
 
     return {
         'portfolio_start': LEGACY_START_DATE,
@@ -308,6 +324,8 @@ def build_legacy_data():
         'years_held': round(years_held, 2),
         'total_cost_basis': round(total_basis, 2),
         'total_value': round(total_value, 2),
+        'holdings_value': round(holdings_value, 2),
+        'cash': {k: round(v, 2) for k, v in LEGACY_CASH.items() if v},
         'total_gain': round(total_gain, 2),
         'total_gain_pct': round(total_gain_pct, 2),
         'cagr': cagr,

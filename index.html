@@ -618,6 +618,16 @@ function renderLegacy(l, timestamp) {
   html += '  <span>Started Dec 22, 2026</span>';
   html += '</div>';
 
+  for (let name of Object.keys(l.cash || {})) {
+    let c = l.cash[name];
+    html += '<div class="info-bar"><span>' + (c < 0 ? 'Margin loan' : 'Cash') + ' at ' + name + ': <b>' +
+            (c < 0 ? '-' : '') + '$' + fmt(Math.abs(c)) + '</b>' +
+            (c < 0 ? '. Holdings are $' + fmt(l.holdings_value) + '; the value above is after the loan.' : '') + '</span></div>';
+  }
+  if (l.holdings.some(h => h.estimated)) {
+    html += '<div class="info-bar"><span>Rows marked estimate are planned Fidelity buys at planning prices, not confirmed fills.</span></div>';
+  }
+
   if (l.at_85 && l.at_85.scenarios) {
     html += '<div class="holdings-header"><h2>At 85</h2><span class="count">' + fmtD(l.at_85.years, 0) +
             ' years from now, in today\'s dollars</span></div>';
@@ -692,7 +702,8 @@ function renderLegacy(l, timestamp) {
     html += '  <div class="holding-left">';
     html += '    <div class="holding-ticker">' + h.ticker +
             ' <span class="' + tagClass + '">' + h.sleeve + '</span>' +
-            (h.account === 'Schwab' ? ' <span class="tag-acct">Schwab</span>' : '') + '</div>';
+            (h.account && h.account !== 'Interactive Brokers' ? ' <span class="tag-acct">' + h.account + '</span>' : '') +
+            (h.estimated ? ' <span class="tag-acct">estimate</span>' : '') + '</div>';
     html += '    <div class="holding-detail">' + h.name + (h.account ? ' | ' + h.account : '') + '</div>';
     html += '    <div class="holding-detail">' + fmt(h.shares) + ' shares @ $' +
             fmtD(h.avg_cost, 2) + ' avg</div>';

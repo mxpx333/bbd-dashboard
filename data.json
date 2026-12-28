@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-25 23:29:02",
+  "timestamp": "2026-12-28 15:22:56",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
-  "days_held": 494,
-  "years_held": 1.35,
+  "days_held": 497,
+  "years_held": 1.36,
   "original_capital": 85187.0,
   "total_cost_basis": 125536.57,
-  "total_value": 127313.3,
-  "total_gain": 42126.3,
-  "total_gain_pct": 49.45,
-  "gain_vs_basis": 1776.73,
-  "gain_vs_basis_pct": 1.42,
-  "cagr": 34.59,
+  "total_value": 125402.52,
+  "total_gain": 40215.52,
+  "total_gain_pct": 47.21,
+  "gain_vs_basis": -134.05,
+  "gain_vs_basis_pct": -0.11,
+  "cagr": 32.87,
   "num_stocks": 8,
   "holdings": [
     {
@@ -20,11 +20,11 @@
       "shares": 233,
       "avg_cost": 159.55,
       "cost_basis": 37175.15,
-      "current_price": 157.05,
-      "current_value": 36592.65,
-      "gain_loss": -582.5,
-      "gain_pct": -1.57,
-      "weight": 28.74,
+      "current_price": 155.4,
+      "current_value": 36208.2,
+      "gain_loss": -966.95,
+      "gain_pct": -2.6,
+      "weight": 28.87,
       "target_weight": 12.5
     },
     {
@@ -33,11 +33,11 @@
       "shares": 218,
       "avg_cost": 156.44,
       "cost_basis": 34102.95,
-      "current_price": 155.15,
-      "current_value": 33822.7,
-      "gain_loss": -280.25,
-      "gain_pct": -0.82,
-      "weight": 26.57,
+      "current_price": 153.37,
+      "current_value": 33434.64,
+      "gain_loss": -668.31,
+      "gain_pct": -1.96,
+      "weight": 26.66,
       "target_weight": 12.5
     },
     {
@@ -46,11 +46,11 @@
       "shares": 84,
       "avg_cost": 394.54,
       "cost_basis": 33141.2,
-      "current_price": 393.52,
-      "current_value": 33055.68,
-      "gain_loss": -85.52,
-      "gain_pct": -0.26,
-      "weight": 25.96,
+      "current_price": 381.82,
+      "current_value": 32072.61,
+      "gain_loss": -1068.59,
+      "gain_pct": -3.22,
+      "weight": 25.58,
       "target_weight": 12.5
     },
     {
@@ -59,11 +59,11 @@
       "shares": 10,
       "avg_cost": 515.99,
       "cost_basis": 5159.94,
-      "current_price": 466.63,
-      "current_value": 4666.3,
-      "gain_loss": -493.64,
-      "gain_pct": -9.57,
-      "weight": 3.67,
+      "current_price": 465.07,
+      "current_value": 4650.68,
+      "gain_loss": -509.26,
+      "gain_pct": -9.87,
+      "weight": 3.71,
       "target_weight": 12.5
     },
     {
@@ -72,11 +72,11 @@
       "shares": 6,
       "avg_cost": 727.86,
       "cost_basis": 4367.14,
-      "current_price": 736.89,
-      "current_value": 4421.34,
-      "gain_loss": 54.2,
-      "gain_pct": 1.24,
-      "weight": 3.47,
+      "current_price": 729.16,
+      "current_value": 4374.96,
+      "gain_loss": 7.82,
+      "gain_pct": 0.18,
+      "weight": 3.49,
       "target_weight": 12.5
     },
     {
@@ -85,11 +85,11 @@
       "shares": 17,
       "avg_cost": 234.63,
       "cost_basis": 3988.64,
-      "current_price": 292.91,
-      "current_value": 4979.47,
-      "gain_loss": 990.83,
-      "gain_pct": 24.84,
-      "weight": 3.91,
+      "current_price": 288.87,
+      "current_value": 4910.79,
+      "gain_loss": 922.15,
+      "gain_pct": 23.12,
+      "weight": 3.92,
       "target_weight": 12.5
     },
     {
@@ -98,11 +98,11 @@
       "shares": 14,
       "avg_cost": 273.9,
       "cost_basis": 3834.6,
-      "current_price": 345.67,
-      "current_value": 4839.38,
-      "gain_loss": 1004.78,
-      "gain_pct": 26.2,
-      "weight": 3.8,
+      "current_price": 343.72,
+      "current_value": 4812.08,
+      "gain_loss": 977.48,
+      "gain_pct": 25.49,
+      "weight": 3.84,
       "target_weight": 12.5
     },
     {
@@ -111,28 +111,28 @@
       "shares": 18,
       "avg_cost": 209.27,
       "cost_basis": 3766.95,
-      "current_price": 274.21,
-      "current_value": 4935.78,
-      "gain_loss": 1168.83,
-      "gain_pct": 31.03,
-      "weight": 3.88,
+      "current_price": 274.36,
+      "current_value": 4938.57,
+      "gain_loss": 1171.62,
+      "gain_pct": 31.1,
+      "weight": 3.94,
       "target_weight": 12.5
     }
   ],
   "legacy": {
     "portfolio_start": "2026-12-22",
-    "days_held": 3,
-    "years_held": 0.01,
+    "days_held": 6,
+    "years_held": 0.02,
     "total_cost_basis": 771806.25,
-    "total_value": 784844.09,
-    "holdings_value": 783841.71,
+    "total_value": 779450.67,
+    "holdings_value": 778448.29,
     "cash": {
       "Interactive Brokers": 270.47,
       "Fidelity 401(k)": 435.62,
       "Fidelity IRA": 296.29
     },
-    "total_gain": 12035.46,
-    "total_gain_pct": 1.56,
+    "total_gain": 6642.04,
+    "total_gain_pct": 0.86,
     "cagr": null,
     "num_positions": 13,
     "missing": [],
@@ -143,19 +143,19 @@
           "label": "Cautious",
           "real_rate": 5.0,
           "multiple": 10.4,
-          "value": 8171285.0
+          "value": 8111881.0
         },
         {
           "label": "Stock market long run",
           "real_rate": 7.0,
-          "multiple": 25.8,
-          "value": 20220318.0
+          "multiple": 25.7,
+          "value": 20070208.0
         },
         {
           "label": "This mix since 1985",
           "real_rate": 11.5,
-          "multiple": 186.3,
-          "value": 146189239.0
+          "multiple": 186.1,
+          "value": 145054883.0
         }
       ],
       "note": "Projection from past returns, not a forecast. 'This mix since 1985' is what 73.5% Nasdaq 100, 15% S&P 500 and 11.5% Berkshire returned from Oct 1985 to Dec 2026 (about 14.6% a year, or 11.5% after 2.8% inflation). That period was unusually strong and included a 64% fall. No new money is added. Income is 4% of the value at 85, taken each year."
@@ -163,35 +163,35 @@
     "fidelity_history": {
       "start": "2025-08-18",
       "put_in": 85187.0,
-      "value": 128045.21,
-      "gain": 42858.21,
-      "gain_pct": 50.31,
-      "cagr": 35.16
+      "value": 126177.66,
+      "gain": 40990.66,
+      "gain_pct": 48.12,
+      "cagr": 33.47
     },
     "lifetime": {
       "Core": {
-        "value": 656798.88,
+        "value": 653273.0,
         "put_in": 646455.42,
-        "gain": 10343.46,
-        "twr_pct": 1.84,
+        "gain": 6817.58,
+        "twr_pct": 1.29,
         "twr_annual": null,
         "since": "2026-12-22"
       },
       "Discretionary": {
-        "value": 128045.21,
+        "value": 126177.66,
         "put_in": 78342.77,
-        "gain": 49702.44,
-        "twr_pct": 55.72,
-        "twr_annual": 38.74,
+        "gain": 47834.89,
+        "twr_pct": 53.45,
+        "twr_annual": 36.98,
         "since": "2025-08-18"
       },
       "total": {
-        "value": 784844.09,
+        "value": 779450.67,
         "put_in": 724798.19,
-        "gain": 60045.9,
-        "gain_pct": 8.28,
-        "twr_pct": 52.25,
-        "twr_annual": 36.45
+        "gain": 54652.48,
+        "gain_pct": 7.54,
+        "twr_pct": 51.2,
+        "twr_annual": 35.51
       }
     },
     "history": [
@@ -2383,265 +2383,121 @@
           "value": 128045.21,
           "put_in": 78342.77
         }
+      },
+      {
+        "date": "2026-12-28",
+        "core": {
+          "value": 653273.0,
+          "put_in": 646455.42
+        },
+        "disc": {
+          "value": 126177.66,
+          "put_in": 78342.77
+        }
       }
     ],
     "today": {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "points": [
         {
           "t": "09:30",
-          "core": 656260.98,
-          "disc": 128938.43
+          "core": 652739.41,
+          "disc": 127389.21
         },
         {
           "t": "09:35",
-          "core": 656623.68,
-          "disc": 128152.47
+          "core": 651369.09,
+          "disc": 126608.72
         },
         {
           "t": "09:40",
-          "core": 657105.06,
-          "disc": 128426.88
+          "core": 650565.93,
+          "disc": 125311.06
         },
         {
           "t": "09:45",
-          "core": 657129.81,
-          "disc": 128807.32
+          "core": 651533.34,
+          "disc": 125900.2
         },
         {
           "t": "09:50",
-          "core": 657546.59,
-          "disc": 128823.78
+          "core": 652301.68,
+          "disc": 126075.19
         },
         {
           "t": "09:55",
-          "core": 657407.61,
-          "disc": 128509.39
+          "core": 652056.24,
+          "disc": 126305.03
         },
         {
           "t": "10:00",
-          "core": 657734.87,
-          "disc": 128892.16
+          "core": 652382.62,
+          "disc": 126194.28
         },
         {
           "t": "10:05",
-          "core": 657815.41,
-          "disc": 128989.08
+          "core": 652555.37,
+          "disc": 126414.44
         },
         {
           "t": "10:10",
-          "core": 658270.56,
-          "disc": 128955.62
+          "core": 653833.59,
+          "disc": 126498.54
         },
         {
           "t": "10:15",
-          "core": 657535.3,
-          "disc": 128699.7
+          "core": 653567.91,
+          "disc": 126155.83
         },
         {
           "t": "10:20",
-          "core": 657654.17,
-          "disc": 128970.91
-        },
-        {
-          "t": "10:25",
-          "core": 657747.63,
-          "disc": 128834.75
-        },
-        {
-          "t": "10:30",
-          "core": 658117.8,
-          "disc": 128949.78
-        },
-        {
-          "t": "10:35",
-          "core": 657832.25,
-          "disc": 128889.48
-        },
-        {
-          "t": "10:40",
-          "core": 658064.21,
-          "disc": 128854.06
-        },
-        {
-          "t": "10:45",
-          "core": 657881.23,
-          "disc": 128886.27
-        },
-        {
-          "t": "10:50",
-          "core": 658019.09,
-          "disc": 129008.26
-        },
-        {
-          "t": "10:55",
-          "core": 657919.39,
-          "disc": 128829.14
-        },
-        {
-          "t": "11:00",
-          "core": 657917.96,
-          "disc": 129083.94
-        },
-        {
-          "t": "11:05",
-          "core": 657800.98,
-          "disc": 129153.41
-        },
-        {
-          "t": "11:10",
-          "core": 658338.0,
-          "disc": 129445.87
-        },
-        {
-          "t": "11:15",
-          "core": 658171.5,
-          "disc": 129402.53
-        },
-        {
-          "t": "11:20",
-          "core": 658124.83,
-          "disc": 129274.31
-        },
-        {
-          "t": "11:25",
-          "core": 657999.7,
-          "disc": 129142.83
-        },
-        {
-          "t": "11:30",
-          "core": 658042.23,
-          "disc": 129183.45
-        },
-        {
-          "t": "11:35",
-          "core": 657309.59,
-          "disc": 129069.89
-        },
-        {
-          "t": "11:40",
-          "core": 657157.27,
-          "disc": 128746.16
-        },
-        {
-          "t": "11:45",
-          "core": 657126.27,
-          "disc": 128837.5
-        },
-        {
-          "t": "11:50",
-          "core": 657519.09,
-          "disc": 129044.33
-        },
-        {
-          "t": "11:55",
-          "core": 657468.41,
-          "disc": 128919.73
-        },
-        {
-          "t": "12:00",
-          "core": 657991.21,
-          "disc": 128941.78
-        },
-        {
-          "t": "12:05",
-          "core": 657861.24,
-          "disc": 128783.85
-        },
-        {
-          "t": "12:10",
-          "core": 657223.58,
-          "disc": 128575.72
-        },
-        {
-          "t": "12:15",
-          "core": 657364.42,
-          "disc": 128504.31
-        },
-        {
-          "t": "12:20",
-          "core": 657457.95,
-          "disc": 128420.66
-        },
-        {
-          "t": "12:25",
-          "core": 657595.66,
-          "disc": 128452.03
-        },
-        {
-          "t": "12:30",
-          "core": 656941.16,
-          "disc": 128316.13
-        },
-        {
-          "t": "12:35",
-          "core": 656590.66,
-          "disc": 128022.04
-        },
-        {
-          "t": "12:40",
-          "core": 656064.32,
-          "disc": 128050.35
-        },
-        {
-          "t": "12:45",
-          "core": 656540.49,
-          "disc": 128466.78
-        },
-        {
-          "t": "12:50",
-          "core": 656506.19,
-          "disc": 128372.66
-        },
-        {
-          "t": "12:55",
-          "core": 656523.31,
-          "disc": 128053.72
+          "core": 653273.01,
+          "disc": 126170.13
         }
       ]
     },
     "sleeves": {
       "Core": {
-        "value": 656528.41,
+        "value": 653002.53,
         "cost_basis": 646269.68,
-        "weight": 83.76,
-        "gain_loss": 10258.73
+        "weight": 83.89,
+        "gain_loss": 6732.85
       },
       "Discretionary": {
-        "value": 127313.3,
+        "value": 125445.75,
         "cost_basis": 125536.57,
-        "weight": 16.24,
-        "gain_loss": 1776.73
+        "weight": 16.11,
+        "gain_loss": -90.82
       }
     },
     "accounts": {
       "Interactive Brokers": {
-        "value": 626517.84,
+        "value": 623201.84,
         "cost_basis": 616574.0,
         "cash": 270.47,
-        "weight": 79.83,
-        "gain_loss": 9673.37
+        "weight": 79.95,
+        "gain_loss": 6357.37
       },
       "Schwab": {
-        "value": 30281.04,
+        "value": 30071.16,
         "cost_basis": 29695.68,
         "cash": 0,
         "weight": 3.86,
-        "gain_loss": 585.36
+        "gain_loss": 375.48
       },
       "Fidelity 401(k)": {
-        "value": 101383.08,
+        "value": 100295.41,
         "cost_basis": 99103.06,
         "cash": 435.62,
-        "weight": 12.92,
-        "gain_loss": 1844.4
+        "weight": 12.87,
+        "gain_loss": 756.73
       },
       "Fidelity IRA": {
-        "value": 26662.13,
+        "value": 25882.25,
         "cost_basis": 26433.51,
         "cash": 296.29,
-        "weight": 3.4,
-        "gain_loss": -67.67
+        "weight": 3.32,
+        "gain_loss": -847.55
       }
     },
     "holdings": [
@@ -2654,10 +2510,10 @@
         "shares": 1608,
         "avg_cost": 275.97,
         "cost_basis": 443752.0,
-        "current_price": 280.38,
-        "current_value": 450851.05,
-        "gain_loss": 7099.05,
-        "gain_pct": 1.6,
+        "current_price": 278.44,
+        "current_value": 447726.22,
+        "gain_loss": 3974.22,
+        "gain_pct": 0.9,
         "weight": 57.52
       },
       {
@@ -2669,10 +2525,10 @@
         "shares": 108,
         "avg_cost": 274.96,
         "cost_basis": 29695.68,
-        "current_price": 280.38,
-        "current_value": 30281.04,
-        "gain_loss": 585.36,
-        "gain_pct": 1.97,
+        "current_price": 278.44,
+        "current_value": 30071.16,
+        "gain_loss": 375.48,
+        "gain_pct": 1.26,
         "weight": 3.86
       },
       {
@@ -2684,11 +2540,11 @@
         "shares": 148,
         "avg_cost": 667.45,
         "cost_basis": 98782.0,
-        "current_price": 680.68,
-        "current_value": 100740.64,
-        "gain_loss": 1958.64,
-        "gain_pct": 1.98,
-        "weight": 12.85
+        "current_price": 677.72,
+        "current_value": 100301.82,
+        "gain_loss": 1519.82,
+        "gain_pct": 1.54,
+        "weight": 12.88
       },
       {
         "ticker": "BRK.B",
@@ -2699,11 +2555,11 @@
         "shares": 127,
         "avg_cost": 582.99,
         "cost_basis": 74040.0,
-        "current_price": 587.84,
-        "current_value": 74655.68,
-        "gain_loss": 615.68,
-        "gain_pct": 0.83,
-        "weight": 9.52
+        "current_price": 589.79,
+        "current_value": 74903.33,
+        "gain_loss": 863.33,
+        "gain_pct": 1.17,
+        "weight": 9.62
       },
       {
         "ticker": "ANT",
@@ -2714,11 +2570,11 @@
         "shares": 233,
         "avg_cost": 159.55,
         "cost_basis": 37175.15,
-        "current_price": 157.05,
-        "current_value": 36592.65,
-        "gain_loss": -582.5,
-        "gain_pct": -1.57,
-        "weight": 4.67
+        "current_price": 155.58,
+        "current_value": 36250.51,
+        "gain_loss": -924.64,
+        "gain_pct": -2.49,
+        "weight": 4.66
       },
       {
         "ticker": "SPCX",
@@ -2729,11 +2585,11 @@
         "shares": 218,
         "avg_cost": 156.44,
         "cost_basis": 34102.95,
-        "current_price": 155.15,
-        "current_value": 33822.7,
-        "gain_loss": -280.25,
-        "gain_pct": -0.82,
-        "weight": 4.31
+        "current_price": 153.35,
+        "current_value": 33430.32,
+        "gain_loss": -672.63,
+        "gain_pct": -1.97,
+        "weight": 4.29
       },
       {
         "ticker": "TSLA",
@@ -2744,11 +2600,11 @@
         "shares": 17,
         "avg_cost": 394.57,
         "cost_basis": 6707.69,
-        "current_price": 393.52,
-        "current_value": 6689.84,
-        "gain_loss": -17.85,
-        "gain_pct": -0.27,
-        "weight": 0.85
+        "current_price": 381.88,
+        "current_value": 6491.96,
+        "gain_loss": -215.73,
+        "gain_pct": -3.22,
+        "weight": 0.83
       },
       {
         "ticker": "TSLA",
@@ -2759,11 +2615,11 @@
         "shares": 67,
         "avg_cost": 394.53,
         "cost_basis": 26433.51,
-        "current_price": 393.52,
-        "current_value": 26365.84,
-        "gain_loss": -67.67,
-        "gain_pct": -0.26,
-        "weight": 3.36
+        "current_price": 381.88,
+        "current_value": 25585.96,
+        "gain_loss": -847.55,
+        "gain_pct": -3.21,
+        "weight": 3.29
       },
       {
         "ticker": "AAPL",
@@ -2774,10 +2630,10 @@
         "shares": 14,
         "avg_cost": 273.9,
         "cost_basis": 3834.6,
-        "current_price": 345.67,
-        "current_value": 4839.38,
-        "gain_loss": 1004.78,
-        "gain_pct": 26.2,
+        "current_price": 343.7,
+        "current_value": 4811.73,
+        "gain_loss": 977.13,
+        "gain_pct": 25.48,
         "weight": 0.62
       },
       {
@@ -2789,10 +2645,10 @@
         "shares": 10,
         "avg_cost": 515.99,
         "cost_basis": 5159.94,
-        "current_price": 466.63,
-        "current_value": 4666.3,
-        "gain_loss": -493.64,
-        "gain_pct": -9.57,
+        "current_price": 465.07,
+        "current_value": 4650.68,
+        "gain_loss": -509.26,
+        "gain_pct": -9.87,
         "weight": 0.6
       },
       {
@@ -2804,10 +2660,10 @@
         "shares": 18,
         "avg_cost": 209.27,
         "cost_basis": 3766.95,
-        "current_price": 274.21,
-        "current_value": 4935.78,
-        "gain_loss": 1168.83,
-        "gain_pct": 31.03,
+        "current_price": 274.38,
+        "current_value": 4938.84,
+        "gain_loss": 1171.89,
+        "gain_pct": 31.11,
         "weight": 0.63
       },
       {
@@ -2819,11 +2675,11 @@
         "shares": 17,
         "avg_cost": 234.63,
         "cost_basis": 3988.64,
-        "current_price": 292.91,
-        "current_value": 4979.47,
-        "gain_loss": 990.83,
-        "gain_pct": 24.84,
-        "weight": 0.64
+        "current_price": 288.87,
+        "current_value": 4910.79,
+        "gain_loss": 922.15,
+        "gain_pct": 23.12,
+        "weight": 0.63
       },
       {
         "ticker": "META",
@@ -2834,10 +2690,10 @@
         "shares": 6,
         "avg_cost": 727.86,
         "cost_basis": 4367.14,
-        "current_price": 736.89,
-        "current_value": 4421.34,
-        "gain_loss": 54.2,
-        "gain_pct": 1.24,
+        "current_price": 729.16,
+        "current_value": 4374.96,
+        "gain_loss": 7.82,
+        "gain_pct": 0.18,
         "weight": 0.56
       }
     ]
@@ -2847,361 +2703,361 @@
     "kids": [
       {
         "dividends": [],
-        "day_change": 1.89,
+        "day_change": -2.82,
         "name": "Levi",
         "color": "#ff9f43",
         "icon": "bus",
         "cash": 1.05,
         "put_in": 281.52,
-        "value": 288.54,
-        "gain": 7.02,
-        "gain_pct": 2.49,
+        "value": 285.74,
+        "gain": 4.22,
+        "gain_pct": 1.5,
         "missing": [],
         "holdings": [
           {
             "ticker": "AAPL",
             "name": "Apple",
             "fund": null,
-            "day_change": -0.002,
+            "day_change": -0.059,
             "shares": 0.029,
             "cost_basis": 9.79,
-            "current_price": 345.67,
-            "current_value": 10.02,
-            "gain_loss": 0.23,
-            "gain_pct": 2.39
+            "current_price": 343.71,
+            "current_value": 9.97,
+            "gain_loss": 0.18,
+            "gain_pct": 1.81
           },
           {
             "ticker": "CMG",
             "name": "Chipotle",
             "fund": null,
-            "day_change": -0.0936,
+            "day_change": -0.0624,
             "shares": 0.693,
             "cost_basis": 24.98,
-            "current_price": 37.17,
-            "current_value": 25.76,
-            "gain_loss": 0.78,
-            "gain_pct": 3.12
+            "current_price": 37.22,
+            "current_value": 25.79,
+            "gain_loss": 0.81,
+            "gain_pct": 3.24
           },
           {
             "ticker": "F",
             "name": "Ford",
             "fund": null,
-            "day_change": -0.0253,
+            "day_change": -0.2745,
             "shares": 0.843,
             "cost_basis": 9.99,
-            "current_price": 12.75,
-            "current_value": 10.75,
-            "gain_loss": 0.76,
-            "gain_pct": 7.59
+            "current_price": 12.45,
+            "current_value": 10.5,
+            "gain_loss": 0.51,
+            "gain_pct": 5.1
           },
           {
             "ticker": "GOOG",
             "name": "Google",
             "fund": null,
-            "day_change": 0.0035,
+            "day_change": -0.1523,
             "shares": 0.035,
             "cost_basis": 9.74,
-            "current_price": 289.2,
-            "current_value": 10.12,
-            "gain_loss": 0.38,
-            "gain_pct": 3.92
+            "current_price": 284.75,
+            "current_value": 9.97,
+            "gain_loss": 0.23,
+            "gain_pct": 2.32
           },
           {
             "ticker": "SBUX",
             "name": "Starbucks",
             "fund": null,
-            "day_change": -0.0028,
+            "day_change": 0.1415,
             "shares": 0.095,
             "cost_basis": 9.99,
-            "current_price": 106.66,
-            "current_value": 10.13,
-            "gain_loss": 0.14,
-            "gain_pct": 1.43
+            "current_price": 108.18,
+            "current_value": 10.28,
+            "gain_loss": 0.29,
+            "gain_pct": 2.87
           },
           {
             "ticker": "TSLA",
             "name": "Tesla",
             "fund": null,
-            "day_change": 0.0133,
+            "day_change": -1.0271,
             "shares": 0.089,
             "cost_basis": 34.66,
-            "current_price": 393.52,
-            "current_value": 35.02,
-            "gain_loss": 0.36,
-            "gain_pct": 1.05
+            "current_price": 381.83,
+            "current_value": 33.98,
+            "gain_loss": -0.68,
+            "gain_pct": -1.95
           },
           {
             "ticker": "QQQM",
             "name": "100 Top Companies",
             "fund": 100,
-            "day_change": 0.009,
+            "day_change": -0.3408,
             "shares": 0.18,
             "cost_basis": 49.99,
-            "current_price": 280.38,
-            "current_value": 50.47,
-            "gain_loss": 0.48,
-            "gain_pct": 0.96
+            "current_price": 278.44,
+            "current_value": 50.12,
+            "gain_loss": 0.13,
+            "gain_pct": 0.26
           },
           {
             "ticker": "VOO",
             "name": "500 Top Companies",
             "fund": 500,
-            "day_change": 0.0707,
+            "day_change": -0.1487,
             "shares": 0.074,
             "cost_basis": 49.81,
-            "current_price": 680.68,
-            "current_value": 50.37,
-            "gain_loss": 0.56,
-            "gain_pct": 1.12
+            "current_price": 677.72,
+            "current_value": 50.15,
+            "gain_loss": 0.34,
+            "gain_pct": 0.68
           },
           {
             "ticker": "SILVER",
             "name": "Silver",
             "fund": null,
             "silver": true,
-            "day_change": 1.92,
+            "day_change": -0.9,
             "shares": 2,
             "cost_basis": 81.52,
-            "current_price": 42.42,
-            "current_value": 84.84,
-            "gain_loss": 3.32,
-            "gain_pct": 4.07
+            "current_price": 41.97,
+            "current_value": 83.94,
+            "gain_loss": 2.42,
+            "gain_pct": 2.97
           }
         ]
       },
       {
         "dividends": [],
-        "day_change": 1.93,
+        "day_change": -2.92,
         "name": "Sadie",
         "color": "#c792ea",
         "icon": "pacifier",
         "cash": 0.49,
         "put_in": 281.52,
-        "value": 288.54,
-        "gain": 7.02,
-        "gain_pct": 2.49,
+        "value": 285.61,
+        "gain": 4.09,
+        "gain_pct": 1.45,
         "missing": [],
         "holdings": [
           {
             "ticker": "AAPL",
             "name": "Apple",
             "fund": null,
-            "day_change": -0.0052,
+            "day_change": -0.1506,
             "shares": 0.074,
             "cost_basis": 24.99,
-            "current_price": 345.67,
-            "current_value": 25.58,
-            "gain_loss": 0.59,
-            "gain_pct": 2.36
+            "current_price": 343.71,
+            "current_value": 25.43,
+            "gain_loss": 0.44,
+            "gain_pct": 1.78
           },
           {
             "ticker": "CMG",
             "name": "Chipotle",
             "fund": null,
-            "day_change": -0.0748,
+            "day_change": -0.0499,
             "shares": 0.554,
             "cost_basis": 19.98,
-            "current_price": 37.17,
-            "current_value": 20.59,
-            "gain_loss": 0.61,
-            "gain_pct": 3.06
+            "current_price": 37.22,
+            "current_value": 20.62,
+            "gain_loss": 0.64,
+            "gain_pct": 3.19
           },
           {
             "ticker": "F",
             "name": "Ford",
             "fund": null,
-            "day_change": -0.0126,
+            "day_change": -0.1371,
             "shares": 0.421,
             "cost_basis": 4.99,
-            "current_price": 12.75,
-            "current_value": 5.37,
-            "gain_loss": 0.38,
-            "gain_pct": 7.57
+            "current_price": 12.45,
+            "current_value": 5.24,
+            "gain_loss": 0.25,
+            "gain_pct": 5.08
           },
           {
             "ticker": "GOOG",
             "name": "Google",
             "fund": null,
-            "day_change": 0.0071,
+            "day_change": -0.3089,
             "shares": 0.071,
             "cost_basis": 19.76,
-            "current_price": 289.2,
-            "current_value": 20.53,
-            "gain_loss": 0.77,
-            "gain_pct": 3.91
+            "current_price": 284.75,
+            "current_value": 20.22,
+            "gain_loss": 0.46,
+            "gain_pct": 2.31
           },
           {
             "ticker": "TSLA",
             "name": "Tesla",
             "fund": null,
-            "day_change": 0.0115,
+            "day_change": -0.8886,
             "shares": 0.077,
             "cost_basis": 30.0,
-            "current_price": 393.52,
-            "current_value": 30.3,
-            "gain_loss": 0.3,
-            "gain_pct": 1.0
+            "current_price": 381.83,
+            "current_value": 29.4,
+            "gain_loss": -0.6,
+            "gain_pct": -2.0
           },
           {
             "ticker": "QQQM",
             "name": "100 Top Companies",
             "fund": 100,
-            "day_change": 0.009,
+            "day_change": -0.3408,
             "shares": 0.18,
             "cost_basis": 49.98,
-            "current_price": 280.38,
-            "current_value": 50.47,
-            "gain_loss": 0.49,
-            "gain_pct": 0.98
+            "current_price": 278.44,
+            "current_value": 50.12,
+            "gain_loss": 0.14,
+            "gain_pct": 0.28
           },
           {
             "ticker": "VOO",
             "name": "500 Top Companies",
             "fund": 500,
-            "day_change": 0.0707,
+            "day_change": -0.1487,
             "shares": 0.074,
             "cost_basis": 49.81,
-            "current_price": 680.68,
-            "current_value": 50.37,
-            "gain_loss": 0.56,
-            "gain_pct": 1.12
+            "current_price": 677.72,
+            "current_value": 50.15,
+            "gain_loss": 0.34,
+            "gain_pct": 0.68
           },
           {
             "ticker": "SILVER",
             "name": "Silver",
             "fund": null,
             "silver": true,
-            "day_change": 1.92,
+            "day_change": -0.9,
             "shares": 2,
             "cost_basis": 81.52,
-            "current_price": 42.42,
-            "current_value": 84.84,
-            "gain_loss": 3.32,
-            "gain_pct": 4.07
+            "current_price": 41.97,
+            "current_value": 83.94,
+            "gain_loss": 2.42,
+            "gain_pct": 2.97
           }
         ]
       },
       {
         "dividends": [],
-        "day_change": 1.96,
+        "day_change": -2.76,
         "name": "Gavin",
         "color": "#2dd4bf",
         "icon": "liberty",
         "cash": 0.48,
         "put_in": 281.52,
-        "value": 288.37,
-        "gain": 6.85,
-        "gain_pct": 2.43,
+        "value": 285.57,
+        "gain": 4.05,
+        "gain_pct": 1.44,
         "missing": [],
         "holdings": [
           {
             "ticker": "AAPL",
             "name": "Apple",
             "fund": null,
-            "day_change": -0.0052,
+            "day_change": -0.1506,
             "shares": 0.074,
             "cost_basis": 24.99,
-            "current_price": 345.67,
-            "current_value": 25.58,
-            "gain_loss": 0.59,
-            "gain_pct": 2.36
+            "current_price": 343.71,
+            "current_value": 25.43,
+            "gain_loss": 0.44,
+            "gain_pct": 1.78
           },
           {
             "ticker": "CMG",
             "name": "Chipotle",
             "fund": null,
-            "day_change": -0.0374,
+            "day_change": -0.0249,
             "shares": 0.277,
             "cost_basis": 10.0,
-            "current_price": 37.17,
-            "current_value": 10.3,
-            "gain_loss": 0.3,
-            "gain_pct": 2.96
+            "current_price": 37.22,
+            "current_value": 10.31,
+            "gain_loss": 0.31,
+            "gain_pct": 3.09
           },
           {
             "ticker": "F",
             "name": "Ford",
             "fund": null,
-            "day_change": -0.0126,
+            "day_change": -0.1371,
             "shares": 0.421,
             "cost_basis": 4.99,
-            "current_price": 12.75,
-            "current_value": 5.37,
-            "gain_loss": 0.38,
-            "gain_pct": 7.57
+            "current_price": 12.45,
+            "current_value": 5.24,
+            "gain_loss": 0.25,
+            "gain_pct": 5.08
           },
           {
             "ticker": "GOOG",
             "name": "Google",
             "fund": null,
-            "day_change": 0.0071,
+            "day_change": -0.3089,
             "shares": 0.071,
             "cost_basis": 19.76,
-            "current_price": 289.2,
-            "current_value": 20.53,
-            "gain_loss": 0.77,
-            "gain_pct": 3.91
+            "current_price": 284.75,
+            "current_value": 20.22,
+            "gain_loss": 0.46,
+            "gain_pct": 2.31
           },
           {
             "ticker": "SBUX",
             "name": "Starbucks",
             "fund": null,
-            "day_change": -0.0028,
+            "day_change": 0.1415,
             "shares": 0.095,
             "cost_basis": 9.99,
-            "current_price": 106.66,
-            "current_value": 10.13,
-            "gain_loss": 0.14,
-            "gain_pct": 1.43
+            "current_price": 108.18,
+            "current_value": 10.28,
+            "gain_loss": 0.29,
+            "gain_pct": 2.87
           },
           {
             "ticker": "TSLA",
             "name": "Tesla",
             "fund": null,
-            "day_change": 0.0115,
+            "day_change": -0.8886,
             "shares": 0.077,
             "cost_basis": 30.0,
-            "current_price": 393.52,
-            "current_value": 30.3,
-            "gain_loss": 0.3,
-            "gain_pct": 1.0
+            "current_price": 381.83,
+            "current_value": 29.4,
+            "gain_loss": -0.6,
+            "gain_pct": -2.0
           },
           {
             "ticker": "QQQM",
             "name": "100 Top Companies",
             "fund": 100,
-            "day_change": 0.009,
+            "day_change": -0.3408,
             "shares": 0.18,
             "cost_basis": 49.98,
-            "current_price": 280.38,
-            "current_value": 50.47,
-            "gain_loss": 0.49,
-            "gain_pct": 0.98
+            "current_price": 278.44,
+            "current_value": 50.12,
+            "gain_loss": 0.14,
+            "gain_pct": 0.28
           },
           {
             "ticker": "VOO",
             "name": "500 Top Companies",
             "fund": 500,
-            "day_change": 0.0707,
+            "day_change": -0.1487,
             "shares": 0.074,
             "cost_basis": 49.81,
-            "current_price": 680.68,
-            "current_value": 50.37,
-            "gain_loss": 0.56,
-            "gain_pct": 1.12
+            "current_price": 677.72,
+            "current_value": 50.15,
+            "gain_loss": 0.34,
+            "gain_pct": 0.68
           },
           {
             "ticker": "SILVER",
             "name": "Silver",
             "fund": null,
             "silver": true,
-            "day_change": 1.92,
+            "day_change": -0.9,
             "shares": 2,
             "cost_basis": 81.52,
-            "current_price": 42.42,
-            "current_value": 84.84,
-            "gain_loss": 3.32,
-            "gain_pct": 4.07
+            "current_price": 41.97,
+            "current_value": 83.94,
+            "gain_loss": 2.42,
+            "gain_pct": 2.97
           }
         ]
       }
@@ -3266,345 +3122,117 @@
             "silver": true
           }
         }
+      },
+      {
+        "date": "2026-12-28",
+        "kids": {
+          "Levi": {
+            "value": 285.74,
+            "put_in": 281.52,
+            "silver": true
+          },
+          "Sadie": {
+            "value": 285.61,
+            "put_in": 281.52,
+            "silver": true
+          },
+          "Gavin": {
+            "value": 285.57,
+            "put_in": 281.52,
+            "silver": true
+          }
+        }
       }
     ],
     "today": {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "points": [
         {
           "t": "09:30",
           "kids": {
-            "Levi": 288.13,
-            "Sadie": 288.1,
-            "Gavin": 287.84
+            "Levi": 286.14,
+            "Sadie": 286.11,
+            "Gavin": 286.04
           }
         },
         {
           "t": "09:35",
           "kids": {
-            "Levi": 288.34,
-            "Sadie": 288.28,
-            "Gavin": 288.02
+            "Levi": 285.59,
+            "Sadie": 285.54,
+            "Gavin": 285.57
           }
         },
         {
           "t": "09:40",
           "kids": {
-            "Levi": 288.36,
-            "Sadie": 288.32,
-            "Gavin": 288.08
+            "Levi": 284.88,
+            "Sadie": 284.77,
+            "Gavin": 284.81
           }
         },
         {
           "t": "09:45",
           "kids": {
-            "Levi": 288.38,
-            "Sadie": 288.33,
-            "Gavin": 288.06
+            "Levi": 285.04,
+            "Sadie": 284.95,
+            "Gavin": 285.03
           }
         },
         {
           "t": "09:50",
           "kids": {
-            "Levi": 288.51,
-            "Sadie": 288.46,
-            "Gavin": 288.19
+            "Levi": 285.29,
+            "Sadie": 285.21,
+            "Gavin": 285.26
           }
         },
         {
           "t": "09:55",
           "kids": {
-            "Levi": 288.45,
-            "Sadie": 288.41,
-            "Gavin": 288.14
+            "Levi": 285.12,
+            "Sadie": 285.08,
+            "Gavin": 285.11
           }
         },
         {
           "t": "10:00",
           "kids": {
-            "Levi": 288.72,
-            "Sadie": 288.67,
-            "Gavin": 288.41
+            "Levi": 285.37,
+            "Sadie": 285.24,
+            "Gavin": 285.23
           }
         },
         {
           "t": "10:05",
           "kids": {
-            "Levi": 288.73,
-            "Sadie": 288.67,
-            "Gavin": 288.41
+            "Levi": 285.49,
+            "Sadie": 285.33,
+            "Gavin": 285.33
           }
         },
         {
           "t": "10:10",
           "kids": {
-            "Levi": 288.93,
-            "Sadie": 288.84,
-            "Gavin": 288.55
+            "Levi": 285.88,
+            "Sadie": 285.74,
+            "Gavin": 285.7
           }
         },
         {
           "t": "10:15",
           "kids": {
-            "Levi": 288.88,
-            "Sadie": 288.76,
-            "Gavin": 288.45
+            "Levi": 285.83,
+            "Sadie": 285.72,
+            "Gavin": 285.67
           }
         },
         {
           "t": "10:20",
           "kids": {
-            "Levi": 288.92,
-            "Sadie": 288.8,
-            "Gavin": 288.47
-          }
-        },
-        {
-          "t": "10:25",
-          "kids": {
-            "Levi": 288.9,
-            "Sadie": 288.78,
-            "Gavin": 288.47
-          }
-        },
-        {
-          "t": "10:30",
-          "kids": {
-            "Levi": 288.87,
-            "Sadie": 288.79,
-            "Gavin": 288.5
-          }
-        },
-        {
-          "t": "10:35",
-          "kids": {
-            "Levi": 288.69,
-            "Sadie": 288.62,
-            "Gavin": 288.35
-          }
-        },
-        {
-          "t": "10:40",
-          "kids": {
-            "Levi": 288.72,
-            "Sadie": 288.66,
-            "Gavin": 288.4
-          }
-        },
-        {
-          "t": "10:45",
-          "kids": {
-            "Levi": 288.68,
-            "Sadie": 288.62,
-            "Gavin": 288.36
-          }
-        },
-        {
-          "t": "10:50",
-          "kids": {
-            "Levi": 288.7,
-            "Sadie": 288.65,
-            "Gavin": 288.39
-          }
-        },
-        {
-          "t": "10:55",
-          "kids": {
-            "Levi": 288.66,
-            "Sadie": 288.59,
-            "Gavin": 288.33
-          }
-        },
-        {
-          "t": "11:00",
-          "kids": {
-            "Levi": 288.65,
-            "Sadie": 288.6,
-            "Gavin": 288.35
-          }
-        },
-        {
-          "t": "11:05",
-          "kids": {
-            "Levi": 288.59,
-            "Sadie": 288.53,
-            "Gavin": 288.31
-          }
-        },
-        {
-          "t": "11:10",
-          "kids": {
-            "Levi": 288.81,
-            "Sadie": 288.76,
-            "Gavin": 288.54
-          }
-        },
-        {
-          "t": "11:15",
-          "kids": {
-            "Levi": 288.73,
-            "Sadie": 288.68,
-            "Gavin": 288.45
-          }
-        },
-        {
-          "t": "11:20",
-          "kids": {
-            "Levi": 288.84,
-            "Sadie": 288.78,
-            "Gavin": 288.56
-          }
-        },
-        {
-          "t": "11:25",
-          "kids": {
-            "Levi": 288.83,
-            "Sadie": 288.78,
-            "Gavin": 288.56
-          }
-        },
-        {
-          "t": "11:30",
-          "kids": {
-            "Levi": 288.83,
-            "Sadie": 288.78,
-            "Gavin": 288.55
-          }
-        },
-        {
-          "t": "11:35",
-          "kids": {
-            "Levi": 288.61,
-            "Sadie": 288.55,
-            "Gavin": 288.34
-          }
-        },
-        {
-          "t": "11:40",
-          "kids": {
-            "Levi": 288.57,
-            "Sadie": 288.5,
-            "Gavin": 288.28
-          }
-        },
-        {
-          "t": "11:45",
-          "kids": {
-            "Levi": 288.57,
-            "Sadie": 288.51,
-            "Gavin": 288.28
-          }
-        },
-        {
-          "t": "11:50",
-          "kids": {
-            "Levi": 288.63,
-            "Sadie": 288.61,
-            "Gavin": 288.4
-          }
-        },
-        {
-          "t": "11:55",
-          "kids": {
-            "Levi": 288.6,
-            "Sadie": 288.56,
-            "Gavin": 288.35
-          }
-        },
-        {
-          "t": "12:00",
-          "kids": {
-            "Levi": 288.73,
-            "Sadie": 288.7,
-            "Gavin": 288.49
-          }
-        },
-        {
-          "t": "12:05",
-          "kids": {
-            "Levi": 288.72,
-            "Sadie": 288.66,
-            "Gavin": 288.45
-          }
-        },
-        {
-          "t": "12:10",
-          "kids": {
-            "Levi": 288.62,
-            "Sadie": 288.57,
-            "Gavin": 288.36
-          }
-        },
-        {
-          "t": "12:15",
-          "kids": {
-            "Levi": 288.64,
-            "Sadie": 288.59,
-            "Gavin": 288.38
-          }
-        },
-        {
-          "t": "12:20",
-          "kids": {
-            "Levi": 288.68,
-            "Sadie": 288.59,
-            "Gavin": 288.41
-          }
-        },
-        {
-          "t": "12:25",
-          "kids": {
-            "Levi": 288.76,
-            "Sadie": 288.68,
-            "Gavin": 288.48
-          }
-        },
-        {
-          "t": "12:30",
-          "kids": {
-            "Levi": 288.61,
-            "Sadie": 288.52,
-            "Gavin": 288.34
-          }
-        },
-        {
-          "t": "12:35",
-          "kids": {
-            "Levi": 288.49,
-            "Sadie": 288.4,
-            "Gavin": 288.22
-          }
-        },
-        {
-          "t": "12:40",
-          "kids": {
-            "Levi": 288.4,
-            "Sadie": 288.34,
-            "Gavin": 288.13
-          }
-        },
-        {
-          "t": "12:45",
-          "kids": {
-            "Levi": 288.52,
-            "Sadie": 288.47,
-            "Gavin": 288.25
-          }
-        },
-        {
-          "t": "12:50",
-          "kids": {
-            "Levi": 288.64,
-            "Sadie": 288.6,
-            "Gavin": 288.38
-          }
-        },
-        {
-          "t": "12:55",
-          "kids": {
-            "Levi": 288.57,
-            "Sadie": 288.54,
-            "Gavin": 288.33
+            "Levi": 285.74,
+            "Sadie": 285.61,
+            "Gavin": 285.56
           }
         }
       ]
@@ -3617,8 +3245,8 @@
       "ounces": 2,
       "date": "2026-11-24",
       "then_price": 40.76,
-      "now_price": 42.42,
-      "prev_price": 41.46,
+      "now_price": 41.97,
+      "prev_price": 42.42,
       "history": [
         {
           "date": "2026-11-24",
@@ -3707,6 +3335,10 @@
         {
           "date": "2026-12-24",
           "price": 42.42
+        },
+        {
+          "date": "2026-12-28",
+          "price": 41.97
         }
       ]
     }

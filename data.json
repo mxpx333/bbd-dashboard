@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01 20:36:52",
+  "timestamp": "2027-01-02 01:45:40",
   "portfolio_start": "2025-08-18",
   "reshuffle_date": "2026-12-24",
-  "days_held": 501,
+  "days_held": 502,
   "years_held": 1.37,
   "original_capital": 85187.0,
   "total_cost_basis": 125536.57,
@@ -11,7 +11,7 @@
   "total_gain_pct": 44.2,
   "gain_vs_basis": -2696.08,
   "gain_vs_basis_pct": -2.15,
-  "cagr": 30.59,
+  "cagr": 30.52,
   "num_stocks": 8,
   "holdings": [
     {
@@ -121,7 +121,7 @@
   ],
   "legacy": {
     "portfolio_start": "2026-12-22",
-    "days_held": 10,
+    "days_held": 11,
     "years_held": 0.03,
     "total_cost_basis": 771806.25,
     "total_value": 765008.05,
@@ -143,19 +143,19 @@
           "label": "Cautious",
           "real_rate": 5.0,
           "multiple": 10.4,
-          "value": 7957055.0
+          "value": 7955992.0
         },
         {
           "label": "Stock market long run",
           "real_rate": 7.0,
           "multiple": 25.7,
-          "value": 19682821.0
+          "value": 19679175.0
         },
         {
           "label": "This mix since 1985",
           "real_rate": 11.5,
-          "multiple": 185.9,
-          "value": 142186918.0
+          "multiple": 185.8,
+          "value": 142144549.0
         }
       ],
       "note": "Projection from past returns, not a forecast. 'This mix since 1985' is what 73.5% Nasdaq 100, 15% S&P 500 and 11.5% Berkshire returned from Oct 1985 to Dec 2026 (about 14.6% a year, or 11.5% after 2.8% inflation). That period was unusually strong and included a 64% fall. No new money is added. Income is 4% of the value at 85, taken each year."
@@ -166,7 +166,7 @@
       "value": 123572.4,
       "gain": 38385.4,
       "gain_pct": 45.06,
-      "cagr": 31.15
+      "cagr": 31.08
     },
     "lifetime": {
       "Core": {
@@ -182,7 +182,7 @@
         "put_in": 78342.77,
         "gain": 45229.63,
         "twr_pct": 50.28,
-        "twr_annual": 34.57,
+        "twr_annual": 34.49,
         "since": "2025-08-18"
       },
       "total": {
@@ -191,7 +191,7 @@
         "gain": 40209.86,
         "gain_pct": 5.55,
         "twr_pct": 48.4,
-        "twr_annual": 33.35
+        "twr_annual": 33.27
       }
     },
     "history": [
@@ -2438,6 +2438,17 @@
           "value": 123572.4,
           "put_in": 78342.77
         }
+      },
+      {
+        "date": "2027-01-02",
+        "core": {
+          "value": 641435.65,
+          "put_in": 646455.42
+        },
+        "disc": {
+          "value": 123572.4,
+          "put_in": 78342.77
+        }
       }
     ],
     "today": {
@@ -3584,6 +3595,26 @@
       },
       {
         "date": "2027-01-01",
+        "kids": {
+          "Levi": {
+            "value": 284.38,
+            "put_in": 281.52,
+            "silver": true
+          },
+          "Sadie": {
+            "value": 283.95,
+            "put_in": 281.52,
+            "silver": true
+          },
+          "Gavin": {
+            "value": 283.81,
+            "put_in": 281.52,
+            "silver": true
+          }
+        }
+      },
+      {
+        "date": "2027-01-02",
         "kids": {
           "Levi": {
             "value": 284.38,
